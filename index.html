@@ -149,6 +149,9 @@
   .modal{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
   @media (pointer:coarse){#records,#mute,.row button{min-height:44px}}
   @media (max-width:360px){.row{flex-wrap:wrap}.row>span{width:100%}}
+  .saved{display:block;margin-top:6px;font:700 13px "Noto Sans KR",sans-serif;color:#8fd0ff}
+  .mate{margin:8px 0;padding:10px 12px;border:1px solid #201c1530;border-left:4px solid #2e5d43;background:#2e5d430f;text-align:left;font-size:13.5px;line-height:1.8}
+  .mate b{display:block;font-size:15px}
 </style>
 </head>
 <body>
@@ -733,6 +736,18 @@ const OFFICE = [
       ['받는다', 17, 0, 3, 0, '토론 압승, 차기 주자', null, [.45, -15, 0, -3, -5, '말문 막힌 90초']], ['실무 협의를 역제안', 0, 0, 6, 7, '비공개 절충'], ['거절한다', -7, 0, 0, 0, '"도망쳤다"']],
     ['yoon', '유튜브', '"구독자 100만이면 공천 걱정 없습니다. 좀 세게 말하시면 돼요."',
       ['독한 말로 채운다', 14, 14, -13, -8, '사이다인가 독설인가'], ['의정 브이로그를 찍는다', 7, 0, 5, 0, '지루하지만 진짜'], ['안 한다', -3, -2, 5, 2, '조용한 의원']],
+    ['dispatch', '지하철 유치', '지역구에 역을 놓겠다던 공약. 타당성 조사 점수가 모자란다.',
+      ['면제 법안을 끼워 넣는다', 12, 0, -10, 6, '착공식 삽', null, [.6, -10, -4, -8, 0, '감사원 지적']], ['버스 노선부터 늘린다', 4, -5, 7, 0, '출근길이 편해졌다'], ['솔직히 어렵다고 말한다', -9, 0, 11, 0, '공약 철회 사과']],
+    ['seo', '의원 외교', '"방문국에서 골프만 치셨다는 제보가 있어요."',
+      ['일정표와 영수증을 공개한다', 4, -3, 9, -2, '분 단위 일정 공개'], ['외교의 연장이라 한다', -10, 0, -5, 6, '"골프 외교"'], ['비용을 반납한다', 0, -8, 7, 0, '자비 처리']],
+    ['yoon', '계파 가입', '"이번 모임에 이름 안 올리면 다음 공천은 장담 못 합니다."',
+      ['가입한다', -3, 4, -6, 13, '계파의 새 얼굴'], ['무계파를 선언한다', 8, -3, 8, -11, '홀로 선 의원'], ['초선 모임을 직접 만든다', 6, -6, 3, 4, '초선의 반란', null, [.55, -5, -6, 0, -9, '모인 사람은 셋']]],
+    ['dispatch', '산재 청문회', '지역 최대 기업의 사고. 대표를 부를 것인가.',
+      ['증인으로 세운다', 11, -7, 8, -6, '대표가 고개 숙였다'], ['서면 답변으로 넘긴다', -7, 9, -10, 5, '"기업 눈치"'], ['유가족 지원 법안을 낸다', 7, -4, 10, 0, '재발 방지법 발의']],
+    ['mom', '동창의 취업 부탁', '"너 국회의원이잖아. 우리 애 인턴 자리 하나만."',
+      ['공개 채용에 지원하라 한다', -3, 0, 9, -5, '섭섭한 동창회'], ['의원실에 뽑는다', 0, 0, -13, 9, '"아빠 찬스" 인턴'], ['청년 인턴 공모를 새로 연다', 7, -7, 8, 0, '열린 인턴 30명']],
+    ['ma', '입법 로비', '"그 규제 법안, 한 줄만 늦춰 주시면 지역에 공장을 짓지요."',
+      ['거절하고 원안대로 간다', 3, -5, 11, -4, '원안 통과'], ['시행을 2년 미룬다', 9, 8, -11, 5, '공장 착공, 법은 잠잠', 'ma'], ['조건을 공개하고 토론에 부친다', 6, -3, 8, -5, '거래 제안 공개']],
   ],
   [ // 당대표
     ['dispatch', '공천 살생부', '총선 공천. 당선 가능성은 높지만 비리 전력이 있는 사람이 있다.',
@@ -751,6 +766,24 @@ const OFFICE = [
       ['받는다', -5, 14, -4, 18, '적과의 내각'], ['거절한다', 6, -4, 6, -8, '선명 야당'], ['민생 법안 10개만 합의', 10, -3, 8, 3, '원포인트 협치']],
     ['mom', '새벽의 회의감', '지지율도 당도 흔들린다. 모두가 나가고 빈 당사에 혼자 남았다.',
       ['처음 만난 유권자를 찾아간다', 10, -5, 8, -2, '초심의 골목'], ['전략가를 영입한다', 7, -13, -4, 9, '새 판 짜는 대표'], ['밤새 정책집을 다시 쓴다', 3, 0, 10, -3, '대표가 직접 쓴 공약']],
+    ['dispatch', '당사 도청', '당 대표실 화분에서 녹음기가 나왔다. 누가 심었는지 모른다.',
+      ['그대로 들고 기자회견', 11, 0, 4, -6, '"야당 대표실 도청" 1면'], ['조용히 수사를 맡긴다', 0, -2, 9, 2, '신중한 대응'], ['가짜 정보를 흘려 범인을 낚는다', 6, 0, -5, 6, '역공작', null, [.45, -9, 0, -10, -5, '자작극 의혹']]],
+    ['jung', '원로의 훈수', '"대선 나가려면 내 사람부터 챙겨. 은혜를 모르면 혼자 남아."',
+      ['고문직을 만들어 드린다', -3, 0, -5, 12, '원로의 지원'], ['세대교체를 선언한다', 11, 0, 7, -13, '"이제 물러나 주십시오"'], ['밥은 사 드리고 답은 피한다', 0, -3, 2, 3, '웃으며 헤어졌다']],
+    ['seo', '청년 최고위원', '"회의 때마다 말 끊기는 거, 이대로 방송에 나가도 되죠?"',
+      ['공개 사과하고 발언권을 보장한다', 6, 0, 8, -4, '달라진 최고위'], ['내부 문제라며 막는다', -7, 0, -6, 4, '"입막음" 보도'], ['청년에게 당 예산 일부를 맡긴다', 9, -10, 4, -3, '30대가 짠 당 예산']],
+    ['yoon', '팬덤', '"강성 지지자들이 비판 의원에게 문자 폭탄을 보냅니다. 말리면 표가 빠져요."',
+      ['그만하라고 말한다', -6, 0, 13, 5, '팬덤에 쓴소리'], ['못 본 척한다', 7, 4, -9, -7, '침묵하는 대표'], ['함께 셀카를 찍는다', 12, 6, -12, -10, '팬덤 정치의 정점']],
+    ['ma', '당사 이전', '"새 당사 건물, 싸게 빌려 드리죠. 우리 계열사 건물입니다."',
+      ['시세대로 내겠다고 한다', 0, -12, 10, 0, '제값 낸 당사'], ['감사히 받는다', 0, 14, -15, 4, '반값 당사 의혹', 'ma'], ['천막 당사를 친다', 13, -5, 6, -3, '"천막에서 다시 시작"']],
+    ['dispatch', '재보궐 참패', '당이 재보궐 선거에서 전패했다. 책임론이 당신을 향한다.',
+      ['내 책임이라 말하고 혁신위를 꾸린다', 5, -4, 9, -3, '혁신위 출범'], ['후보 탓을 한다', -9, 0, -7, 3, '"남 탓 대표"'], ['재신임 투표를 건다', 12, 0, 3, 0, '압도적 재신임', null, [.55, -12, 0, 0, -10, '간신히 턱걸이']]],
+    ['mom', '어머니의 걱정', '"뉴스 보니 얼굴이 반쪽이더라. 그만두고 내려오면 안 되겠니."',
+      ['하루만 고향에 다녀온다', 3, 0, 6, -2, '밥상 앞의 하루'], ['조금만 기다려 달라고 한다', 0, 0, 3, 2, '끊지 못한 전화'], ['어머니 가게에서 회견을 연다', 10, 0, -6, 0, '눈물의 가게 회견']],
+    ['dispatch', '예산안 처리 시한', '자정까지 합의하지 못하면 내년 예산이 멈춘다.',
+      ['복지 예산을 지키고 양보한다', 8, 0, 8, -4, '민생 예산 합의'], ['지역구 예산을 주고받는다', 3, 6, -10, 12, '"쪽지 예산" 논란'], ['시한을 넘긴다', 5, -4, -6, -6, '사상 초유의 준예산']],
+    ['seo', '학력 검증', '"대표님 석사 논문, 표절률이 높게 나왔습니다."',
+      ['학위를 반납한다', 2, 0, 12, 0, '스스로 내려놓은 학위'], ['당시 관행이었다고 한다', -6, 0, -8, 0, '"관행"이라는 해명'], ['검증 기관에 맡긴다', 0, -5, 5, 2, '결과를 기다리는 중', null, [.6, -10, -5, -7, -3, '표절 판정']]],
   ],
 ];
 
@@ -815,7 +848,14 @@ const STAFF = [
   ['서지호', '영상 편집자', { press: 3 }, [2, 0, 0, 0], 10], ['노영숙', '감사관 출신', { policy: 1 }, [0, 0, 4, -1], 10],
   ['강은채', '청년 활동가', { speech: 1, org: 1 }, [2, 0, 1, 0], 8], ['차민석', '전직 기자', { press: 2 }, [0, 0, 0, 3], 14],
 ];
-const TEAM_MAX = 3;
+const roleText = i => `사건에서 ${GUARD_NAMES[GUARD[i]]} 손해를 절반으로 막음`;
+const bonusText = m => [...Object.entries(m[2]).map(([k, v]) => `${{ speech: '연설', policy: '정책', org: '조직', fund: '모금', press: '언론' }[k]} +${v}`),
+  ...m[3].map((v, n) => v ? `${['지지율', '자금', '청렴', '인맥'][n]} ${v > 0 ? '+' : ''}${v}` : '').filter(Boolean)].join(' · ');
+const TEAM_MAX = 3, STAFF_VOTE = 3; // 보좌관 1명당 선거 가산(%)
+const staffBonus = s => (s.team || []).length * STAFF_VOTE;
+// 각자 지키는 수치 (STAFF 와 같은 순서): 0 지지율, 1 자금, 2 청렴, 3 인맥
+const GUARD = [2, 0, 3, 1, 0, 2, 0, 3];
+const GUARD_KEYS = ['support', 'money', 'honor', 'network'], GUARD_NAMES = ['지지율', '자금', '청렴', '인맥'];
 // 영입 조건 (STAFF 와 같은 순서): [설명, 달성 검사]
 const UNLOCK = [
   ['정책 50 이상', s => s.skills.policy >= 50], ['시의원 당선', s => s.rank >= 1],
@@ -944,7 +984,7 @@ function build(s, i) {
 const yearsLeft = s => Math.max(TERM[s.rank] - s.term, 0);
 // 선거는 4년마다 열린다. 나이는 불리함으로만 작용하고, 대선만 48세 전에는 출마 불가
 const tooYoung = s => s.rank === 4 && s.age < MIN_AGE[4];
-const NEED = [65, 73, 80, 86, 100];
+const NEED = [78, 86, 91, 94, 98];
 const SKILLS = [['speech', '연설'], ['policy', '정책'], ['org', '조직'], ['fund', '모금'], ['press', '언론']];
 const STYLES = [
   { name: '광장의 선동가', desc: '말 한마디로 판을 흔든다. 정책은 약하다.', skills: { speech: 48, policy: 25, org: 34, fund: 30, press: 43 } },
@@ -984,14 +1024,26 @@ function newCareer(rand, origin, gender, style, focus) {
 function draw(s) {
   const r = Math.max(0, Math.min(s.rank - 1, 3)), campaigning = s.rank > 0 || s.tenure >= 1;
   const fresh = list => list.filter(c => !s.seen.has(c[1] + c[2]));
-  const pick = list => { const c = one(s, fresh(list).length ? fresh(list) : list); s.seen.add(c[1] + c[2]); return c; };
+  // 고른 묶음을 다 봤으면, 지금 직책에 어울리는 다른 묶음에서 안 본 것을 가져온다
+  const spare = () => fresh([...OFFICE[s.rank], ...HISTORY[s.rank], ...(campaigning ? [...ORIGINS[s.origin].cards[r], ...EVENTS[r], ...GAMBLES[r], GENDERED[s.gender][r]] : []),
+    ...(s.rank >= 2 ? [...HISTORY[s.rank - 1], ...EVENTS[r - 1], ...GAMBLES[r - 1]] : [])]).filter(c => !taken.includes(c));
+  const taken = [];
+  const pick = list => {
+    const order = [...s.seen], oldest = [...list].sort((a, b) => order.indexOf(a[1] + a[2]) - order.indexOf(b[1] + b[2]))[0];
+    const other = fresh(list).length ? [] : spare();
+    const c = fresh(list).length ? one(s, fresh(list)) : other.length ? one(s, other) : oldest, key = c[1] + c[2];
+    taken.push(c);
+    s.seen.delete(key); s.seen.add(key); return c;
+  };
   const first = pick(OFFICE[s.rank]), second = pick(campaigning ? ORIGINS[s.origin].cards[r] : OFFICE[0]);
   const back = s.flags.filter(f => CALLBACKS[f] && !s.returned.includes(f));
   let third;
   if (back.length && s.rand() < .5) { const f = one(s, back); s.returned.push(f); third = CALLBACKS[f]; }
   else if (s.tenure >= 1 && s.rand() < .45 && fresh(HISTORY[s.rank]).length) third = pick(HISTORY[s.rank]);
   else if (!campaigning) third = pick(OFFICE[0]);
-  else { const roll = s.rand(); third = pick(roll < .3 ? GAMBLES[r] : roll < .45 ? [GENDERED[s.gender][r]] : roll < .7 ? OFFICE[s.rank] : EVENTS[r]); }
+  else { const roll = s.rand(); const pools = [GAMBLES[r], [GENDERED[s.gender][r]], OFFICE[s.rank], EVENTS[r]], want = roll < .3 ? 0 : roll < .45 ? 1 : roll < .7 ? 2 : 3;
+    third = pick(fresh(pools[want]).length ? pools[want] : fresh(pools.flat()).length ? pools.flat() : pools[want]); }
+  if (third === first || third === second) third = pick(OFFICE[s.rank].filter(c => c !== first && c !== second));
   return storyDue(s) ? [STORY[s.path.length], first, second] : shuffle([first, second, third], s.rand);
 }
 // 저장은 해와 해 사이(홈·선거)에만 한다
@@ -1005,14 +1057,23 @@ function unpack(text, rand) {
 }
 function startYear(s) {
   if (s.phase !== 'home') return false;
-  s.stage = Math.min(s.rank, 3); s.news = one(s, NEWS.filter(n => n !== s.news)); s.trend = s.news[1]; s.deck = draw(s); s.yearNews = []; s.phase = 'card';
+  s.stage = Math.min(s.rank, 3); s.news = one(s, NEWS.filter(n => n !== s.news)); s.trend = s.news[1]; s.deck = draw(s); s.yearNews = []; s.yearSaved = []; s.phase = 'card';
   s.before = { support: s.support, money: s.money, honor: s.honor, network: s.network };
   return true;
 }
 function decide(s, i) {
-  const card = s.deck[0], r = choose(s, i);
+  const card = s.deck[0], before = GUARD_KEYS.map(k => s[k]), r = choose(s, i);
   if (!r) return null;
+  r.saved = [];
+  GUARD_KEYS.forEach((key, n) => {
+    const m = s.team.find(t => GUARD[t] === n), loss = before[n] - s[key];
+    if (m === undefined || loss < 2) return;
+    const back = Math.ceil(loss / 2);
+    s[key] = clamp(s[key] + back);
+    r.saved.push(`🛡 ${STAFF[m][0]} 보좌관이 수습: ${GUARD_NAMES[n]} ${back} 회복`);
+  });
   if (STORY.includes(card)) s.path.push(i);
+  s.yearSaved = [...(s.yearSaved || []), ...r.saved];
   s.yearNews.push(r.result);
   // 커리어에서는 바닥나도 끝나지 않고 위기를 겪는다
   const empty = STATS.filter(([k]) => !s[k]);
@@ -1049,13 +1110,13 @@ function endYear(s) {
   s.honor = clamp(s.honor + 2);
   const delta = Object.fromEntries(Object.keys(s.before).map(key => [key, s[key] - s.before[key]]));
   const mood = delta.support >= 6 ? 0 : delta.support > -4 ? 1 : 2;
-  const report = { age: s.age, grow, delta, bills, passed, speeches, donation, news: [...s.yearNews], mood, replies: shuffle(REPLIES[mood], s.rand).slice(0, 3) };
+  const report = { age: s.age, grow, delta, bills, passed, speeches, donation, news: [...s.yearNews], mood, team: s.team.map(i => [STAFF[i][0], bonusText(STAFF[i])]), saved: [...(s.yearSaved || [])], replies: shuffle([...REPLIES[mood], ...MORE_REPLIES[mood]], s.rand).slice(0, 3) };
   s.age++; s.term++; s.tenure++;
   s.phase = electionDue(s) ? 'election' : s.age >= RETIRE_AGE ? 'retired' : 'home';
   return report;
 }
 
-const chance = (s, place, tactic) => clamp(Math.round(50 + (power(s) - NEED[s.rank] - place.pass) * 5) + ageEffect(s) + experience(s) + tacticBonus(s, tactic), s.rank === 4 ? 1 : 5, 95);
+const chance = (s, place, tactic) => clamp(Math.round(50 + (power(s) - NEED[s.rank] - place.pass) * 5) + ageEffect(s) + experience(s) + tacticBonus(s, tactic) + staffBonus(s), s.rank === 4 ? 1 : 5, 95);
 function promote(s) {
   s.rank++; s.term = 0; s.tenure = 0;
   s.history.push({ age: s.age, text: `${s.places[s.rank - 1]?.name || ''} ${ROLES[s.rank]} 당선`.trim() });
@@ -1105,6 +1166,7 @@ function legacy(s) {
   return { score, grade };
 }
 
+const MORE_REPLIES = [[["시장 상인","요즘 장사하면서 그 이름 제일 많이 들어"],["경로당","인사성이 아주 바르더라고"],["지역 신문","올해의 정치인 후보로 거론"],["배달 기사","골목길 고친 게 그분이라며?"],["직장인","점심시간에 다들 그 얘기"],["반대편 당원","솔직히 이번 건 잘했다"]],[["시장 상인","장사가 돼야 말이지, 누가 되든"],["경로당","명절에 한 번은 오겠지"],["지역 신문","뚜렷한 성과는 아직"],["배달 기사","현수막에서 본 것 같긴 해요"],["직장인","바빠서 뉴스를 못 봤네"],["학부모","공약은 언제 지키나요"]],[["시장 상인","표 받을 때만 오더니"],["경로당","얼굴 잊어버리겠어"],["지역 신문","흔들리는 리더십"],["배달 기사","그 앞 도로는 아직도 파였어요"],["직장인","세금이 아깝다"],["지지자였던 사람","내가 사람을 잘못 봤나"]]];
 const REPLIES = [
   [['시민게시판', '이 사람은 진짜 뭔가 다르다'], ['동네 맘카페', '우리 애 학교 앞 신호등 이분이 해줬어요'], ['정치 커뮤니티', '다음 선거 무조건 된다'], ['국밥집 손님', '관상이 큰일 할 상이야'], ['대학생 단톡', '연설 영상 봤는데 소름']],
   [['시민게시판', '일단 지켜본다'], ['정치 커뮤니티', '무난함. 근데 무난하면 안 뽑힘'], ['동네 맘카페', '누군지 잘 모르겠어요'], ['택시 기사', '다 거기서 거기지'], ['대학생 단톡', '아 그 사람? 이름은 들어봄']],
@@ -1300,14 +1362,19 @@ function chooseActivity() {
     ACTIVITIES.map(([name, desc, skills, stats], i) => [`${name}<small>${desc} · ${[...Object.entries(skills).map(([k, v]) => `${SKILLS.find(x => x[0] === k)[1]} +${v}`),
       ...Object.entries(stats).map(([k, v]) => `${STATS.find(x => x[0] === k)[1]} +${v}`)].join(' · ')}</small>`, () => { build(s, i); play('pick'); home(); }]));
 }
-const bonusText = m => [...Object.entries(m[2]).map(([k, v]) => `${SKILLS.find(x => x[0] === k)[1]} +${v}`),
-  ...m[3].map((v, n) => v ? `${['지지율', '자금', '청렴', '인맥'][n]} ${v > 0 ? '+' : ''}${v}` : '').filter(Boolean)].join(' · ');
 function team() {
   const open = i => UNLOCK[i][1](s), offer = STAFF.map((_, i) => i).filter(i => !s.team.includes(i)).sort((a, b) => open(b) - open(a));
   const blocked = s.team.length >= TEAM_MAX ? '자리가 다 찼습니다' : s.hiredAt === s.age ? '올해는 이미 영입했습니다' : '';
-  popup(`<div class="sub">자금 ${s.money}</div><h2>보좌진</h2><p class="sub">${blocked || '조건을 달성하면 새 사람을 부를 수 있습니다. 효과는 해마다 쌓입니다.'}</p>`, [
+  popup(`<div class="sub">자금 ${s.money}</div><h2>보좌진</h2>
+    <h3>재직 중 ${s.team.length} / ${TEAM_MAX}${s.team.length ? ` · 선거 +${staffBonus(s)}%` : ''}</h3>
+    ${s.team.map(i => `<div class="mate"><b>${STAFF[i][0]} · ${STAFF[i][1]}</b>🛡 ${roleText(i)}<br>해마다 ${bonusText(STAFF[i])}</div>`).join('') || '<p class="sub">아직 없습니다.</p>'}
+    <h3>영입 후보</h3><p class="sub">${blocked || '조건을 달성하면 새 사람을 부를 수 있습니다. 효과는 해마다 쌓입니다.'}</p>`, [
     ['닫기', home],
-    ...offer.map(i => [`${STAFF[i][0]} · ${STAFF[i][1]}<small>${open(i) ? `영입비 ${STAFF[i][4]}` : `🔒 ${UNLOCK[i][0]}`} · 해마다 ${bonusText(STAFF[i])}</small>`, () => { if (hire(s, i)) play('win'); home(); }, !!blocked || !open(i) || s.money < STAFF[i][4]]),
+    ...offer.map(i => [`${STAFF[i][0]} · ${STAFF[i][1]}<small>${open(i) ? `영입비 ${STAFF[i][4]}` : `🔒 ${UNLOCK[i][0]}`}<br>🛡 ${roleText(i)}<br>해마다 ${bonusText(STAFF[i])}</small>`, () => {
+      if (!hire(s, i)) return home();
+      play('win'); home();
+      popup(`<div class="sub">새 식구</div><h2>${STAFF[i][0]} 합류!</h2><div class="mate"><b>${STAFF[i][1]}</b>🛡 ${roleText(i)}<br>해마다 ${bonusText(STAFF[i])}<br>선거 당선 가능성 +${STAFF_VOTE}%</div>`, [['함께 가자', () => {}]]);
+    }, !!blocked || !open(i) || s.money < STAFF[i][4]]),
     ...s.team.map(i => [`${STAFF[i][0]} 내보내기`, () => { s.team = s.team.filter(x => x !== i); home(); team(); }]),
   ], true);
 }
@@ -1319,7 +1386,7 @@ function home() {
   screen(`<div class="card">${profile()}${steps()}</div>
     <div class="card"><h3>${left <= 0 ? '선거의 해' : `${ROLES[s.rank + 1]} 도전까지 ${left}년`}</h3><div class="sub">${s.rank === 4 ? '대선' : '선거'}는 ${TERM[s.rank]}년마다 열립니다${s.rank === 4 ? ` · 대선 출마 ${MIN_AGE[4]}세부터` : ''}${experience(s) ? ` · 경력 +${experience(s)}%` : ''}${ageEffect(s) < 0 ? ` · 나이 ${ageEffect(s)}%` : ''}</div>
       ${s.rank < 4 ? `<div class="sub">현재 정치력 ${power(s)} · 당선 기준 약 ${NEED[s.rank]}</div>` : '<div class="sub">다음은 대선입니다</div>'}</div>
-    <div class="card"><h3>보좌진 ${s.team.length} / ${TEAM_MAX}</h3>${s.team.map(i => `<div class="line"><span>${STAFF[i][0]} · ${STAFF[i][1]}</span><b>${bonusText(STAFF[i])}</b></div>`).join('') || '<p class="sub">아직 곁에 아무도 없습니다.</p>'}
+    <div class="card"><h3>보좌진 ${s.team.length} / ${TEAM_MAX}</h3>${s.team.map(i => `<div class="line"><span>${STAFF[i][0]} · ${STAFF[i][1]}<br><small>🛡 ${roleText(i)}</small></span><b>${bonusText(STAFF[i])}</b></div>`).join('') || '<p class="sub">아직 곁에 아무도 없습니다. 보좌관은 1명당 선거 +3%, 사건 손해 막기, 해마다 능력 성장을 줍니다.</p>'}
       <button class="opt" data-staff><span>보좌진 영입·관리<small>한 해에 한 명 영입</small></span></button></div>
     ${s.news ? `<div class="card"><h3>${s.story ? `검은 수첩 ${s.path.length} / ${STORY.length}` : '지난 큰 뉴스'}</h3><div class="sub">${s.news[0]} · 유리한 전략: ${TACTICS[s.news[1]][0]}</div></div>` : ''}
     <div class="card"><h3>여론과 살림</h3>${STATS.map(([k, n]) => bar(n, s[k])).join('')}</div>
@@ -1368,7 +1435,7 @@ function event(note = '') {
       const before = Object.fromEntries(STATS.map(([k]) => [k, s[k]]));
       const r = decide(s, +i);
       if (!r) return;
-      const show = () => { busy = false; play(r.risk ? r.ok ? 'win' : 'lose' : 'pick'); event(`${r.risk ? r.ok ? '[성공] ' : '[실패] ' : ''}${say(r.result)}${r.crisis ? '<br>⚠️ ' + r.crisis : ''}<div>${changes(before)}</div>`); };
+      const show = () => { busy = false; play(r.risk ? r.ok ? 'win' : 'lose' : 'pick'); event(`${r.risk ? r.ok ? '[성공] ' : '[실패] ' : ''}${say(r.result)}${r.crisis ? '<br>⚠️ ' + r.crisis : ''}<div>${changes(before)}</div>${r.saved.map(x => `<small class="saved">${x}</small>`).join('')}`); };
       if (!r.risk) return show();
       busy = true;
       $('stage').querySelectorAll('button').forEach(b => b.disabled = true);
@@ -1394,6 +1461,7 @@ function report(r) {
       <div class="line"><span>후원금 흐름</span><b>${r.donation >= 0 ? '흑자' : '적자'}${signed(r.donation)}</b></div>
       ${STATS.map(([k, n]) => `<div class="line"><span>${n}</span><b>${s[k]}${signed(r.delta[k])}</b></div>`).join('')}</div>
     <div class="card"><h3>능력 성장</h3>${SKILLS.map(([k, n]) => bar(n, s.skills[k], signed(r.grow[k]))).join('')}</div>
+    ${r.team.length ? `<div class="card"><h3>보좌진 활약</h3>${r.team.map(([n, b]) => `<div class="line"><span>${n}</span><b>${b}</b></div>`).join('')}${r.saved.map(x => `<p class="sub">${x}</p>`).join('')}</div>` : ''}
     <div class="card"><h3>시민들의 소리</h3>${r.replies.map(([who, text]) => `<div class="reply"><small>${who}</small>${text}</div>`).join('')}</div>`,
     '확인', home);
 }
