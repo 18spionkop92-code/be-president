@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="청와대로">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230b1020'/><path d='M6 30Q32 8 58 30z' fill='%232f62b5'/><path d='M14 30h36v22H14z' fill='%23d9b45a'/></svg>">
+<title>청와대로 가는 길</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#201c15;--paper:#f3edde;--gold:#d9b45a;--red:#9b1f2a;--serif:"Noto Serif KR","바탕",Batang,serif}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:#ece6d8;font:15px/1.7 "Noto Sans KR","맑은 고딕",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:hidden;
+    background:radial-gradient(ellipse at 50% -10%,#33436b,#111727 50%,#05070d) fixed}
+  body::before{content:'';position:fixed;inset:-20% -20% 0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 0,#d9b45a0d 0 4deg,transparent 4deg 13deg);animation:sway 14s ease-in-out infinite alternate}
+  main{position:relative;max-width:560px;margin:0 auto;padding:12px 14px 120px}
+  header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d9b45a55;padding-bottom:8px;margin-bottom:14px;font:700 14px var(--serif);letter-spacing:.2em;color:var(--gold)}
+  header button{font:12px "Noto Sans KR",sans-serif;background:none;border:1px solid #d9b45a55;color:#ece6d8;padding:3px 10px;margin-left:6px;cursor:pointer}
+  h1,h2,h3,.serif{font-family:var(--serif)}
+  h2{font-size:22px;line-height:1.5;margin:8px 0 12px}
+  h3{font-size:13px;letter-spacing:.35em;color:var(--red);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+  h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#9b1f2a88,transparent)}
+  .card{position:relative;background:linear-gradient(175deg,#f7f2e5,#e7dec8);color:var(--ink);border-radius:3px;padding:24px 26px;margin-bottom:14px;box-shadow:0 20px 50px #000b,inset 0 0 0 1px #fff8,inset 0 0 70px #8a764226;animation:up .45s cubic-bezier(.2,.9,.3,1) both}
+  .card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}
+  .sub{color:#776d58;font-size:13px}
+  button{font:inherit;cursor:pointer}
+  .opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:transparent;border:1px solid #201c1540;border-left:4px solid var(--gold);padding:13px 16px;margin-top:10px;color:inherit;font-weight:700;transition:transform .15s,background .15s,color .15s}
+  .opt:hover,.opt[aria-pressed=true]{background:#1c2338;color:#f3edde;transform:translateX(5px)}
+  .opt small{display:block;font-weight:400;font-size:12.5px;opacity:.7;margin-top:3px}
+  .opt .odds{margin-left:auto;flex:none;font:900 16px var(--serif);color:var(--red)}
+  .opt:hover .odds,.opt[aria-pressed=true] .odds{color:var(--gold)}
+  .main{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:min(532px,calc(100% - 28px));z-index:5;overflow:hidden;border:1px solid var(--gold);outline:3px solid #000a;padding:16px;color:#fff4d6;font:900 17px var(--serif);letter-spacing:.18em;background:linear-gradient(#b32935,#741019);box-shadow:0 12px 30px #000c}
+  .main::after{content:'';position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,#fff6,transparent);animation:shine 3.2s infinite}
+  .main:disabled{filter:grayscale(1);opacity:.5}
+  .hero{text-align:center;padding:34px 26px 22px;background:linear-gradient(180deg,#1b2645,#0c101d);color:var(--paper);border:1px solid #d9b45a66;box-shadow:0 20px 60px #000c,inset 0 0 0 5px #0c101d,inset 0 0 0 6px #d9b45a55}
+  .hero h1{font-size:clamp(34px,10vw,48px);line-height:1.3;margin:10px 0;font-weight:900;background:linear-gradient(#fff3c4,#d9b45a 55%,#8f6a1c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #d9b45a66)}
+  .hero .sub{color:#a9b2c9}.hero svg{width:100%;height:auto;margin-top:8px}
+  .hero .steps span{color:#8b93ab}.hero .steps .now{color:#fff}
+  .me{display:flex;gap:16px;align-items:center}
+  .me svg{width:80px;height:96px;flex:none;background:linear-gradient(#cfd6e2,#eef0f4);border:3px solid #fff;outline:1px solid #201c1566;transform:rotate(-2deg);box-shadow:0 5px 12px #0005}
+  .me b{display:block;font:900 24px var(--serif)}
+  .tag{display:inline-block;background:#1c2338;color:var(--gold);padding:1px 10px;font-size:12px;font-weight:700;margin-right:4px}
+  .steps{display:flex;margin-top:18px}
+  .steps span{flex:1;text-align:center;font-size:11.5px;color:#8a7f68;position:relative}
+  .steps span::before{content:'';display:block;width:13px;height:13px;transform:rotate(45deg);background:#cbbfa0;margin:0 auto 7px;position:relative;z-index:1}
+  .steps span::after{content:'';position:absolute;top:6px;left:-50%;width:100%;height:2px;background:#cbbfa0}
+  .steps span:first-child::after{display:none}
+  .steps .got{color:#8a6714;font-weight:700}.steps .got::before,.steps .got::after{background:linear-gradient(90deg,#b88a24,#e7c56c)}
+  .steps .now{color:var(--red);font-weight:900}.steps .now::before{background:var(--red);animation:pulse 1.6s infinite}
+  .bar{display:grid;grid-template-columns:56px 1fr 62px;gap:10px;align-items:center;font-size:13px;margin:8px 0}
+  .bar i{height:10px;background:#201c151c;overflow:hidden}.bar u{display:block;height:100%;background:linear-gradient(90deg,#24335c,#4a66a8 70%,#d9b45a);animation:grow .9s cubic-bezier(.2,.9,.3,1) both;transform-origin:left}
+  .bar b{text-align:right;font-family:var(--serif)}
+  .up{color:var(--red);font-size:12px}.down{color:#24549b;font-size:12px}
+  .line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted #201c1550;font-size:14px}.line b{text-align:right;font-family:var(--serif)}
+  .masthead{text-align:center;font:900 34px var(--serif);letter-spacing:.5em;text-indent:.5em;border-bottom:4px double var(--ink);padding-bottom:6px}
+  .dateline{display:flex;justify-content:space-between;font-size:11px;border-bottom:1px solid var(--ink);padding:3px 0;margin-bottom:12px}
+  .headline{font:900 27px/1.4 var(--serif);text-align:center;margin:12px 0}
+  .news{font:700 16px/1.6 var(--serif);padding:9px 0;border-bottom:1px solid #201c1530}
+  .flash{background:#1c2338;color:var(--paper);border-left:5px solid var(--red);padding:12px 18px;margin-bottom:12px;font:700 16px var(--serif);animation:slam .4s both}
+  .reply{border-left:3px solid var(--gold);padding:6px 12px;margin-top:10px;font-size:14px}.reply small{color:#8a7f68;display:block}
+  .who{display:flex;gap:12px;align-items:center}.seal{width:48px;height:48px;flex:none;border-radius:50%;background:#1c2338;color:var(--gold);display:grid;place-items:center;font:900 20px var(--serif);border:2px solid var(--gold)}
+  .who small{display:block;color:#776d58;font-size:12px}
+  .maker{display:flex;justify-content:center;margin-bottom:14px}.maker svg{width:180px;height:216px;background:linear-gradient(#cfd6e2,#eef0f4);border:5px solid #fff;box-shadow:0 10px 25px #0006;transform:rotate(-1.5deg)}
+  .row{display:flex;gap:5px;align-items:center;margin-top:8px}.row>span{width:46px;flex:none;font-size:12px;color:#776d58}
+  .row button{flex:1;border:1px solid #201c1540;background:transparent;padding:6px 0;font-size:12.5px;white-space:nowrap}
+  .row button[aria-pressed=true]{background:#1c2338;color:var(--gold)}
+  input{flex:1;min-width:0;font:inherit;background:#fffdf6;border:1px solid #201c1555;padding:8px 12px}
+  .logo{width:48px;height:48px;flex:none}
+  .big{font:900 68px/1.2 var(--serif);text-align:center;color:var(--red)}
+  .stamp{display:inline-block;border:5px double var(--red);color:var(--red);font:900 44px var(--serif);letter-spacing:.25em;text-indent:.25em;padding:4px 20px;transform:rotate(-8deg);animation:slam .5s cubic-bezier(.2,1.6,.4,1) both}
+  .tv{background:linear-gradient(180deg,#14203f,#090d18);color:#fff;border:1px solid #d9b45a88}
+  .live{display:inline-block;background:var(--red);padding:0 10px;font-size:12px;font-weight:700;animation:blink 1s steps(2) infinite}
+  .cand{margin-top:18px;font-family:var(--serif)}.cand div{display:flex;justify-content:space-between;align-items:baseline}.cand b{font-size:30px}
+  .cand i{display:block;height:20px;background:#fff1}.cand u{display:block;height:100%;width:0;transition:width .12s linear}
+  .map text{fill:#fff;font-size:14px;font-weight:700;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#0008;stroke-width:3px}
+  .tally{display:flex;height:30px;overflow:hidden;color:#fff;font:900 14px/30px var(--serif);text-align:center}.tally div{transition:width .6s}
+  .acts{display:flex;flex-wrap:wrap;gap:6px}.acts button{flex:1 1 30%;border:1px solid var(--gold);padding:10px 4px;background:#1c2338;color:#f3edde;font-weight:700;font-size:13px}.acts button:disabled{opacity:.35}
+  .bit{position:fixed;top:-20px;width:8px;height:18px;pointer-events:none;z-index:9}
+  @keyframes up{from{opacity:0;transform:translateY(26px) rotate(.6deg)}}
+  @keyframes slam{from{opacity:0;transform:scale(2.6) rotate(-20deg)}}
+  @keyframes shine{60%,100%{left:110%}}
+  @keyframes sway{to{transform:rotate(6deg)}}
+  @keyframes grow{from{transform:scaleX(0)}}
+  @keyframes pulse{50%{box-shadow:0 0 0 7px #9b1f2a22}}
+  @keyframes blink{50%{opacity:.4}}
+  @media (max-width:480px){.card{padding:20px 18px}.masthead{font-size:26px}.headline{font-size:22px}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .quest{padding-top:0;overflow:hidden;border-top:6px solid var(--tint)}
+  .band{display:flex;justify-content:space-between;margin:0 -26px 18px;padding:8px 26px;background:var(--tint);color:#fff4d6;font:700 13px var(--serif);letter-spacing:.2em}
+  .band span{letter-spacing:0;opacity:.8}
+  .who svg{width:74px;height:88px;flex:none;background:linear-gradient(#cfd6e2,#eef0f4);border:3px solid #fff;box-shadow:0 4px 10px #0005}
+  .who b{font:700 16px var(--serif)}
+  .quest h2{margin:18px 0 8px;font-size:25px}
+  .say{position:relative;font:500 17px/2 var(--serif);margin:0 0 18px;padding-left:16px;border-left:3px solid var(--tint)}
+  .opt i{flex:none;width:30px;height:30px;display:grid;place-items:center;font:900 14px var(--serif);border:1px solid currentColor;border-radius:50%;opacity:.8}
+  .opt>span{flex:1}
+  .opt.risk{border-left-color:var(--red);background:linear-gradient(90deg,#9b1f2a14,transparent)}
+  .opt.risk:hover{background:#4a1219}
+  .opt em{display:block;height:4px;margin-top:5px;background:linear-gradient(90deg,#b32935,#d9b45a)}
+  .opt:disabled{opacity:.5}
+  .chip{display:inline-block;font:700 12px "Noto Sans KR",sans-serif;padding:0 8px;margin:6px 5px 0 0;border:1px solid}
+  .chip.plus{color:#8fe0a8}.chip.minus{color:#ff9aa0}
+  @media (max-width:480px){.band{margin:0 -18px 16px;padding:8px 18px}.quest h2{font-size:21px}}
+  .modal{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:18px;background:#05070dd9;overflow:auto}
+  .modal .card{width:min(440px,100%);margin:0;text-align:center;border:2px solid var(--gold);animation:pop .45s cubic-bezier(.2,1.5,.4,1) both}
+  .modal .go:disabled{filter:grayscale(1);opacity:.55;cursor:default}
+  .modal .logo{margin:0 auto}
+  .ask{font-size:30px;line-height:1.45;font-weight:900}
+  .hero .sub{margin-bottom:0}
+  .go{display:block;width:100%;margin-top:16px;padding:14px;border:1px solid var(--gold);background:linear-gradient(#b32935,#741019);color:#fff4d6;font:900 17px var(--serif);letter-spacing:.15em}
+  .modal .opt{flex-direction:column;justify-content:center;gap:0;text-align:center}
+  @keyframes pop{from{opacity:0;transform:scale(.7)}}
+  .modal{align-content:safe center}
+  .modal .opt:disabled{cursor:default}
+  .modal .go small{display:block;margin-top:8px;font:500 14px/1.6 "Noto Sans KR",sans-serif;letter-spacing:0;color:#fff;opacity:1;word-break:keep-all}
+  .modal .opt small{font-size:14px;line-height:1.6;opacity:1;word-break:keep-all}
+  .scene{display:block;width:100%;height:auto;border:1px solid #d9b45a66;border-radius:4px}
+  .quest.tale{background:#12101a;color:#efe7d4;border:1px solid #d9b45a55;border-top:6px solid #b32935;box-shadow:0 0 60px #b3293540}
+  .quest.tale .scene{margin:0 0 16px}
+  .quest.tale .say,.quest.tale h2,.quest.tale .who b{color:#f3ead2}
+  .quest.tale .who small{color:#b9ad92}
+  .quest.tale .say{border-left-color:#b32935}
+  .quest.tale .opt{background:#1e1a2a;color:#f3ead2;border-color:#d9b45a55}
+  .quest.tale .opt:hover{background:#7d1720}
+  body.story::after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,transparent 30%,#000d 100%)}
+  .modal.cine{background:radial-gradient(ellipse at 50% 40%,#2a1020,#000 75%)}
+  .modal.cine .card{background:#0b0910;color:#f3ead2;animation:pop .9s ease-out both}
+  .modal.cine h2{color:#f3ead2;margin:6px 0 4px}
+  .chapter{margin-top:18px;color:#d9b45a;font:700 13px var(--serif);letter-spacing:.35em}
+  .scene .blink{animation:blink 2.6s ease-in-out infinite}
+  .scene .rain{animation:rain .7s linear infinite}
+  .scene .flash-r{animation:blink 1s steps(2) infinite}
+  .scene .flash-b{animation:blink 1s steps(2) -.5s infinite}
+  .scene .camflash{opacity:0;animation:camflash 2.8s linear infinite}
+  @keyframes blink{50%{opacity:.25}}
+  @keyframes rain{to{transform:translate(-9px,32px)}}
+  @keyframes camflash{0%,6%{opacity:1}12%,100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.scene *{animation:none!important}}
+  /* 폰: 손가락 크기 버튼, 확대 방지, 아이폰 노치·홈 막대 */
+  html{-webkit-text-size-adjust:100%}
+  body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  input{font-size:16px!important}
+  .main{bottom:calc(14px + env(safe-area-inset-bottom))}
+  main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+  .modal{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+  @media (pointer:coarse){#records,#mute,.row button{min-height:44px}}
+  @media (max-width:360px){.row{flex-wrap:wrap}.row>span{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <header><span>청와대로 가는 길</span><span><button id="records">역대 기록</button><button id="mute">소리 켬</button></span></header>
+  <div id="stage" aria-live="polite"></div>
+</main>
+
+<script id="data">
+// 모든 나라·인물·기업·사건은 가상이다.
+const RANKS = ['시의원', '구청장', '국회의원', '당대표', '대통령'];
+const STATS = [['support', '지지율', '#c4464e'], ['money', '자금', '#c2a45a'], ['honor', '청렴', '#7fa9a0'], ['network', '인맥', '#7f93bd']];
+const PASS = [58, 65, 72, 79];
+const CARDS_PER_STAGE = 6;
+
+const CAST = {
+  yoon: ['윤', '윤서진', '보좌관. 당신보다 당신의 선거를 더 원한다'],
+  ma: ['마', '마태건', '태건그룹 회장. 빚을 잊는 법이 없다'],
+  seo: ['서', '서하린', '탐사보도 기자'],
+  kang: ['강', '강도현', '대학 동기, 그리고 평생의 맞수'],
+  jung: ['정', '정만섭', '5선 의원. 당신을 정치판에 들인 스승'],
+  mom: ['모', '어머니', '시장에서 국밥집을 한다'],
+  dispatch: ['속', '긴급 보고', '새벽에 걸려온 전화'],
+  dad: ['부', '아버지', '4선 의원 출신. 가문의 이름이 먼저다'],
+  boss: ['최', '최검사장', '당신을 키웠고, 당신의 약점을 안다'],
+  comrade: ['민', '한지민', '10년 동지. 변절을 가장 싫어한다'],
+  partner: ['박', '박이사', '공동창업자. 지분과 비밀을 나눠 가졌다'],
+};
+
+// [인물, 제목, 상황, 선택×3: [말, 지지, 자금, 청렴, 인맥, 다음날 기사, 남는 흔적?]]
+const EVENTS = [
+  [ // 시의원
+    ['yoon', '첫 선거비용', '"후보님, 통장에 남은 돈으로는 현수막 세 장이 전부입니다. 마태건 회장이 조건 없이 돕겠다는데요. 조건 없이요."',
+      ['받는다. 일단 당선이 먼저다', 4, 26, -14, 6, '신인 후보, 이례적 물량 공세', 'ma'], ['전셋집을 담보로 잡는다', 3, 10, 6, -3, '"다 걸었다" 신인의 배수진'], ['돈 없이 골목을 걸어서 돈다', 9, -12, 8, 0, '구두 밑창이 닳은 후보']],
+    ['kang', '맞수의 제안', '"같은 지역에서 피 볼 것 있냐. 네가 이번에 양보하면 다음엔 내가 민다. 약속하지."',
+      ['거절하고 정면승부', 10, -10, 4, -6, '동창끼리 정면충돌', 'rival'], ['손을 잡되 각서를 요구한다', -2, 6, -4, 14, '물밑 합의설 솔솔'], ['기자들 앞에서 제안을 폭로한다', 12, 0, 2, -14, '"뒷거래 거부" 선언 파장', 'rival']],
+    ['dispatch', '새벽의 화재', '재개발 구역 판잣집에 불이 났다. 당신의 유세차가 소방로를 막고 있었다는 말이 돈다.',
+      ['사실을 인정하고 유세를 멈춘다', -8, -6, 15, 2, '후보의 이례적 자백 "제 책임"'], ['운전원 개인의 실수로 정리한다', 3, 0, -16, 3, '캠프 "후보와 무관"', 'driver'], ['밤새 이재민 곁을 지킨다. 해명은 미룬다', 10, -8, -4, 0, '잿더미에서 밤샌 후보']],
+    ['seo', '첫 인터뷰', '"공약집 7쪽과 23쪽이 서로 모순인데, 직접 읽어보긴 하셨어요?"',
+      ['"안 읽었습니다. 오늘 고치겠습니다"', 3, 0, 12, 4, '솔직한 신인, 공약 수정', 'seo'], ['유창하게 둘러댄다', 9, 0, -9, 0, '달변의 신인 등장'], ['인터뷰를 끊고 나간다', -10, 0, 0, -5, '후보, 질문 중 퇴장']],
+    ['jung', '스승의 숙제', '"정치는 빚지는 일이야. 상인회장 아들 취업 하나만 챙겨 주면 시장 표 이천이 온다."',
+      ['알겠습니다', 8, 4, -13, 10, '상인회, 전격 지지 선언', 'job'], ['선생님, 그건 못 합니다', -4, -3, 12, -12, '원로와 신인의 냉기류'], ['취업 상담 창구를 공약으로 만든다', 6, -9, 6, 3, '"한 명 말고 모두의 일자리"']],
+    ["kang","벽보","밤사이 당신의 벽보에만 낙서가 됐다. 윤서진이 CCTV를 확보했는데, 범인은 강도현 캠프의 대학생이다.",["조용히 불러 타이르고 끝낸다",3,0,10,8,"\"청년의 실수, 묻지 않겠다\""],["영상을 공개한다",11,0,-3,-8,"상대 캠프 벽보 훼손 파문"],["우리도 똑같이 갚아준다",4,-3,-15,0,"벽보 전쟁, 유권자 눈살"]],
+    ["yoon","토론회 대본","\"상대 질문지를 미리 구했습니다. 어디서 났는지는 묻지 마세요.\"",["읽고 외운다",13,0,-14,0,"토론 압승, 준비된 신인"],["읽지 않고 찢는다",2,0,11,0,"더듬었지만 진심이었다"],["사회자에게 유출을 알린다",5,0,13,-10,"질문지 유출, 토론 연기"]],
+    ["dispatch","경로당 점심","투표를 사흘 앞두고 경로당에서 식사를 대접해 달라는 연락이 왔다. \"다들 그렇게 해.\"",["대접한다",10,-10,-15,6,"경로당 표심 결집"],["밥 대신 배식 봉사를 한다",7,0,6,2,"앞치마 두른 후보"],["단호히 거절한다",-5,0,9,-6,"\"정 없는 후보\""]],
+  ],
+  [ // 구청장
+    ['ma', '재개발', '"구청장님, 저 언덕에 42층이 올라가면 구의 얼굴이 바뀝니다. 지금 사는 300가구야… 어디든 가겠지요."',
+      ['인허가를 서두른다', 6, 24, -16, 10, '낙후지 천지개벽 예고', 'ma'], ['세입자 이주대책을 조건으로 건다', 8, -8, 10, -6, '"삽보다 사람이 먼저"'], ['백지화한다', 4, -14, 14, -14, '42층의 꿈 무산… 재계 반발']],
+    ['dispatch', '폭우의 밤', '시간당 110mm. 저지대 반지하와 마 회장의 신축 상가, 배수펌프는 한 곳에만 보낼 수 있다.',
+      ['반지하로 보낸다', 10, -6, 12, -10, '인명피해 0… 상가는 침수'], ['상가로 보낸다', -14, 18, -10, 10, '반지하 주민 "우린 뒷전"', 'flood'], ['직접 물에 들어가 주민을 업어 나른다', 16, -10, 4, -2, '흙탕물 속 구청장 사진 1면']],
+    ['yoon', '여론조사', '"차기 국회의원 적합도, 강도현이 7%p 앞섭니다. 댓글 작업하는 업체를 하나 알아 뒀습니다."',
+      ['진행시켜. 나는 못 들은 거다', 14, -10, -18, 0, '온라인 여론 급반전', 'bots'], ['당장 그 번호 지워', -4, 0, 12, 0, '답보 상태 지지율'], ['대신 강도현의 과거를 판다', 9, -6, -10, -6, '맞수 겨냥 검증 공방', 'rival']],
+    ['seo', '제보', '"구청 간부가 업체에서 골프 접대를 받았어요. 내일 씁니다. 하실 말씀 있으세요?"',
+      ['먼저 직위해제하고 감사를 연다', 4, 0, 14, -10, '구청장, 제 식구에 칼', 'seo'], ['광고 예산으로 데스크를 움직인다', 0, -16, -16, 6, '해당 기사는 실리지 않았다', 'spike'], ['"보도 후 법대로 하겠습니다"', -5, 0, 3, 2, '"원론적 입장"']],
+    ['jung', '줄 세우기', '"다음 총선 공천, 내가 힘쓸 수 있지. 구청 산하기관장 자리에 내 사람 둘만 앉히게."',
+      ['앉힌다', -5, 6, -12, 18, '산하기관 낙하산 논란', 'job'], ['공개 채용에 지원하시라 한다', 6, 0, 13, -16, '스승에게도 문은 하나'], ['한 자리만 내준다', 0, 3, -6, 8, '절묘한 인사, 뒷말은 반반']],
+    ["dispatch","청사 신축","낡은 구청사를 새로 짓자는 안이 올라왔다. 직원들은 비가 새는 천장 아래서 일한다.",["랜드마크급으로 짓는다",3,-18,-5,10,"호화 청사 논란"],["수리만 하고 복지관을 짓는다",12,-10,8,-6,"\"구청은 비가 새도 됩니다\""],["민간 임대를 섞어 돈 없이 짓는다",4,14,-8,6,"민자 청사, 특혜 시비"]],
+    ["seo","업무추진비","\"구청장님 법인카드, 주말에 고깃집에서 열네 번 긁혔던데요.\"",["전 내역을 공개하고 반납한다",2,-12,14,-4,"업무추진비 전면 공개"],["\"직원 격려였다\"고 해명한다",-9,0,-6,4,"\"격려를 왜 주말에\""],["비서실 착오로 돌린다",-2,0,-13,-6,"비서만 징계"]],
+    ["ma","기부 천사","\"장학재단에 30억을 내겠습니다. 재단 이름에 구청장님 호를 붙이지요.\"",["감사히 받는다",10,8,-12,8,"태건·구청 장학재단 출범","ma"],["이름을 빼고 받는다",8,0,3,3,"무기명 30억 장학금"],["정중히 거절한다",-4,0,10,-8,"\"장학금을 걷어찼다\""]],
+  ],
+  [ // 국회의원
+    ['jung', '당론', '"내일 표결, 당론은 찬성이야. 자네 지역구엔 독이라는 거 알아. 그래도 찬성해."',
+      ['찬성한다', -9, 8, -4, 16, '초선의 충성'], ['반대표를 던진다', 14, -6, 8, -15, '당론 깬 초선, 징계 거론'], ['표결 직전 자리를 비운다', -6, 0, -10, 2, '"화장실 정치" 조롱']],
+    ['ma', '국정감사', '"내일 국감에 제 이름이 올랐더군요. 의원님과 저의 오랜 우정을 생각해서…"',
+      ['증인 명단에서 빼 준다', -6, 22, -18, 10, '태건 회장 국감 불출석', 'ma'], ['증인석에 세우고 직접 묻는다', 16, -12, 14, -12, '"회장님, 기억 안 나십니까"', 'enemy'], ['질의 내용을 미리 알려준다', 4, 12, -13, 6, '맥 빠진 국감', 'ma']],
+    ['seo', '녹취', '"당 중진의 비리 녹취가 있어요. 의원님이 국회에서 틀어 주면 면책특권이 적용되죠."',
+      ['본회의장에서 튼다', 17, 0, 10, -20, '초선의 폭탄, 당 발칵'], ['당 지도부에 먼저 가져가 거래한다', -3, 14, -14, 18, '중진 돌연 총선 불출마'], ['검찰에 정식으로 넘긴다', 5, 0, 13, -6, '"법의 시간" 수사 착수']],
+    ['yoon', '보좌관의 고백', '"의원님, 후원금 장부에 제가 손을 댔습니다. 아버지 수술비였습니다."',
+      ['내 돈으로 메우고 덮는다', 0, -18, -13, 6, '(보도되지 않았다)', 'ledger'], ['해고하고 신고한다', 3, 0, 14, -10, '의원실 회계 자진 신고'], ['함께 기자 앞에 선다', -9, -6, 17, 3, '"제 관리 책임입니다"']],
+    ['kang', '토론회', '"너 처음 선거 때 일, 기억하지? 난 다 기억해."',
+      ['"그래, 전부 말하자. 너부터"', 12, 0, -6, -8, '난타전 시청률 최고', 'rival'], ['내 약점은 내가 먼저 꺼낸다', 8, 0, 10, 0, '"제 이야기부터 하겠습니다"'], ['웃으며 화제를 정책으로 돌린다', 3, 0, 4, 5, '품격 있는 회피']],
+    ['dispatch', '파업', '물류 파업 9일째. 약국에 약이 떨어지기 시작했고, 노조 위원장은 당신의 전화만 받는다.',
+      ['밤샘 중재에 들어간다', 12, -8, 6, 6, '새벽 4시 극적 타결'], ['강제 복귀 법안에 앞장선다', 5, 14, -6, -4, '강경파의 새 얼굴'], ['천막에 함께 앉는다', 9, -10, 8, -12, '의원, 파업 천막 동조']],
+    ["dispatch","쪽지 예산","예산안 마감 새벽, 지역구 다리 예산을 쪽지로 밀어 넣을 기회가 왔다. 대신 어디선가 복지 예산이 깎인다.",["쪽지를 넣는다",14,6,-12,4,"지역 숙원 다리 착공"],["정식 심사를 요청한다",-4,0,12,-4,"다리 예산 올해도 무산"],["다리 대신 복지 예산을 지킨다",5,0,10,-8,"\"다리보다 급식\""]],
+    ["yoon","삭발","\"법안 저지에 삭발만 한 그림이 없습니다. 카메라는 제가 부르겠습니다.\"",["머리를 민다",13,0,-3,4,"초선의 삭발 투혼"],["필리버스터로 대신한다",7,0,8,0,"논리로 버틴 밤"],["\"쇼는 안 합니다\"",-5,0,9,-10,"당내서 \"혼자 고고하다\""]],
+    ["jung","외교 결례","상임위 방문 중 상대국 대사가 우리 역사를 모욕했다. 카메라는 아직 켜져 있다.",["자리를 박차고 나온다",15,0,2,-8,"\"그 말 취소하십시오\""],["통역을 멈추고 조용히 항의한다",4,0,6,8,"비공개 사과 받아내"],["못 들은 척 마친다",-11,4,0,5,"\"굴욕 방문\" 비판"]],
+  ],
+  [ // 당대표
+    ['jung', '스승의 차례', '"자네가 쇄신을 외치면 첫 번째 목이 나라는 거, 알고 있지?"',
+      ['불출마를 요청한다', 13, -6, 12, -12, '제자가 스승을 베다'], ['비례 상위 순번을 약속한다', -10, 10, -10, 14, '"쇄신 없는 쇄신"'], ['함께 내려놓자고 설득한다', 6, -4, 8, 4, '원로의 아름다운 퇴장']],
+    ['kang', '적과의 동침', '"이대로면 둘 다 진다. 내가 총리, 네가 대통령. 마지막 거래다."',
+      ['손을 잡는다', -4, 10, -10, 22, '"야합인가 통합인가"'], ['거절한다', 8, -6, 8, -8, '독자 노선 선언'], ['당원 투표에 부친다', 6, -10, 12, 2, '당의 운명, 당원 손에']],
+    ['dispatch', '접경의 총성', '새벽 3시, 접경에서 총격. 정부 발표 전인데 기자들이 당 대표의 입을 기다린다.',
+      ['확인될 때까지 기다리자고 한다', -5, 0, 10, 4, '"신중함인가 침묵인가"'], ['초강경 성명을 낸다', 14, 4, -8, -6, '대표 "단 한 치도"'], ['정부에 초당적 협력을 선언한다', 7, 0, 8, 8, '위기 앞에 여야 없다']],
+    ['yoon', '마지막 총알', '"강도현 가족의 병원 기록입니다. 터뜨리면 끝납니다. 사람 하나도 같이 끝나겠지만요."',
+      ['태운다. 내 앞에서', 2, 0, 16, 0, '네거티브 없는 전당대회'], ['익명으로 흘린다', 15, -8, -22, -6, '맞수 가족 의혹 일파만파', 'leak'], ['본인에게 돌려준다', -3, 0, 12, 14, '강도현, 돌연 지지 선언']],
+    ['ma', '청구서', '"대선에는 돈이 들지요. 500억을 준비했습니다. 대신 당선 후 첫 국책사업은 태건으로."',
+      ['받는다', 4, 30, -22, 6, '당 곳간, 돌연 풍족', 'ma'], ['녹음해서 검찰에 넘긴다', 16, -14, 16, -14, '"500억을 거절한 남자"', 'enemy'], ['정중히 사양한다', 0, -8, 9, -4, '태건과 거리 두는 당']],
+    ['seo', '검증 보도', '"당신의 20년을 전부 팠어요. 먼저 말할 기회를 드리는 건 이번이 마지막입니다."',
+      ['과거의 실수를 스스로 공개한다', -8, 0, 18, 0, '대표의 참회록'], ['법무팀을 붙여 보도를 막는다', 2, -14, -12, 2, '보도금지 가처분 논란'], ['정책 발표로 지면을 덮는다', 10, -12, -3, 4, '초대형 공약에 묻힌 검증']],
+    ["dispatch","막말","당 최다 득표 의원이 방송에서 재난 유가족을 조롱했다. 그를 자르면 지지층이 떠난다.",["당일 제명한다",10,-10,14,-12,"대표의 칼, 하루 만의 제명"],["당원권 정지로 마무리한다",-4,0,-3,6,"\"솜방망이\" 비판"],["발언이 와전됐다고 감싼다",-13,6,-14,8,"지도부 감싸기에 분노"]],
+    ["yoon","건강검진","\"결과가 좋지 않습니다. 수술하면 한 달 비웁니다. 알려지면 대선은…\"",["공개하고 수술한다",7,-4,15,-6,"대표의 투병 고백"],["비밀리에 수술받는다",2,-10,-12,4,"대표 \"장기 구상\" 잠행"],["진통제로 버틴다",9,0,0,3,"창백한 얼굴의 강행군"]],
+    ["kang","개헌 카드","\"대선 전에 개헌하자. 4년 중임. 너한테도 나한테도 나쁘지 않아.\"",["함께 추진한다",4,0,-4,16,"여야 개헌 합의"],["국민투표에 먼저 묻자고 한다",10,-12,8,-4,"\"헌법은 국민의 것\""],["집권용 꼼수라며 거절한다",7,0,3,-12,"개헌 논의 좌초"]],
+  ],
+];
+
+// 성별 전용 사건: 단계마다 한 장
+const GENDERED = {
+  m: [
+    ['dispatch', '형님 동생', '지역 유지들의 새벽 술자리. "형님이라고 한 번 불러 봐. 그럼 우리 표는 자네 거야."',
+      ['형님으로 모시고 끝까지 마신다', 9, -6, -8, 12, '밤을 지배한 젊은 후보'], ['술 대신 새벽 청소를 같이 하자고 한다', 6, 0, 8, -2, '해장 대신 빗자루'], ['자리를 박차고 나온다', 2, 0, 9, -14, '"버릇없는 신인" 소문']],
+    ['seo', '군대 후임', '"군 시절 후임이라는 사람이 가혹행위를 증언하겠대요. 기억나세요?"',
+      ['찾아가 사과한다', -7, -4, 15, 0, '"그때의 저는 틀렸습니다"'], ['동기들의 반박 진술을 모은다', 2, -8, -8, 6, '엇갈리는 증언'], ['법적 대응을 예고한다', -10, -6, -8, 0, '"2차 가해" 비판']],
+    ['yoon', '육아휴직', '"아이가 태어나는데 회기 중 휴직이라뇨. 남성 의원이 쓴 적이 한 번도 없습니다."',
+      ['국회 최초로 쓴다', 9, -4, 9, -10, '첫 남성 의원 육아휴직'], ['법안만 발의하고 출근한다', 3, 0, 0, 5, '"본인은 안 쓰면서"'], ['쓰는 척하고 비공개 일정을 뛴다', 7, 4, -15, 6, '휴직 중 골프장 목격설']],
+    ['kang', '사석의 녹음', '당 남성 중진들이 여성 후보를 두고 한 저질 농담이 녹음됐다. 당신도 그 자리에서 웃고 있었다.',
+      ['내가 먼저 공개하고 사과한다', -4, 0, 16, -12, '대표의 고백 "저도 웃었습니다"'], ['녹음을 사들인다', 0, -20, -16, 6, '(보도되지 않았다)'], ['발언자만 징계한다', 2, 0, -8, 4, '"본인은 빠졌다"']],
+  ],
+  f: [
+    ['seo', '기사 제목', '첫 인터뷰 기사 제목이 "미모의 새내기 후보"다. 공약은 한 줄도 없다.',
+      ['정정을 요구하고 공개 비판한다', 8, 0, 8, -8, '"제 얼굴 말고 공약을 보세요"'], ['화제성을 이용해 유세한다', 11, 4, -6, 0, '얼굴 알리기 성공, 뒷말'], ['공약집을 들고 다시 찾아간다', 5, 0, 5, 6, '두 번째 기사는 공약이었다']],
+    ['jung', '여성 몫', '"이번 자리는 여성 몫으로 자네를 앉히지. 대신 내 말대로만 움직여."',
+      ['받고 조용히 따른다', 3, 8, -8, 14, '지도부의 선택'], ['받되 내 방식대로 한다', 9, 0, 4, -10, '"몫이 아니라 실력"'], ['경선으로 따내겠다고 한다', 7, -12, 12, -6, '경선 정면돌파']],
+    ['yoon', '출산과 선거', '"예정일이 선거운동 기간과 겹칩니다. 알려지면 \'의정 공백\' 공격이 옵니다."',
+      ['당당히 알리고 출산휴가를 쓴다', 8, -6, 10, -8, '"아이 낳는 국회도 국회"'], ['최대한 숨기고 뛴다', 6, 0, -8, 4, '만삭 유세, 건강 우려'], ['대리 체제를 짜고 화상으로 일한다', 7, -8, 5, 3, '병실에서 질의서']],
+    ['dispatch', '유리천장', '당 원로들이 모였다. "대선은 센 사람이 나가야지. 여자 대통령은 아직…" 문 밖까지 들린다.',
+      ['문을 열고 들어가 맞선다', 15, 0, 6, -14, '"아직은 언제 끝납니까"'], ['실적 자료로 한 명씩 설득한다', 5, -8, 6, 10, '원로들, 하나둘 돌아서'], ['못 들은 척 세를 모은다', 0, 6, 0, 8, '물밑 세 결집']],
+  ],
+};
+
+// 출신: stats = [지지율, 자금, 청렴, 인맥], cards = 단계별 전용 사건, back = 되돌아오는 흔적
+const ORIGINS = {
+  soup: { level: '보통', name: '국밥집 {자식}', desc: '가진 것은 어머니의 가게와 분노뿐.', perk: '골목 체질: 대선 현장 유세 +3', stats: [54, 35, 70, 30],
+    end: '취임식장 맨 앞줄에 앞치마를 벗은 어머니가 앉았다.', back: { soup: ['kang', '영수증', '"국밥집 장부, 원본을 내가 갖고 있어."',
+      ['어머니 대신 책임지겠다고 선언한다', -6, -8, 14, 0, '"벌은 제가 받겠습니다"'], ['원본을 사들인다', 0, -20, -14, 4, '제보 예고, 돌연 취소'], ['조작이라고 맞선다', -14, 0, -12, -4, '필적 감정이 시작됐다']] },
+    cards: [
+      ['mom', '국밥 한 그릇', '어머니가 선거 기간 내내 손님들에게 국밥값을 받지 않았다는 사실을 알게 됐다. 선거법 위반이다.',
+        ['선관위에 먼저 신고한다', -9, -8, 18, 0, '"어머니도 예외 없다"'], ['모른 척한다', 10, 0, -15, 2, '국밥집 인심에 표심 훈훈', 'soup'], ['장부를 새로 쓰시게 한다', 4, 0, -12, 0, '의혹 제기에 "정상 영업"', 'soup']],
+      ['mom', '퇴거 명령', '노점 정비 대상에 어머니의 옛 동료들이 있다. 어머니는 아무 말 없이 밥상을 차린다.',
+        ['원칙대로 철거한다', 3, 4, 8, -4, '"예외 없는 행정"'], ['대체 부지를 사비까지 털어 마련한다', 12, -16, 4, 0, '상인들, 눈물의 이전'], ['몇 곳을 조용히 뺀다', 4, 0, -14, 4, '정비사업 "일부 유예"']],
+      ['mom', '수술비', '어머니가 쓰러졌다. 병원비가 필요한데, 마 회장의 비서가 봉투를 들고 병실 앞에 서 있다.',
+        ['가게를 팔아 낸다', 8, -18, 12, 0, '의원, 모친 가게 정리'], ['봉투를 받는다', 0, 16, -18, 6, '(보도되지 않았다)', 'ma'], ['시민 후원을 호소한다', 4, 14, -6, 0, '눈물의 호소, 엇갈린 시선']],
+      ['mom', '마지막 영업', '어머니가 말한다. "네가 높이 갈수록 내 가게가 네 약점이 되는구나. 닫으마."',
+        ['함께 마지막 국밥을 판다', 14, -6, 6, 0, '당 대표가 앞치마를 둘렀다'], ['닫으시라고 한다', -5, 6, 0, 4, '40년 국밥집 폐업'], ['가게를 선거 상징으로 내세운다', 10, 8, -10, 0, '"서민 마케팅" 논란']],
+    ] },
+  dynasty: { level: '쉬움', name: '정치 명문가', desc: '할아버지는 장관, 아버지는 4선. 이름값이 곧 빚이다.', perk: '지역 조직: 대선 시작 시 전 지역 +3', stats: [48, 68, 45, 65],
+    end: '아버지는 축하 대신 "이제 내 말은 듣지 말라"고 했다.', back: { dynasty: ['seo', '세습', '"보좌진, 지역구, 후원회까지. 아버지에게 물려받은 목록을 입수했어요."',
+      ['아버지와의 결별을 선언한다', 8, -18, 12, -16, '"가문의 빚, 여기서 끊는다"'], ['효심이라고 받아친다', -14, 0, -6, 6, '"세습" 두 글자에 민심 싸늘'], ['기사를 아버지 손에 맡긴다', 0, -6, -14, 8, '기사 돌연 연기']] },
+    cards: [
+      ['dad', '아버지의 조직', '"내 후원회를 통째로 넘기마. 대신 네 이름 앞에 항상 내 이름이 붙을 거다."',
+        ['물려받는다', 8, 18, -8, 14, '명문가 2세, 화려한 등판', 'dynasty'], ['거절하고 맨손으로 간다', 7, -20, 14, -14, '"아버지 없이 해보겠다"'], ['조직만 받고 이름은 감춘다', 4, 8, -12, 6, '2세 꼬리표 지우기', 'dynasty']],
+      ['dad', '아버지의 부탁', '"내 오랜 친구 회사의 인허가가 밀려 있더구나. 한 번만 봐다오."',
+        ['서명한다', 0, 16, -16, 10, '속전속결 인허가', 'dynasty'], ['원칙대로 심사한다', 5, -6, 13, -10, '부자간 냉기류'], ['이해충돌 신고 후 손을 뗀다', 3, 0, 9, -3, '구청장, 스스로 회피']],
+      ['seo', '특례 입학', '"20년 전 특례 입학, 아버지가 상임위원장이던 해더군요."',
+        ['입학 서류를 전부 공개한다', 6, -4, 12, -4, '2세 의원, 기록 전면 공개'], ['개인정보라며 거부', -12, 0, -6, 4, '"떳떳하면 왜 숨기나"'], ['늦은 자원봉사를 시작한다', 4, -8, 3, 0, '"보여주기" 비판 속 구슬땀']],
+      ['dad', '마지막 훈수', '아버지의 비리 재판 선고 전날. "대표인 네가 한마디만 하면 판이 달라진다."',
+        ['"법대로"라고 말한다', 12, 0, 16, -12, '아들딸도 못 막는 법 앞'], ['재판부를 압박한다', -10, 6, -20, 10, '당 대표의 사법 개입 논란'], ['아무 말도 하지 않는다', -2, 0, 2, 0, '침묵의 무게']],
+    ] },
+  prosecutor: { level: '보통', name: '특수부 검사', desc: '거물 여럿을 잡아넣고 사표를 던졌다. 적이 많다.', perk: '법리 방어: 대선 의혹 보도 피해 절반', stats: [58, 45, 62, 35],
+    end: '그가 처음 서명한 서류는 자신을 감시할 특별감찰관 임명안이었다.', back: { prosecutor: ['boss', '옛 사건', '"네가 덮은 그 사건, 피해자가 입을 열었어. 내가 막아 줄 수도 있고."',
+      ['피해자를 만나 재수사를 요청한다', -5, -4, 17, -10, '"제가 틀렸습니다"'], ['검사장의 손을 잡는다', 0, -8, -16, 12, '재수사 "근거 없음"'], ['정치 공작이라 맞선다', -12, 0, -10, -4, '검사 시절 의혹 일파만파']] },
+    cards: [
+      ['boss', '캐비닛', '"퇴직 선물이다. 지역 정치인들 첩보 파일. 쓰든 말든 네 자유."',
+        ['받아서 선거에 쓴다', 14, 0, -14, 6, '저격수 신인, 연일 폭로', 'prosecutor'], ['돌려보낸다', -2, 0, 14, -10, '전직 검사의 "빈손 선거"'], ['받아 두고 쓰진 않는다', 0, 0, -6, 12, '지역 정가, 유난히 조용', 'prosecutor']],
+      ['dispatch', '옛 피의자', '당신이 구속했던 업자가 출소해 구청 앞에서 1인 시위를 한다. "표적 수사였다!"',
+        ['기록을 공개하고 토론한다', 10, -4, 8, 0, '구청장의 공개 법정'], ['업무방해로 고발한다', -6, 0, -5, 3, '"검사 버릇 못 버려"'], ['조용히 일자리를 알선한다', 3, -6, -8, 4, '시위 돌연 중단']],
+      ['boss', '검찰개혁', '당이 검찰 힘 빼기 법안을 밀어붙인다. 최검사장이 전화한다. "네가 우리를 팔아?"',
+        ['찬성표를 던진다', 9, 0, 10, -14, '검사 출신의 반란'], ['반대 토론에 나선다', -4, 8, -3, 10, '"친정 감싸기"'], ['수정안을 만들어 중재한다', 6, -6, 5, 3, '전문성 빛난 절충안']],
+      ['boss', '거래', '"강도현 수사, 대선 전에 터뜨려 줄 수 있다. 검찰총장 자리를 약속하면."',
+        ['약속한다', 14, 0, -20, 8, '맞수 전격 압수수색', 'prosecutor'], ['녹취를 공개한다', 12, -6, 15, -18, '"거래를 거부한다"'], ['못 들은 것으로 한다', 0, 0, 4, 0, '(아무 일도 없었다)']],
+    ] },
+  activist: { level: '어려움', name: '시민운동가', desc: '거리에서 10년. 돈은 없고 동지는 많다.', perk: '강철 체력: 대선 유세 기회 +1', stats: [55, 25, 80, 45],
+    end: '청와대 앞 천막은 그날 처음으로 안에서 문이 열렸다.', back: { activist: ['comrade', '변절', '"당신이 버린 약속들을 모았어. 기자회견은 내일이야."',
+      ['공개 토론에서 사과한다', 4, -6, 14, -4, '"초심을 잃었습니다"'], ['위원회 자리를 제안한다', 0, -10, -14, 8, '기자회견 돌연 취소'], ['현실을 모른다고 반박한다', -14, 6, -6, -8, '동지들의 집단 이탈']] },
+    cards: [
+      ['comrade', '선거의 문법', '"단식 농성장 그대로 유세장을 차리자. 정당 돈은 한 푼도 받지 말고."',
+        ['동지의 말대로 한다', 10, -10, 8, -4, '천막에서 시작한 선거'], ['정당 공천을 받는다', 4, 16, -8, 12, '운동가, 제도권 입성', 'activist'], ['시민 펀드를 연다', 5, 16, 4, 0, '하루 만에 펀드 완판']],
+      ['comrade', '점거', '옛 동지들이 구청 로비를 점거했다. 당신의 예산안에 반대해서.',
+        ['로비에 앉아 밤새 듣는다', 8, -6, 8, -4, '구청장의 철야 대화'], ['경찰에 해산을 요청한다', -6, 6, -6, 8, '"어제의 동지에게"', 'activist'], ['예산안을 철회한다', 4, -10, 4, -8, '백지화, "떼법 행정" 비판']],
+      ['comrade', '타협안', '환경법이 통과되려면 핵심 조항 하나를 빼야 한다. 동지는 절대 안 된다고 한다.',
+        ['조항을 빼고 통과시킨다', 9, 6, -4, 10, '10년 숙원 "반쪽 통과"', 'activist'], ['원안이 아니면 거부', 5, -6, 12, -14, '법안 폐기, 원칙은 남았다'], ['유예 조항으로 설득한다', 7, -8, 6, 2, '어렵게 얻은 합의']],
+      ['comrade', '광장', '백만 촛불이 당신의 당사 앞까지 왔다. 요구는 당신이 막 합의한 법안의 폐기다.',
+        ['광장에 올라 함께 외친다', 16, -6, 6, -16, '당 대표, 합의를 뒤집다'], ['합의를 지켜야 한다고 설득한다', -6, 0, 10, 8, '야유 속의 연설'], ['지나가길 기다린다', -12, 4, -6, 0, '"어디 갔나" 실종된 대표']],
+    ] },
+  founder: { level: '쉬움', name: '청년 사업가', desc: '배달앱 하나로 벼락부자. 정치는 처음이다.', perk: '마케팅 감각: 대선 광고비 8', stats: [46, 82, 55, 42],
+    end: '그는 국정 첫 회의를 "이번 분기 목표"라는 말로 시작했다.', back: { founder: ['partner', '내부자 거래', '"상장 전날 네가 넘긴 지분, 기억하지? 난 감옥 혼자 안 가."',
+      ['검찰에 먼저 출석한다', -8, -10, 16, -4, '후보, 자진 출석'], ['지분 값을 쳐주고 입을 막는다', 0, -30, -16, 2, '공동창업자 돌연 출국'], ['배신자로 몰아간다', -12, -4, -10, -6, '진흙탕 폭로전']] },
+    cards: [
+      ['partner', '앱 알림', '"우리 앱 이용자 300만 명한테 네 공약 푸시를 쏘면? 약관상… 애매하긴 해."',
+        ['전송 버튼을 누른다', 16, 0, -16, 0, '300만 명의 휴대전화가 울렸다', 'founder'], ['회사와 선을 긋는다', -2, -8, 14, -4, '지분 백지신탁 선언'], ['동의한 사람에게만 보낸다', 6, -10, 6, 0, '합법 마케팅의 정석']],
+      ['partner', '특혜 입찰', '"구청 스마트시티 사업, 우리 자회사가 제일 잘해. 진짜로."',
+        ['공개 입찰에 참여시킨다', 2, 12, -10, 6, '구청장 옛 회사 낙찰', 'founder'], ['참여 자체를 막는다', 4, -6, 12, -8, '"오해도 싫다"'], ['내 돈으로 먼저 시범 운영', 12, -22, 2, 0, '사비 털어 만든 스마트 골목']],
+      ['dispatch', '배달 파업', '당신이 만든 앱의 배달 기사가 사고로 숨졌다. 노동법 표결이 다음 주다.',
+        ['내 책임을 인정하고 법을 발의한다', 8, -14, 16, -8, '"제가 만든 구조입니다"'], ['회사와 무관하다고 선 긋는다', -12, 6, -10, 2, '창업주의 외면'], ['유족 지원만 조용히 한다', 0, -16, 4, 0, '(보도되지 않았다)']],
+      ['partner', '실탄', '"주식 일부만 팔면 대선까지 쓸 돈이야. 근데 팔면 주가가 무너지고 직원들이 다쳐."',
+        ['판다', -6, 30, -8, 0, '창업주 지분 매각, 주가 폭락'], ['팔지 않는다', 6, -10, 8, 0, '"직원 먼저"'], ['우리사주에 넘긴다', 8, 10, 6, -6, '직원이 주인 된 회사']],
+    ] },
+};
+
+// 도박 카드: 선택의 8번째 값 = [성공 확률, 실패 시 지지, 자금, 청렴, 인맥, 기사, 흔적?]. 단계마다 한 장은 꼭 나온다
+const GAMBLES = [
+  [ // 시의원
+    ['dispatch', '기밀 문서 입수', '익명의 봉투가 도착했다. 상대 후보의 재산 신고 누락을 보여주는 듯한 문서. 진짜인지 확인할 시간은 없다.',
+      ['오늘 밤 바로 터뜨린다', 22, 0, 0, 0, '[단독] 상대 후보 재산 은닉 확인', null, [.3, -18, -5, -12, -4, '문서는 위조… 허위사실 공표 수사']], ['사흘 걸려 검증한 뒤 공개한다', 13, -8, 2, 0, '검증 거친 폭로, 파장', null, [.65, -3, -8, 0, 0, '확인하는 사이 선거판이 지나갔다']], ['봉투째 선관위에 넘긴다', 0, 0, 9, 0, '후보, 출처 불명 문서 신고']],
+    ['yoon', '유세차 위의 승부', '"상대 후보가 지나갑니다. 즉석 맞짱 토론을 걸까요? 이기면 판이 뒤집힙니다."',
+      ['마이크를 잡고 도발한다', 20, 0, 0, 5, '거리 토론 압승 영상 확산', null, [.45, -15, 0, 0, -5, '말문 막힌 후보, 밈이 되다']], ['질문 하나만 던지고 빠진다', 9, 0, 0, 0, '날카로운 한 방', null, [.75, -5, 0, 0, 0, '던진 질문이 허공에']], ['손을 흔들고 지나친다', 1, 0, 4, 3, '신사적인 유세']],
+    ["yoon","여론 반전 기회","\"시장에 큰 방송국 카메라가 떴습니다. 즉석에서 상인 민원을 해결해 보이죠. 안 풀리면 망신이고요.\"",["카메라 앞에서 해결을 장담한다",21,0,0,6,"10분 만에 민원 해결",null,[0.4,-14,-6,-6,0,"\"해결한다더니\" 조롱 영상"]],["듣고 기록하겠다고 한다",8,0,3,0,"경청하는 신인",null,[0.8,-4,0,0,0,"편집돼 사라졌다"]],["카메라를 피한다",-2,0,3,0,"(방송되지 않았다)"]],
+  ],
+  [ // 구청장
+    ['ma', '내부 정보', '"다음 달 국책 노선이 우리 구를 지납니다. 먼저 발표하는 사람이 공을 가져가지요."',
+      ['유치를 내 공약처럼 선언한다', 24, 8, -4, 6, '"구청장이 해냈다" 역 유치', 'ma', [.4, -20, -4, -8, -6, '노선 백지화, 허풍 구청장']], ['국토부를 직접 찾아가 담판한다', 16, -10, 6, 8, '발품 행정의 승리', null, [.5, -6, -12, 4, 0, '빈손 귀환, 노력은 인정']], ['확정 전엔 말하지 않는다', -2, 0, 8, 0, '"신중한 구청"']],
+    ['dispatch', '감찰 정보', '상대 진영 구의원들의 비위 첩보를 손에 넣었다. 덫을 놓아 현장을 잡을 수도 있다.',
+      ['덫을 놓는다', 18, 0, 6, -4, '비위 현장 적발, 구정 쇄신', null, [.35, -16, -6, -14, -8, '"함정 사찰" 역풍', 'spike']], ['경찰에 첩보를 넘긴다', 6, 0, 10, 0, '수사 의뢰', null, [.7, -2, 0, 3, -6, '무혐의, 의회와 냉전']], ['쥐고만 있는다', 0, 0, -6, 12, '의회 협조 급물살']],
+    ["dispatch","투자 유치전","해외 기업이 아시아 본부 부지를 찾는다. 유치전에 구 예산을 걸 것인가.",["예산을 크게 걸고 뛰어든다",26,10,0,10,"아시아 본부 유치 쾌거",null,[0.35,-15,-24,0,-6,"유치 실패, 날아간 예산"]],["조건부로 제안서만 낸다",13,-6,0,4,"실속 유치 성공",null,[0.55,-3,-6,0,0,"최종 후보 탈락"]],["참여하지 않는다",-3,6,2,-2,"\"기회를 걷어찼다\""]],
+  ],
+  [ // 국회의원
+    ['seo', '기밀 정보 획득', '"국방 예산에서 2천억이 사라진 정황이에요. 확실하진 않아요. 걸겠어요?"',
+      ['대정부질문에서 폭로한다', 26, 0, 8, -6, '2천억 증발 사실로… 일약 스타', null, [.3, -22, 0, -10, -12, '"가짜 폭로" 윤리위 회부']], ['비공개로 감사를 요청한다', 10, 0, 12, 4, '감사원, 예산 누수 확인', null, [.6, -4, 0, 4, -8, '"이상 없음" 통보']], ['위험하다. 덮는다', 0, 0, -7, 6, '(아무 일도 없었다)']],
+    ['yoon', '선거자금 승부수', '"후원금 전부를 청년주택 캠페인에 몰아넣죠. 터지면 전국구, 아니면 빈손입니다."',
+      ['전부 건다', 24, 12, 0, 8, '캠페인 대흥행, 후원 쇄도', null, [.45, -6, -30, 0, -4, '반응 없는 캠페인, 텅 빈 금고']], ['절반만 건다', 13, 2, 0, 3, '캠페인 순항', null, [.6, -2, -16, 0, 0, '조용히 끝난 캠페인']], ['금고를 지킨다', -3, 8, 0, 0, '몸 사리는 의원']],
+    ["seo","잠입 제보","\"내부고발자를 만났어요. 대신 의원님이 신변을 보장해야 해요. 가짜면 둘 다 끝이에요.\"",["직접 보호하고 폭로한다",25,-6,12,-8,"권력형 비리 전모 폭로",null,[0.45,-18,-10,-6,-8,"제보자는 가짜였다"]],["변호사를 붙여 검증부터 한다",12,-12,10,0,"치밀한 폭로, 검찰 착수",null,[0.65,-4,-10,2,0,"제보자가 잠적했다"]],["손대지 않는다",-2,0,-4,4,"(아무 일도 없었다)"]],
+  ],
+  [ // 당대표
+    ['dispatch', '특사 제안', '적대국이 비공개 접촉을 제안해 왔다. 성공하면 역사, 실패하면 이적 행위라는 말을 듣는다.',
+      ['직접 국경을 넘는다', 28, 0, 6, 10, '억류자 전원 귀환… 당 대표의 담판', null, [.3, -25, -8, -6, -14, '빈손 방북, "이용만 당했다"']], ['정부와 공조해 대리인을 보낸다', 12, -6, 6, 6, '초당적 외교 성과', null, [.6, -6, -6, 0, -4, '접촉 결렬']], ['제안을 공개하고 거절한다', 5, 0, 4, -6, '"뒷거래는 없다"']],
+    ['yoon', '녹음 파일', '"상대 캠프의 비밀회의 녹음입니다. AI 조작일 가능성도 있습니다."',
+      ['즉시 공개한다', 25, 0, -6, 0, '녹음 진본 판정, 상대 초토화', null, [.35, -24, -6, -16, -8, '조작 음성 유포… 당 대표 책임론', 'leak']], ['감정을 맡기고 기다린다', 14, -10, 4, 0, '감정 끝낸 폭로, 결정타', null, [.55, -2, -10, 2, 0, '감정 결과 "판정 불가"']], ['파기한다', -2, 0, 10, 4, '음해전 거부']],
+    ["jung","당권 승부","\"재신임 투표를 걸게. 이기면 당이 자네 것이 되고, 지면 껍데기만 남지.\"",["직을 걸고 재신임을 묻는다",22,6,4,18,"압도적 재신임, 당 장악",null,[0.4,-20,-10,0,-22,"재신임 부결 직전, 리더십 붕괴"]],["당 혁신안만 표결에 부친다",12,0,8,6,"혁신안 가결",null,[0.65,-6,-4,0,-10,"혁신안 부결"]],["이대로 간다",-4,0,0,3,"조용한 당, 식은 관심"]],
+  ],
+];
+
+// 흔적이 남으면 다음 단계에서 되돌아온다: 흔적 → 사건
+const CALLBACKS = {
+  ma: ['seo', '장부', '"태건그룹 비자금 장부에 당신 이니셜이 있어요. 금액과 날짜까지."',
+    ['전부 인정하고 돌려준다', -12, -26, 20, -6, '"받았습니다. 돌려드립니다"'], ['회장에게 전화해 같이 막는다', 0, -10, -18, 8, '장부의 M, 누구인가'], ['모른다고 잡아뗀다', -16, 0, -10, 0, '해명이 의혹을 키웠다']],
+  driver: ['seo', '운전기사', '"그날 화재 때 유세차 기사분을 만났어요. 누가 거기 세우라고 했는지 말하더군요."',
+    ['직접 찾아가 사과한다', -6, -6, 16, 0, '뒤늦은 사죄, 진심은 통할까'], ['합의금을 건넨다', 0, -20, -14, 0, '증언 번복'], ['개인의 앙심으로 몬다', -15, 0, -12, -5, '"버려진 기사" 여론 폭발']],
+  bots: ['dispatch', '압수수색', '댓글 업체 대표가 체포됐다. 그의 휴대전화에 윤서진의 번호가 있다.',
+    ['내 지시였다고 말한다', -16, -6, 18, 6, '"보좌관은 죄가 없습니다"'], ['윤서진이 혼자 지게 둔다', -4, 0, -20, -10, '"보좌관의 일탈"'], ['정치 수사라며 맞불을 놓는다', 3, -16, -12, 4, '진영 결집, 중도 이탈']],
+  job: ['seo', '채용 명단', '"그때 그 자리, 지원자 1등이 따로 있었더군요. 지금 편의점에서 일합니다."',
+    ['찾아가 사과하고 제도를 바꾼다', 6, -10, 14, -6, '채용 전수조사 약속'], ['관행이었다고 해명한다', -15, 0, -10, 4, '"관행" 두 글자에 분노'], ['책임을 윗선에 돌린다', -4, 0, -12, -16, '제 살 길 찾기']],
+  ledger: ['yoon', '되돌아온 장부', '"그때 덮어 주신 장부… 누가 사본을 갖고 있습니다."',
+    ['지금이라도 자진 신고한다', -10, -6, 15, 0, '뒤늦은 고백'], ['사본을 사들인다', 0, -22, -15, 3, '조용한 거래'], ['윤서진을 내보낸다', -3, 0, -10, -14, '최측근 돌연 사퇴']],
+  flood: ['dispatch', '반지하의 편지', '그날 물에 잠긴 반지하의 아이가 편지를 보냈다. "우리 집은 왜 안 왔어요?"',
+    ['찾아가 무릎을 꿇는다', 6, -8, 12, 0, '늦은 방문, 긴 사과'], ['장학금을 조용히 보낸다', 2, -14, 6, 0, '(보도되지 않았다)'], ['답하지 않는다', -12, 0, -6, 0, '"침묵하는 정치인"']],
+  seo: ['seo', '뜻밖의 우군', '"처음 인터뷰 때 기억해요. 그래서 이번 가짜뉴스, 제가 검증해 볼게요."',
+    ['자료를 전부 연다', 10, 0, 8, 0, '팩트체크 "사실무근"'], ['유리한 것만 골라 준다', 4, 0, -10, -5, '반쪽 해명 논란'], ['정중히 거절한다', -3, 0, 3, 0, '의혹은 흐지부지']],
+  enemy: ['ma', '보복', '"저를 법정에 세우셨으니, 저도 선물을 드려야지요." 태건 계열 언론이 일제히 당신을 겨눈다.',
+    ['정면으로 반박 회견을 연다', 8, -10, 6, 0, '"두렵지 않습니다"'], ['뒤로 화해를 청한다', -5, 6, -14, 6, '확 달라진 논조', 'ma'], ['묵묵히 버틴다', -10, 0, 8, -4, '융단폭격 2주째']],
+};
+
+// 직업 전용 사건 추가분: 단계마다 2장 → 한 선거 6장 중 3장이 직업 이야기
+const MORE = {
+  soup: [
+    [['mom', '배달 오토바이', '선거운동 첫날, 배달 직원이 쉬겠다고 한다. 점심 장사를 버리면 어머니 혼자다.',
+        ['유세복 입고 직접 배달한다', 11, 6, 2, -3, '국밥 배달하는 후보'], ['유세를 택한다', 5, -8, 0, 3, '점심 장사를 접은 가게'], ['배달하며 명함을 끼워 넣는다', 13, 4, -12, 0, '국밥에 딸려 온 명함', 'soup']],
+     ['dispatch', '단골의 외상값', '10년 치 외상 장부가 나왔다. 단골들이 이제 당신의 유권자다.',
+        ['장부를 불태운다', 9, -10, -8, 4, '"외상은 없던 일로"', 'soup'], ['선거 뒤에 정식으로 받는다', -4, 8, 8, -4, '야박하다는 뒷말'], ['어머니 뜻에 맡긴다', 2, -4, 5, 3, '장부는 서랍 속으로']]],
+    [['mom', '위생 점검', '당신의 구청이 어머니 가게를 점검한다. 직원이 묻는다. "살살 할까요?"',
+        ['더 엄격하게 하라고 한다', 6, -8, 14, -3, '구청장 모친 가게 과태료'], ['눈치껏 하라고 한다', 2, 6, -14, 4, '점검 "이상 없음"', 'soup'], ['점검에서 손을 뗀다고 문서로 남긴다', 3, 0, 8, 0, '이해충돌 회피 선언']],
+     ['dispatch', '시장 현대화', '어머니의 시장을 허물고 주상복합을 짓자는 안. 어머니만 반대하지 않는다.',
+        ['상인들과 함께 지붕만 고친다', 10, -10, 6, 0, '천막 대신 새 지붕'], ['개발을 밀어붙인다', -8, 20, -4, 10, '국밥집 골목 역사 속으로', 'ma'], ['어머니 가게만 남기는 설계를 요청한다', -4, 0, -16, 3, '기묘한 설계 변경', 'soup']]],
+    [['mom', '상속', '마 회장이 어머니에게 가게 자리를 시세의 세 배에 사겠다고 했다.',
+        ['팔지 말라고 말린다', 4, -8, 12, -4, '거절한 국밥집'], ['어머니 일이라며 모른 척한다', -5, 24, -18, 6, '의원 모친 돌연 건물주', 'ma'], ['거래 제안을 공개한다', 12, -6, 10, -14, '"어머니를 통한 로비였다"']],
+     ['dispatch', '최저임금 법안', '당신의 표결에 동네 자영업자들의 생계와 알바생들의 삶이 함께 걸렸다. 어머니 가게도.',
+        ['인상에 찬성한다', 9, -6, 6, -4, '"어머니, 죄송합니다"'], ['반대한다', -4, 10, -2, 6, '자영업자의 아들딸'], ['임대료 상한을 묶어 함께 처리한다', 8, -8, 6, 2, '둘 다 살리는 패키지']]],
+    [['mom', '유세 무대', '전당대회 연설문에 윤서진이 어머니의 투병 장면을 넣었다.',
+        ['그대로 읽는다', 13, 4, -8, 0, '눈물의 연설, "감성팔이" 논란'], ['빼고 시장 사람들 이야기를 한다', 8, 0, 8, 2, '이름 없는 사람들의 연설'], ['어머니께 먼저 허락을 구한다', 6, 0, 10, 0, '"엄마가 된다고 했습니다"']],
+     ['dispatch', '옛 동네', '재벌 총수들과의 만찬과 철거를 앞둔 고향 시장 방문이 같은 시간이다.',
+        ['시장으로 간다', 10, -10, 6, -8, '당 대표의 귀향'], ['만찬에 간다', -7, 18, -6, 12, '"국밥집을 잊었나"'], ['총수들을 국밥집으로 부른다', 12, 0, -2, 4, '회장님들의 국밥 회동']]],
+  ],
+  dynasty: [
+    [['dad', '가문의 선거 사진', '캠프 벽에 할아버지와 아버지의 사진을 걸자고 한다.',
+        ['건다', 8, 6, -4, 8, '3대의 도전', 'dynasty'], ['내 사진만 건다', 4, -6, 8, -8, '이름을 떼고 뛰는 3세'], ['낙선했던 삼촌 사진까지 건다', 7, 0, 4, -2, '"실패도 물려받았습니다"']],
+     ['dispatch', '운전기사 딸린 차', '아버지가 보낸 고급 세단과 기사가 캠프 앞에 서 있다.',
+        ['돌려보내고 버스를 탄다', 9, -6, 6, -4, '버스 타는 명문가'], ['밤에만 탄다', 2, 4, -12, 3, '골목에 숨은 세단 포착', 'dynasty'], ['당당히 타고 다닌다', -10, 8, 0, 8, '"도련님 유세"']]],
+    [['dad', '집안 땅', '구청 도로 계획이 가문 소유의 땅 옆을 지난다.',
+        ['노선을 반대편으로 바꾼다', 8, -10, 12, -8, '제 집 땅 피해간 도로'], ['원안대로 둔다', -8, 18, -14, 6, '도로 옆 구청장 일가 땅', 'dynasty'], ['땅을 기부한다', 10, -16, 14, -4, '선산을 내놓다']],
+     ['dispatch', '동창회', '명문 사립고 동창들이 구청 사업 설명회를 동창회에서 해 달라고 한다.',
+        ['간다', -4, 14, -10, 14, '그들만의 설명회'], ['구민회관에서 열겠다고 한다', 6, -4, 8, -8, '"설명회는 누구에게나"'], ['가서 기부만 받아 장학금을 만든다', 7, 6, -5, 5, '동문 장학금 출범']]],
+    [['dad', '지역구 승계', '"내 옛 지역구 당원들이 널 기다린다. 경선은 형식만 치르면 돼."',
+        ['형식만 치른다', 3, 8, -15, 14, '사실상 세습 공천', 'dynasty'], ['완전 국민경선을 요구한다', 9, -10, 12, -12, '"조직 말고 표로"'], ['연고 없는 곳으로 간다', 7, -12, 8, -8, '아버지 지역구를 버리다']],
+     ['dispatch', '외교 인맥', '아버지의 옛 친구인 외국 대사가 비공식 만남을 청한다. 상임위 사안이 걸려 있다.',
+        ['만나서 현안을 푼다', 8, 0, -4, 12, '막후 외교 성과'], ['공식 창구로만 만난다', 2, 0, 9, -6, '원칙의 거리두기'], ['만남을 언론에 흘려 인맥을 과시한다', 9, 4, -12, 4, '"가문의 외교" 눈총']]],
+    [['dad', '원로 회동', '아버지 세대 원로들이 당 대표실 인사안을 봉투에 담아 왔다.',
+        ['그대로 받는다', -8, 14, -10, 16, '원로당 부활', 'dynasty'], ['봉투를 열지 않고 돌려준다', 10, -8, 12, -16, '아버지 친구들과의 결별'], ['절반만 반영한다', 0, 4, -4, 8, '신구 조화인가 타협인가']],
+     ['dispatch', '자서전', '대선을 앞둔 자서전. 대필 작가가 고생담을 만들어 넣겠다고 한다.',
+        ['조금 넣는다', 11, 4, -14, 0, '검증대 오른 고생담'], ['특권을 누렸다고 쓴다', 8, 0, 14, -5, '"저는 운이 좋았습니다"'], ['자서전을 접는다', -2, -2, 4, 0, '출판 취소']]],
+  ],
+  prosecutor: [
+    [['boss', '전관 수임', '선거자금이 모자란 당신에게 거액의 사건 의뢰가 들어왔다. 상대는 당신이 수사하던 조직이다.',
+        ['수임한다', -3, 24, -18, 4, '전직 검사의 변신', 'prosecutor'], ['거절한다', 4, -8, 10, 0, '"그 돈은 안 받습니다"'], ['무료 법률상담소를 연다', 10, -10, 6, 3, '골목의 법률가']],
+     ['dispatch', '심문 말투', '주민 간담회에서 당신의 질문이 취조 같다는 영상이 돈다.',
+        ['웃으며 스스로 패러디한다', 10, 0, 2, 4, '"자, 진술해 보시죠" 화제'], ['정확한 게 뭐가 문제냐고 한다', -7, 0, 4, -4, '차가운 후보'], ['말투 코칭을 받는다', 6, -8, 0, 2, '부드러워진 검객']]],
+    [['boss', '수사 청탁', '경찰서장이 말한다. "구청장님 말씀 한마디면 그 사건 접을 수 있습니다." 지지자의 아들이다.',
+        ['법대로 하라고 한다', -4, -4, 14, -8, '지지자가 등을 돌렸다'], ['선처를 부탁한다', 3, 8, -16, 8, '슬그머니 종결', 'prosecutor'], ['변호사를 소개해 준다', 3, 0, 2, 4, '선을 넘지 않은 도움']],
+     ['dispatch', '내부 비리 수사', '구청 비리를 직접 캘 수 있다. 검사 때처럼.',
+        ['직접 취조한다', 11, -4, -6, -10, '구청장실이 조사실로'], ['감사원에 맡긴다', 3, 0, 10, 3, '절차대로'], ['자수하면 감경한다고 공지한다', 9, 0, 6, -4, '자진신고 줄이어']]],
+    [['boss', '청문회 무기', '검사 시절 본 수사기록이 장관 후보자의 약점을 담고 있다. 공개하면 불법이다.',
+        ['슬쩍 암시한다', 14, 0, -14, -4, '"아는 게 더 있다"', 'prosecutor'], ['공개 자료만으로 싸운다', 5, 0, 11, 0, '법을 지킨 저격'], ['후보자에게 사퇴를 권한다', -2, 6, -12, 10, '돌연 자진 사퇴']],
+     ['dispatch', '특검법', '당이 당신에게 특검법 설계를 맡겼다. 대상에 당신의 옛 동료들이 있다.',
+        ['예외 없이 설계한다', 10, -4, 14, -12, '"친정에도 칼"'], ['옛 동료가 빠지게 문구를 손본다', -6, 8, -16, 10, '구멍 난 특검법', 'prosecutor'], ['설계를 고사한다', -5, 0, 2, -5, '"이해관계가 있습니다"']]],
+    [['boss', '검찰의 선물', '대선 전 당신에게 유리한 압수수색 일정표가 도착했다.',
+        ['일정에 맞춰 발표를 준비한다', 14, 0, -18, 6, '절묘한 타이밍의 당대표', 'prosecutor'], ['수사 정보 유출로 신고한다', 7, -6, 16, -14, '당대표, 검찰을 신고하다'], ['태우고 잊는다', 0, 0, 6, 0, '(아무 일도 없었다)']],
+     ['dispatch', '사면', '당신이 직접 구속했던 거물의 사면 요청이 왔다. 그의 지지층은 2백만이다.',
+        ['건의한다', -6, 10, -10, 18, '저승사자의 변심'], ['끝까지 반대한다', 10, -4, 12, -12, '"법은 거래하지 않는다"'], ['국민 여론에 묻자고 한다', 2, 0, -2, 4, '공은 여론에']]],
+  ],
+  activist: [
+    [['comrade', '후원 주점', '"선거비는 후원 주점으로 벌자. 티켓은 협력업체에도 좀 돌리고."',
+        ['업체에도 돌린다', 2, 22, -15, 5, '티켓 강매 뒷말', 'activist'], ['조합원과 시민에게만 판다', 5, 10, 6, 0, '소박한 대박'], ['주점 대신 모금함을 든다', 8, -2, 8, -3, '동전이 쌓인 모금함']],
+     ['dispatch', '전과 기록', '시위 때 받은 벌금형이 선거 공보에 실린다.',
+        ['사연을 당당히 적는다', 9, 0, 8, -2, '"이 벌금은 훈장입니다"'], ['작게 적고 넘어간다', -3, 0, -6, 3, '"전과 후보" 공세'], ['피해 본 상인을 찾아가 사과한다', 7, -6, 10, 3, '10년 만의 사과']]],
+    [['comrade', '위탁 사업', '옛 단체가 구청 위탁사업에 지원했다. 심사위원은 당신이 뽑는다.',
+        ['동지들을 믿고 맡긴다', 0, 8, -15, 10, '"시민단체 일감 몰아주기"', 'activist'], ['심사에서 완전히 빠진다', 3, 0, 12, -10, '옛 단체 탈락'], ['회계 공개를 조건으로 건다', 7, -4, 8, -3, '투명 위탁 1호']],
+     ['dispatch', '서류 지옥', '당신이 거리에서 요구하던 정책이 예산 부족으로 올해 불가능하다.',
+        ['안 된다고 솔직히 설명한다', -4, 0, 12, 2, '"해 보니 다릅니다"'], ['일단 착공식부터 연다', 13, -10, -12, 0, '삽만 뜬 착공식', 'activist'], ['시민 참여 예산으로 일부만 시작한다', 8, -10, 6, 3, '작게 시작한 약속']]],
+    [['comrade', '대기업 후원', '환경단체 시절 고발했던 태건이 당신의 법안 토론회를 후원하겠다고 한다.',
+        ['받는다', -4, 18, -16, 12, '투사의 태건 만찬', 'ma'], ['거절하고 국회 앞에서 연다', 9, -8, 10, -8, '길바닥 토론회'], ['후원은 거절하고 토론에는 초대한다', 7, -3, 6, 6, '마주 앉은 앙숙']],
+     ['dispatch', '의사당 점거', '당이 법안을 막으려 본회의장을 점거한다. 당신은 점거의 전문가다.',
+        ['앞장선다', 9, -4, -8, 6, '돌아온 투사'], ['점거는 안 한다고 선언한다', -5, 0, 10, -10, '"변했다"'], ['단식으로 바꾸자고 설득한다', 8, -4, 4, -3, '의원 단식 9일']]],
+    [['comrade', '내각 명단', '"집권하면 장관 자리, 우리 사람들 몫 있는 거지?"',
+        ['명단을 약속한다', 0, 4, -14, 14, '"캠코더 내정" 의혹', 'activist'], ['약속은 없다고 잘라 말한다', 4, 0, 12, -16, '동지들의 침묵 시위'], ['공개 추천제를 공약한다', 11, -6, 8, 2, '"장관도 추천받습니다"']],
+     ['dispatch', '현실 외교', '동맹국과의 기지 협정. 당신은 거리에서 이걸 반대했었다.',
+        ['입장을 바꾸고 이유를 설명한다', 5, 8, 2, 8, '"그때는 몰랐습니다"'], ['재협상을 주장한다', 10, -8, 4, -10, '당대표의 자주 선언'], ['말을 아낀다', -9, 0, -5, 3, '사라진 구호']]],
+  ],
+  founder: [
+    [['partner', '유세용 드론', '"드론 200대로 네 이름을 밤하늘에 띄우자. 회사 마케팅비로 처리하면 돼."',
+        ['회사 돈으로 띄운다', 17, 0, -16, 0, '밤하늘 선거운동, 자금 출처는', 'founder'], ['내 돈으로 띄운다', 12, -18, 0, 0, '하늘을 수놓은 후보'], ['골목을 직접 걷는다', 4, 2, 8, -2, '땀 흘리는 창업가']],
+     ['dispatch', '수수료 분노', '유세장에 당신 앱의 수수료에 항의하는 사장님들이 몰려왔다.',
+        ['수수료 인하를 약속한다', 10, -16, 6, 0, '"제 지분에서 깎겠습니다"'], ['이미 손 뗐다고 한다', -9, 4, -6, 0, '선 긋기에 야유'], ['밤새 장부를 함께 본다', 8, -4, 8, 4, '사장님들과의 끝장 토론']]],
+    [['partner', '데이터', '"우리 주문 데이터면 어느 골목에 돈이 도는지 다 보여. 구정에 쓸래?"',
+        ['그대로 가져다 쓴다', 12, 6, -15, 3, '내 주문 기록이 구청에', 'founder'], ['익명 처리해 공개 구매한다', 8, -12, 8, 0, '데이터 행정 1호'], ['쓰지 않는다', -2, 0, 8, -3, '종이 설문으로 회귀']],
+     ['dispatch', '칸막이 행정', '공무원들이 당신의 "애자일 혁신"에 집단 반발한다.',
+        ['성과급을 걸고 밀어붙인다', 9, -12, 0, -10, '구청의 실리콘밸리 실험'], ['전임 방식으로 돌아간다', -7, 6, 0, 8, '혁신 3개월 천하'], ['막내 직원의 제안부터 시행한다', 8, -4, 6, 4, '"민원 앱, 9급이 만들었다"']]],
+    [['partner', '규제 법안', '당신의 상임위에 올라온 플랫폼 규제법. 통과되면 옛 회사 주가가 반토막 난다.',
+        ['표결을 회피한다', -2, 0, 8, -2, '이해충돌 회피'], ['찬성한다', 10, -18, 14, -8, '제 살을 벤 창업주'], ['수정안으로 빠져나갈 구멍을 만든다', -4, 20, -18, 8, '누구를 위한 수정안', 'founder']],
+     ['dispatch', '유니콘 정책', '청년 창업 펀드 1조. 첫 투자 후보 명단에 옛 직원의 회사가 있다.',
+        ['명단에서 뺀다', 3, 0, 12, -8, '역차별 논란 속 원칙'], ['슬쩍 둔다', 2, 14, -14, 8, '의원 옛 직원에 100억', 'founder'], ['심사를 전부 생중계한다', 11, -10, 8, 0, '생중계 투자 심사']]],
+    [['partner', '해외 매각', '"옛 회사가 외국 자본에 팔려. 네가 눈감아 주면 지분값이 대선 자금이야."',
+        ['눈감는다', -6, 28, -16, 4, '당대표의 수상한 대박', 'founder'], ['국부 유출이라며 막는다', 11, -14, 8, -6, '창업주가 막은 매각'], ['고용 승계를 조건으로 공개 협상한다', 7, 2, 6, 4, '일자리 지킨 매각']],
+     ['dispatch', 'AI 유세', '당신 얼굴의 AI가 유권자 2천만 명에게 각자 다른 약속을 할 수 있다.',
+        ['돌린다', 16, -6, -18, 0, '2천만 개의 약속', 'founder'], ['AI임을 밝히고 질문에만 답하게 한다', 9, -10, 4, 0, '24시간 답하는 후보'], ['금지법을 먼저 발의한다', 4, 0, 12, -4, '"진짜 목소리만"']]],
+  ],
+};
+for (const [key, o] of Object.entries(ORIGINS)) o.cards = o.cards.map((card, i) => [card, ...MORE[key][i]]);
+Object.values(ORIGINS).forEach(o => Object.assign(CALLBACKS, o.back));
+
+// 선거마다 어디서(어느 당으로) 나설지 고른다. d = [지지율, 자금, 청렴, 인맥], pass = 당선선 조정, home = 대선 때 {지역번호: 가산}
+const PLACES = [
+  ['어느 시에서 출마합니까', [
+    { name: '한빛특별시', desc: '수도. 사람도 돈도 경쟁자도 많다.', d: [-4, 4, 0, 10], pass: 3, home: { 1: 8 } },
+    { name: '해온시', desc: '공단과 항구의 도시. 기업의 입김이 세다.', d: [0, 12, -6, 4], pass: 1, home: { 6: 7 } },
+    { name: '솔내시', desc: '조용한 소도시. 발품이 통하지만 인맥은 좁다.', d: [6, -8, 4, -4], pass: -2, home: { 3: 5 } },
+  ]],
+  ['어느 구의 구청장에 도전합니까', [
+    { name: '미래구', desc: '신도시 개발이 한창. 돈이 돌고 유혹도 돈다.', d: [0, 12, -8, 4], pass: 0, home: { 4: 5 } },
+    { name: '옛터구', desc: '낡은 원도심. 할 일은 많고 예산은 없다.', d: [6, -10, 6, 0], pass: -1, home: { 5: 5 } },
+    { name: '은빛구', desc: '부촌. 눈높이가 높고 연줄이 촘촘하다.', d: [-6, 6, 0, 12], pass: 2, home: { 1: 6 } },
+  ]],
+  ['어느 지역구에 깃발을 꽂습니까', [
+    { name: '텃밭 지역구', desc: '당선은 수월하다. "쉬운 길만 간다"는 말을 듣는다.', d: [8, 0, -8, 4], pass: -3, home: { 6: 3 } },
+    { name: '격전지', desc: '전국이 지켜본다. 돈이 많이 든다.', d: [2, -12, 0, 8], pass: 1, home: { 1: 5, 3: 5 } },
+    { name: '험지', desc: '상대 당의 아성. 지더라도 이름은 남는다.', d: [-8, -4, 12, 0], pass: 2, home: { 0: 5, 2: 5, 4: 5, 7: 5 } },
+  ]],
+  ['어느 당의 대표가 되겠습니까', [
+    { name: '한길당', desc: '오래된 거대 정당. 돈과 조직, 그리고 구태.', d: [0, 14, -8, 8], pass: 1, home: { 0: 9, 6: 9 } },
+    { name: '새물결당', desc: '개혁을 내건 정당. 지지는 뜨겁고 금고는 가볍다.', d: [6, -10, 4, 0], pass: 0, home: { 1: 7, 5: 9 } },
+    { name: '푸른들당', desc: '작지만 깨끗한 정당. 세력이 약하다.', d: [0, -6, 12, -10], pass: -2, home: { 2: 8, 3: 6, 4: 8 } },
+  ]],
+];
+
+// 로고: [바탕색, 흰 문양]
+const LOGOS = {
+  한빛특별시: ['#c8323c', '<circle cx="24" cy="24" r="8"/><path d="M24 6v7M24 35v7M6 24h7M35 24h7M11 11l5 5M32 32l5 5M37 11l-5 5M16 32l-5 5" stroke="#fff" stroke-width="3.5"/>'],
+  해온시: ['#1668b0', '<path d="M8 20q4-6 8 0t8 0t8 0t8 0M8 30q4-6 8 0t8 0t8 0t8 0" fill="none" stroke="#fff" stroke-width="4"/>'],
+  솔내시: ['#2e7d4f', '<path d="M24 7l11 14h-6l9 12H28v8h-8v-8H10l9-12h-6z"/>'],
+  미래구: ['#6a3fb5', '<path d="M9 40V24h8v16zM20 40V10h9v30zM32 40V18h7v22z"/>'],
+  옛터구: ['#a8602a', '<path d="M5 20q10-2 19-12q9 10 19 12l-3 4H8zM12 27h5v13h-5zM31 27h5v13h-5zM21 27h6v13h-6z"/>'],
+  은빛구: ['#5f6f86', '<path d="M24 7l14 13l-14 21l-14-21z"/><path d="M10 20h28M18 20l6 21l6-21l-6-13z" fill="none" stroke="#5f6f86" stroke-width="1.8"/>'],
+  '텃밭 지역구': ['#c08a12', '<path d="M24 41V14M24 22q-10 0-12-10q10 0 12 10M24 22q10 0 12-10q-10 0-12 10M24 33q-10 0-12-9q10 0 12 9M24 33q10 0 12-9q-10 0-12 9" stroke="#fff" stroke-width="3"/>'],
+  격전지: ['#b0263a', '<path d="M11 9l26 26M37 9L11 35" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M9 29l10 10M39 29L29 39" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'],
+  험지: ['#3d4654', '<path d="M5 39L18 15l7 11l5-7l13 20z"/><path d="M18 15V6l9 3l-9 3" stroke="#fff" stroke-width="2"/>'],
+  한길당: ['#1f3f8f', '<path d="M19 7h10l10 34H9z"/><path d="M24 11v6M24 22v7M24 34v6" stroke="#1f3f8f" stroke-width="2.6"/>'],
+  새물결당: ['#e8641c', '<path d="M6 34q8-24 26-22q8 2 6 9q-2 5-8 3q4 8 12 4q-6 16-20 12q-8-3-16-6z"/>'],
+  푸른들당: ['#1f9a6c', '<path d="M39 9C18 9 9 20 12 34c14 4 27-5 27-25z"/><path d="M10 40q6-14 20-22" fill="none" stroke="#1f9a6c" stroke-width="2.6"/>'],
+};
+const logo = name => `<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="${LOGOS[name][0]}"/><g fill="#fff">${LOGOS[name][1]}</g></svg>`;
+
+// 선거마다 시작 시점을 저장해 두고, 떨어지면 거기서 다시 한다
+const STAT_KEYS = ['support', 'money', 'honor', 'network'], RETRY_FLOOR = 40;
+const copy = o => ({ ...o, flags: [...o.flags], returned: [...o.returned], places: [...o.places] });
+function checkpoint(s) {
+  const { stage, support, money, honor, network, pass, flags, returned, places } = s;
+  s.save = copy({ stage, support, money, honor, network, pass, flags, returned, places });
+}
+function retry(s) {
+  if (s.phase !== 'end' || s.won) return false;
+  Object.assign(s, copy(s.save), { over: '', retries: s.retries + 1 });
+  STAT_KEYS.forEach(k => s[k] = Math.max(s[k], RETRY_FLOOR)); // 재정비: 바닥에서 다시 시작하지는 않게
+  if (s.stage >= PASS.length) startCampaign(s);
+  else { s.phase = 'place'; s.deck = deal(s); }
+  return true;
+}
+
+function choosePlace(s, i) {
+  if (s.phase !== 'place') return null;
+  const place = PLACES[s.stage][1][i];
+  ['support', 'money', 'honor', 'network'].forEach((k, n) => s[k] = clamp(s[k] + place.d[n], 1)); // 출마지 선택만으로는 끝나지 않는다
+  s.places[s.stage] = place;
+  s.pass = PASS[s.stage] + place.pass;
+  s.phase = 'card';
+  return place;
+}
+
+const REGIONS = [ // 이름, 표, 관심사, 지도 다각형, 글자 위치
+  ['북산', 9, '안보', '150,20 290,10 320,90 220,120 140,90', [225, 62]],
+  ['수도', 24, '경제', '140,90 220,120 230,200 120,210 90,140', [163, 155]],
+  ['동해안', 11, '환경', '290,10 390,70 410,190 320,180 320,90', [362, 122]],
+  ['중원', 13, '복지', '220,120 320,90 320,180 310,260 230,200', [274, 180]],
+  ['서평야', 12, '복지', '90,140 120,210 130,310 40,290 30,200', [80, 240]],
+  ['남도', 14, '환경', '120,210 230,200 240,330 130,310', [180, 265]],
+  ['동남', 17, '경제', '230,200 310,260 320,180 410,190 380,320 240,330', [312, 292]],
+  ['섬마을', 5, '안보', '70,350 150,345 160,390 80,395', [115, 375]],
+];
+const TOPICS = ['경제', '복지', '안보', '환경'];
+const TOTAL = REGIONS.reduce((n, r) => n + r[1], 0);
+const AD_COST = 12;
+
+const clamp = (v, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, v));
+function shuffle(list, rand) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const newGame = (rand = Math.random, origin = 'soup', gender = 'm') => { const [support, money, honor, network] = ORIGINS[origin].stats;
+  const s = { rand, origin, gender, stage: 0, support, money, honor, network,
+  flags: [], used: [], returned: [], places: [], pass: PASS[0], phase: 'place', over: '', retries: 0 }; checkpoint(s); s.deck = deal(s); return s; };
+const score = s => Math.round(s.support * .6 + s.honor * .2 + s.network * .2);
+
+// 카드 선택. 어느 능력치든 0이 되면 정치 인생 끝
+function choose(s, i) {
+  if (s.phase !== 'card') return null;
+  const option = s.deck[0][3 + i], risk = option[7];
+  const ok = !risk || s.rand() < risk[0];
+  const [, support, money, honor, network, result, flag] = ok ? option : risk;
+  if (flag && !s.flags.includes(flag)) s.flags.push(flag);
+  const delta = { support, money, honor, network };
+  for (const k in delta) s[k] = clamp(s[k] + delta[k]);
+  s.deck.shift();
+  const dead = STATS.find(([k]) => !s[k]);
+  if (dead) { s.phase = 'end'; s.over = `${dead[1]}이(가) 바닥났습니다.`; }
+  else if (!s.deck.length) s.phase = 'vote';
+  return { delta, result, risk: !!risk, ok };
+}
+
+// 새 단계: 남긴 흔적 중 최대 두 개가 돌아온다
+function deal(s) {
+  const back = shuffle(s.flags.filter(f => CALLBACKS[f] && !s.returned.includes(f)), s.rand).slice(0, 1);
+  s.returned.push(...back);
+  const gamble = shuffle(GAMBLES[s.stage], s.rand)[0], own = ORIGINS[s.origin].cards[s.stage], mine = GENDERED[s.gender][s.stage];
+  return shuffle([gamble, ...own, mine, ...back.map(f => CALLBACKS[f]), ...shuffle(EVENTS[s.stage], s.rand).slice(0, CARDS_PER_STAGE - 2 - own.length - back.length)], s.rand);
+}
+
+function election(s) {
+  if (s.phase !== 'vote') return null;
+  const mine = score(s), need = s.pass, won = mine >= need;
+  if (!won) { s.phase = 'end'; s.over = `${RANKS[s.stage]} 선거에서 낙선했습니다.`; }
+  else if (++s.stage < PASS.length) { s.phase = 'place'; checkpoint(s); s.deck = deal(s); }
+  else startCampaign(s);
+  return { mine, need, won };
+}
+
+// ── 대선 지도 대결. lean > 0 이면 우리 땅 ──
+function startCampaign(s) {
+  checkpoint(s);
+  s.phase = 'map';
+  s.lean = REGIONS.map(() => Math.round((s.support - 60) * .4 + s.rand() * 24 - 22) + (s.origin === 'dynasty' ? 3 : 0));
+  for (const p of s.places) for (const k in p?.home) s.lean[k] += p.home[k];
+  s.turns = 8 + Math.floor(s.network / 30) + (s.origin === 'activist' ? 1 : 0);
+  s.used = [];
+  s.scandal = false;
+  // 대선까지 되돌아오지 않은 더러운 흔적
+  s.buried = s.flags.filter(f => ['ma', 'soup', 'dynasty', 'prosecutor', 'activist', 'founder', 'driver', 'bots', 'job', 'ledger', 'flood', 'spike', 'leak'].includes(f) && !s.returned.includes(f));
+}
+const adCost = s => s.origin === 'founder' ? 8 : AD_COST;
+const votes = s => REGIONS.reduce((n, r, i) => n + (s.lean[i] > 0 ? r[1] : 0), 0);
+
+// action: 'rally' 유세 | 'ad' 광고 | 공약 분야 이름
+function campaign(s, region, action) {
+  if (s.phase !== 'map') return null;
+  let gain;
+  if (action === 'rally') gain = 9 + Math.floor(s.network / 25) + (s.origin === 'soup' ? 3 : 0);
+  else if (action === 'ad') { if (s.money < adCost(s)) return null; s.money -= adCost(s); gain = 19; }
+  else { if (!TOPICS.includes(action) || s.used.includes(action)) return null; s.used.push(action); gain = REGIONS[region][2] === action ? 30 : 7; }
+  s.lean[region] += gain;
+  s.turns--;
+  // 경쟁 후보: 아슬아슬하게 우리가 앞선 큰 지역부터 공략
+  const worth = i => REGIONS[i][1] / (1 + Math.abs(s.lean[i] - 3)) + s.rand() * .5;
+  const rival = REGIONS.map((_, i) => i).sort((a, b) => worth(b) - worth(a))[0];
+  const hit = 20 + Math.floor(s.rand() * 6);
+  s.lean[rival] -= hit;
+  let scandal = false;
+  if (!s.scandal && s.turns === 4 && (s.honor < 55 || s.buried.length > 1)) {
+    s.scandal = scandal = true;
+    s.lean = s.lean.map(v => v - (s.origin === 'prosecutor' ? 4 : 8));
+  }
+  if (s.turns <= 0) {
+    s.phase = 'end';
+    s.won = votes(s) > TOTAL / 2;
+    s.over = s.won ? '대통령 당선!' : '대선에서 패배했습니다.';
+  }
+  return { gain, rival, hit, scandal };
+}
+</script>
+
+<script id="office">
+// 직책별 업무 사건. 형식은 선거 사건과 같고, 선택의 8번째 값이 있으면 확률 승부
+const OFFICE = [
+  [ // 비서
+    ['yoon', '첫 출근', '선배 보좌관이 된 윤서진이 말한다. "의원님 커피 취향부터 외워. 정치는 거기서 시작이야."',
+      ['수첩에 적어 가며 외운다', 0, 0, 0, 9, '눈치 빠른 막내'], ['커피 대신 법안 요약을 올린다', 4, 0, 5, -3, '"막내가 쓴 보고서"'], ['의원실 전원의 취향표를 만든다', 2, -3, 0, 11, '의원실 인사이더']],
+    ['dispatch', '새벽 4시의 문자', '의원의 음주 뒤 막말 영상이 퍼지고 있다. 당직은 당신뿐이다.',
+      ['바로 깨워 사과문을 올리게 한다', 3, 0, 9, -3, '발 빠른 사과'], ['영상 올린 사람에게 삭제를 부탁한다', 0, -6, -10, 6, '영상 돌연 삭제'], ['"편집된 영상"이라고 먼저 뿌린다', 8, 0, -12, 4, '해명전 승리? 원본 공개 전까지는', null, [.4, -10, 0, -16, -4, '원본 공개, 거짓 해명 들통']]],
+    ['jung', '축사 대필', '"내일 노인회 행사 축사 써 와. 지난번처럼 지루하면 곤란해."',
+      ['직접 노인회를 찾아가 듣고 쓴다', 9, -3, 3, 4, '어르신들을 울린 축사'], ['유명 연설문을 적당히 베낀다', 2, 0, -12, 0, '표절 논란 조짐'], ['짧게 세 문장으로 끝낸다', 6, 0, 2, -2, '"짧아서 좋았다"']],
+    ['ma', '명절 선물', '의원실로 한우 세트가 배달됐다. 보낸 사람은 태건그룹. 받는 사람은 당신이다.',
+      ['반송하고 기록을 남긴다', 0, -3, 12, -6, '"막내도 안 받는다"'], ['의원실 사람들과 나눠 먹는다', 0, 6, -11, 9, '맛있는 침묵', 'ma'], ['복지시설에 보낸다', 6, 0, 2, -4, '선물의 새 주인']],
+    ['seo', '기자의 점심', '"의원실 분위기 어때요? 밥은 내가 살게. 이름은 안 쓸게."',
+      ['아는 것을 흘린다', 6, 4, -10, 8, '"익명의 관계자"', 'spike'], ['밥값을 따로 내고 날씨 얘기만 한다', 0, -4, 9, 0, '입 무거운 비서'], ['흘리는 척 우리에게 유리한 것만 준다', 8, 0, -5, 4, '절묘한 언론 플레이', null, [.55, -8, 0, -8, -6, '의도가 뻔히 읽혔다']]],
+    ['dispatch', '민원 전화', '매일 3시간씩 전화하는 민원인. 모두가 당신에게 넘긴다.',
+      ['끝까지 듣고 현장에 가 본다', 10, -5, 6, -2, '3년 묵은 하수구 해결'], ['담당 부서로 연결만 한다', 0, 0, 0, 2, '전화는 내일도 온다'], ['차단한다', -9, 0, -5, 0, '"의원실이 내 번호를 막았다"']],
+    ['kang', '맞은편 방', '옆 의원실에 강도현이 비서로 들어왔다. "자료 좀 빌려줘. 나중에 갚을게."',
+      ['빌려준다', 0, 0, 0, 10, '의원실 사이의 다리'], ['거절한다', 3, 0, 3, -8, '경쟁의 시작'], ['틀린 자료를 준다', 6, 0, -14, -6, '국감장 망신, 범인은?', 'rival']],
+    ['yoon', '행사 동원', '"출판기념회에 사람 300명. 못 채우면 네 책임이야."',
+      ['동창과 친척을 총동원한다', 0, -8, 0, 12, '만석 출판기념회'], ['돈 주고 사람을 산다', 6, -10, -15, 8, '일당 받은 청중', null, [.6, -12, -10, -18, -4, '동원 알바 인증글 확산']], ['솔직히 150명이 한계라고 말한다', 0, 0, 10, -8, '반쯤 빈 객석']],
+    ['jung', '대신 책임', '"회계 실수가 났어. 자네가 한 걸로 하면 내가 잊지 않겠네."',
+      ['덮어쓴다', -6, 6, -8, 16, '충성의 대가'], ['사실대로 말한다', 3, -4, 13, -14, '"막내의 반란"'], ['증거를 챙겨 두고 덮어쓴다', -4, 0, -5, 10, '서랍 속의 녹취']],
+    ['seo', '청년 인터뷰', '"국회 막내의 하루를 찍고 싶어요. 얼굴 나가도 되죠?"',
+      ['있는 그대로 보여준다', 12, 0, 7, -6, '"라면 먹는 비서" 화제'], ['멋있게 연출한다', 10, -5, -7, 0, '드라마 같은 하루', null, [.65, -8, -5, -8, 0, '연출 들통']], ['사양한다', -2, 0, 2, 3, '(방송되지 않았다)']],
+  ],
+  [ // 시의원
+    ['dispatch', '가로등', '예산은 하나, 골목은 둘. 한쪽은 당신 지지자가, 다른 쪽은 여고생 통학로다.',
+      ['통학로에 단다', 8, 0, 9, -5, '환해진 등굣길'], ['지지자 골목에 단다', 3, 4, -9, 8, '표 따라 켜진 불'], ['태양광 반반으로 쪼갠다', 5, -8, 3, 0, '둘 다 어둑어둑']],
+    ['seo', '해외 연수', '의원 전원이 관광지 "선진 행정 시찰"을 간다.',
+      ['불참하고 비용 반납을 선언', 13, -3, 10, -14, '"혼자만 깨끗한 척?"'], ['가서 보고서를 제대로 쓴다', 2, -4, 4, 6, '이례적 40쪽 보고서'], ['즐기고 온다', -11, 6, -10, 12, '혈세 관광 사진 1면']],
+    ['ma', '도시계획 정보', '상임위에서 다음 재개발 구역을 알게 됐다. 친척이 묻는다. "어디야?"',
+      ['입도 뻥긋 안 한다', 0, 0, 11, -5, '명절에 눈총'], ['슬쩍 동네만 알려준다', 0, 22, -20, 6, '친척의 기막힌 투자', 'ma'], ['투기 방지 조례를 발의한다', 9, -5, 12, -8, '"알박기 금지" 조례']],
+    ['kang', '의장 선거', '"의장 뽑을 때 내 편 들면 예산 밀어 줄게."',
+      ['손잡는다', -3, 12, -8, 12, '의장단 나눠먹기'], ['거절하고 직접 출마한다', 12, -6, 6, -10, '초선의 의장 도전', null, [.35, -8, -6, 0, -12, '2표 득표로 참패']], ['기명 투표를 제안한다', 7, 0, 9, -8, '투명 선거 요구']],
+    ['dispatch', '행정감사', '시청 간부가 자료 제출을 미루며 웃는다. "의원님, 초선이시죠?"',
+      ['회의장에서 호통친다', 11, 0, 0, -9, '"초선이면 어쩔 건데요"'], ['밤새 장부를 직접 뒤진다', 7, -3, 8, 0, '예산 낭비 12억 적발'], ['밥 한 끼 하며 푼다', -2, 4, -7, 10, '훈훈해진 감사']],
+    ['yoon', '지역 축제', '"의원님, 노래자랑 무대에 서시죠. 표는 무대에서 나옵니다."',
+      ['트로트를 뽑는다', 14, -3, 0, 3, '떼창 부른 의원', null, [.6, -10, -3, 0, 0, '음이탈 영상 무한 재생']], ['설거지 봉사를 한다', 6, 0, 5, 2, '고무장갑 의원'], ['내빈석에 앉는다', -5, 0, 0, 5, '축사만 20분']],
+    ['mom', '청탁', '동네 어른이 손주 어린이집 입소를 부탁한다. 대기 89번이다.',
+      ['순서대로라고 말한다', -5, 0, 11, -4, '"뽑아 줬더니"'], ['원장에게 전화 한 통 한다', 3, 3, -15, 8, '89번의 기적'], ['어린이집 증설안을 낸다', 10, -10, 8, 0, '대기 줄이 줄었다']],
+    ['seo', '겸직', '"의원님 식당이 시청 도시락을 납품하던데요?"',
+      ['계약을 해지한다', 2, -14, 12, 0, '매출 반토막의 결단'], ['가족 명의로 돌린다', 0, 8, -16, 3, '간판만 바꾼 식당'], ['합법이라고 버틴다', -10, 6, -8, 0, '"법대로"에 싸늘']],
+  ],
+  [ // 구청장
+    ['dispatch', '폭설 새벽', '제설차는 12대. 언덕 마을과 출근길 대로 중 어디가 먼저인가.',
+      ['언덕 마을', 7, 0, 9, -5, '"할머니 연탄길부터"'], ['대로', 3, 5, 0, 5, '정상 출근, 언덕은 빙판'], ['직원 전원 비상소집', 12, -8, 2, -10, '새벽을 깨운 제설']],
+    ['seo', '전시 행정', '"200억짜리 대형 조형물, 주민들은 흉물이라던데요."',
+      ['철거한다', 7, -12, 9, -6, '200억짜리 실수 인정'], ['포토존으로 홍보한다', 12, -4, -6, 0, '"의외의 명물"', null, [.4, -13, -8, -6, -3, '흉물 1위 선정']], ['전임자 탓을 한다', -3, 0, -8, -8, '네 탓 공방']],
+    ['ma', '쓰레기 소각장', '어느 동에도 지을 수 없지만 어딘가에는 지어야 한다. 태건이 외곽 부지를 내놓겠단다.',
+      ['태건 부지를 산다', 6, 12, -15, 6, '수상한 부지 가격', 'ma'], ['공개 추첨과 보상안을 낸다', 4, -10, 12, -6, '갈등 속 합의'], ['다음 임기로 미룬다', 3, 0, -8, 3, '폭탄 돌리기']],
+    ['yoon', '치적 홍보', '"구청 소식지 1면에 청장님 얼굴을 넣겠습니다. 매달요."',
+      ['넣는다', 9, 0, -10, 0, '소식지인가 화보집인가'], ['주민 얼굴로 채운다', 6, 0, 8, 2, '"우리 동네 사람들"'], ['소식지를 폐간하고 급식에 쓴다', 8, 4, 6, -6, '종이 대신 밥']],
+    ['jung', '산하기관 인사', '"내 조카가 문화재단에 지원했어. 실력은 있어."',
+      ['블라인드 심사에 맡긴다', 3, 0, 12, -11, '조카의 낙방'], ['가점을 살짝 준다', 0, 4, -14, 14, '재단에 새 얼굴', 'job'], ['심사위원을 전부 외부로 바꾼다', 6, -5, 9, -4, '공정 채용 선언']],
+    ['dispatch', '감염병', '구 안에서 집단감염. 시장 골목을 닫으면 상인들이 무너진다.',
+      ['즉시 폐쇄하고 보상한다', 6, -16, 11, 0, '빠른 차단, 빈 금고'], ['영업하며 방역을 강화한다', 10, 4, -4, 3, '멈추지 않은 시장', null, [.5, -16, -6, -10, -6, '2차 확산… 늑장 대응']], ['상급기관 지침을 기다린다', -10, 0, 2, 4, '"구청은 뭐 했나"']],
+    ['kang', '합동 유치전', '옆 구청장 강도현이 말한다. "병원 유치, 같이 하자. 부지는 우리 구에 두고."',
+      ['같이 한다', 4, 0, 4, 10, '두 구의 협력'], ['단독으로 뛴다', 14, -10, 0, -8, '종합병원 단독 유치', null, [.35, -10, -10, 0, -5, '둘 다 놓쳤다']], ['부지를 우리 구로 조건 건다', 7, -3, -2, -3, '팽팽한 협상']],
+    ['mom', '번아웃', '317일 연속 근무. 의사는 쉬라고 하고, 일정표는 빽빽하다.',
+      ['일주일 휴가를 낸다', -4, 4, 5, -2, '"청장님 부재중"'], ['링거 맞고 뛴다', 9, -2, 0, 4, '쓰러질 듯 뛰는 청장'], ['직원들도 함께 쉬게 제도를 만든다', 5, -6, 10, 0, '연차 쓰는 구청']],
+  ],
+  [ // 국회의원
+    ['dispatch', '1호 법안', '첫 법안으로 무엇을 낼 것인가. 보좌진은 셋으로 갈렸다.',
+      ['뉴스가 될 화끈한 법', 13, 0, -4, -4, '실시간 검색어 1위 법안'], ['아무도 모르지만 필요한 법', -2, 0, 12, 5, '조용히 통과된 좋은 법'], ['이익단체가 써 준 법', 0, 18, -16, 9, '복붙 입법 의혹', 'ma']],
+    ['yoon', '국감 스타', '"장난감을 들고 나가면 무조건 뜹니다."',
+      ['소품을 들고 나간다', 15, -3, -3, -4, '국감장의 인형', null, [.55, -12, -3, -5, -5, '"국회가 예능이냐"']], ['자료 3천 쪽으로 승부한다', 5, 0, 10, 3, '장관이 말을 잃었다'], ['동료에게 시간을 양보한다', -3, 0, 4, 11, '존재감 없는 미덕']],
+    ['ma', '후원금 쪼개기', '태건 직원 80명이 같은 날 똑같은 금액을 보냈다.',
+      ['전액 반환하고 신고한다', 3, -12, 15, -10, '쪼개기 후원 자진 신고', 'enemy'], ['모른 척 쓴다', 0, 20, -17, 6, '두둑한 후원회', 'ma'], ['조용히 돌려보낸다', 0, -10, 5, 0, '(아무도 모른다)']],
+    ['jung', '법사위 거래', '"자네 법안 통과시켜 줄게. 대신 내 것에 도장 찍어."',
+      ['맞바꾼다', 9, 6, -10, 10, '법안 품앗이'], ['따로 가자고 한다', -4, 0, 11, -10, '내 법안 폐기 위기'], ['둘 다 공청회에 부친다', 5, -6, 8, -2, '공개된 거래']],
+    ['seo', '보좌관 갑질', '"의원님 방 보좌진 단톡방이 제보됐어요. 새벽 2시 지시들."',
+      ['사과하고 근무 규칙을 만든다', -2, -4, 12, 2, '"제가 꼰대였습니다"'], ['제보자를 색출한다', -13, 0, -12, -6, '색출 시도까지 보도'], ['업무 특성이라 해명한다', -9, 0, -4, 3, '해명에 더 분노']],
+    ['dispatch', '지역구 vs 국익', '지역 공장을 살리는 보조금. 통상 분쟁을 부를 수 있다.',
+      ['밀어붙인다', 12, 8, -5, 0, '지역 일자리 지켰다', null, [.6, -10, -6, -6, -8, '무역 보복 발생']], ['업종 전환 지원으로 바꾼다', 3, -8, 9, 4, '느린 해법'], ['반대한다', -11, 0, 10, 5, '"지역을 버렸다"']],
+    ['kang', '맞짱 토론', '"생방송 100분. 지는 쪽이 법안 철회. 어때?"',
+      ['받는다', 17, 0, 3, 0, '토론 압승, 차기 주자', null, [.45, -15, 0, -3, -5, '말문 막힌 90초']], ['실무 협의를 역제안', 0, 0, 6, 7, '비공개 절충'], ['거절한다', -7, 0, 0, 0, '"도망쳤다"']],
+    ['yoon', '유튜브', '"구독자 100만이면 공천 걱정 없습니다. 좀 세게 말하시면 돼요."',
+      ['독한 말로 채운다', 14, 14, -13, -8, '사이다인가 독설인가'], ['의정 브이로그를 찍는다', 7, 0, 5, 0, '지루하지만 진짜'], ['안 한다', -3, -2, 5, 2, '조용한 의원']],
+  ],
+  [ // 당대표
+    ['dispatch', '공천 살생부', '총선 공천. 당선 가능성은 높지만 비리 전력이 있는 사람이 있다.',
+      ['컷오프한다', 7, -6, 14, -13, '성역 없는 컷오프'], ['공천한다', -7, 10, -14, 11, '"이길 후보면 다냐"'], ['경선에 부친다', 3, -5, 4, 0, '공은 당원에게']],
+    ['jung', '계파 안배', '"당직 절반은 우리 몫이야. 안 그러면 당이 쪼개져."',
+      ['나눠 준다', -6, 8, -8, 16, '나눠먹기 당직 인선'], ['능력으로만 뽑는다', 12, -5, 9, -16, '계파 해체 선언', null, [.55, -8, -8, 5, -18, '집단 탈당']], ['청년과 외부인을 앞세운다', 9, -8, 6, -8, '30대 사무총장']],
+    ['seo', '대표의 가족', '"배우자 명의 땅 얘기가 돌아요. 사실이 아니라면 지금 설명하세요."',
+      ['서류를 전부 공개한다', 5, -4, 12, 0, '등기부까지 공개'], ['법적 대응한다', -4, -10, -3, 3, '소송전으로'], ['가족은 건드리지 말라고 호소', 8, 0, -4, 0, '눈물의 회견', null, [.5, -12, 0, -10, -5, '"감성 호소" 역풍']]],
+    ['ma', '재계 회동', '총수 다섯이 만나자고 한다. 비공개로.',
+      ['비공개로 만난다', -3, 18, -13, 12, '호텔 뒷문의 당 대표', 'ma'], ['생중계 간담회를 역제안', 10, -6, 9, -6, '총수들 생방송'], ['노동계 회동과 같은 날 잡는다', 7, 0, 4, 5, '균형의 하루']],
+    ['dispatch', '장외 집회', '여당의 강행 처리. 광장으로 나갈 것인가.',
+      ['광장에 선다', 13, -10, 0, 3, '10만 결집', null, [.6, -10, -12, -4, 0, '썰렁한 집회장']], ['국회 안에서 대안을 낸다', 2, 0, 9, 4, '점잖은 야당'], ['삭발과 단식에 들어간다', 9, -2, 0, -4, '대표의 단식 12일']],
+    ['yoon', '여론조사 조작', '"전화 여론조사에 당원을 20대로 답하게 하면 5%p는 만듭니다."',
+      ['시킨다', 14, -6, -22, 6, '지지율 급등, 수상한 표본', 'bots'], ['그런 말 다시 하지 마', -3, 0, 12, -3, '정직한 답보'], ['조작 방지법을 발의한다', 6, -3, 13, -7, '"우리 당부터 조사하라"']],
+    ['kang', '대연정', '"위기야. 장관 절반 줄 테니 연정하자."',
+      ['받는다', -5, 14, -4, 18, '적과의 내각'], ['거절한다', 6, -4, 6, -8, '선명 야당'], ['민생 법안 10개만 합의', 10, -3, 8, 3, '원포인트 협치']],
+    ['mom', '새벽의 회의감', '지지율도 당도 흔들린다. 모두가 나가고 빈 당사에 혼자 남았다.',
+      ['처음 만난 유권자를 찾아간다', 10, -5, 8, -2, '초심의 골목'], ['전략가를 영입한다', 7, -13, -4, 9, '새 판 짜는 대표'], ['밤새 정책집을 다시 쓴다', 3, 0, 10, -3, '대표가 직접 쓴 공약']],
+  ],
+];
+
+// 한국 정치사의 장면을 본뜬 가상 사건. 실존 인물·정당은 쓰지 않는다
+const HISTORY = [
+  [ // 비서
+    ['jung', '트럭째 받은 돈', '고속도로 휴게소. 현금 상자를 실은 트럭의 열쇠를 건네받아 오라는 심부름이다.',
+      ['거절하고 자리를 뜬다', 0, 0, 12, -12, '심부름을 거부한 비서'], ['받아 온다', 0, 18, -22, 10, '"차떼기" 수사, 막내는 어디에', 'ma'], ['검찰에 알린다', 10, -6, 14, -18, '정치자금 트럭의 전말']],
+    ['dispatch', '금 모으기', '나라의 외환 곳간이 바닥났다. 시민들이 장롱 속 금을 들고 줄을 선다.',
+      ['어머니의 반지까지 들고 줄을 선다', 8, -8, 6, 0, '금반지 든 청년 비서'], ['의원이 내는 장면을 연출한다', 5, 0, -8, 7, '금괴 쇼 논란'], ['위기의 책임을 묻는 질의서를 쓴다', 4, 0, 8, -3, '"누가 곳간을 비웠나"']],
+    ['yoon', '해머와 전기톱', '"상임위 문이 안에서 잠겼어. 해머 가져올까? 오늘 밀리면 끝이야."',
+      ['문을 부순다', 7, -5, -12, 10, '해머 든 보좌진, 해외 토픽'], ['문 앞에 드러눕는다', 6, 0, 0, 5, '복도의 인간 방패'], ['말리다가 안경이 날아간다', 3, -3, 9, -4, '"싸우지 마세요" 비서']],
+  ],
+  [ // 시의원
+    ['dispatch', '촛불의 광장', '비선 실세 의혹에 시민 수십만 명이 촛불을 들었다. 당은 나가지 말라고 한다.',
+      ['촛불을 들고 나간다', 14, -3, 6, -12, '당명 어기고 광장에'], ['당의 지시를 따른다', -12, 6, -5, 9, '"민심을 외면했다"'], ['광장 화장실과 쓰레기를 챙긴다', 8, -5, 8, 0, '새벽까지 광장 지킨 의원']],
+    ['seo', '버려진 태블릿', '"사무실을 비운 책상에서 태블릿이 나왔어요. 연설문이 미리 고쳐져 있더군요. 의원님 당 쪽이에요."',
+      ['증거를 보존해 수사기관에 넘기라 한다', 6, 0, 12, -10, '태블릿 속 진실'], ['당에 먼저 알려 대비시킨다', -8, 8, -15, 12, '증거 인멸 시도 의혹'], ['기자와 함께 공개한다', 13, 0, 2, -15, '판을 뒤집은 제보', null, [.6, -12, 0, -8, -12, '입수 경위 논란 역풍']]],
+    ['dispatch', '무상급식 투표', '아이들 급식을 모두에게 줄 것인가. 시가 주민투표에 부쳤다.',
+      ['모두에게 주자', 9, -6, 4, -3, '"밥 먹는 데 가난 증명 없다"'], ['어려운 아이부터', 2, 5, 3, 3, '선별 급식론'], ['시장직까지 걸라고 몰아붙인다', 11, 0, -4, -8, '판 키운 승부수', null, [.45, -10, 0, -4, -6, '투표율 미달, 머쓱']]],
+  ],
+  [ // 구청장
+    ['ma', '대운하의 꿈', '"청장님 구를 지나는 물길을 팝시다. 배가 다니면 돈이 다닙니다."',
+      ['첫 삽을 뜬다', 8, 18, -14, 8, '강바닥 판 구청장', 'ma'], ['환경 조사부터 한다', 0, -4, 11, -3, '삽보다 보고서'], ['자전거길과 공원으로 줄인다', 10, -9, 4, 0, '강변 산책로 완성']],
+    ['dispatch', '행정수도 이전', '관청을 지방으로 옮기는 안. 우리 구는 빠져나가는 쪽이다.',
+      ['찬성한다. 나라가 고루 커야 한다', -8, 0, 13, 4, '제 구를 버린 청장?'], ['삭발 시위에 나선다', 12, -3, -5, 3, '"청사 못 보낸다"'], ['빈 청사 활용안을 선점한다', 7, -6, 6, 2, '떠난 자리에 대학 유치']],
+    ['seo', '댓글 부대', '"구청 직원들이 근무 시간에 여당 편 댓글을 달았더군요. 지시는 누가 했죠?"',
+      ['지휘 책임을 지고 사과한다', -6, 0, 13, -6, '관권 개입 사과'], ['직원 개인의 일탈이라 한다', -3, 0, -14, 2, '"꼬리 자르기"'], ['먼저 수사를 의뢰한다', 6, -3, 10, -11, '자기 구청을 수사 의뢰']],
+  ],
+  [ // 국회의원
+    ['dispatch', '탄핵의 밤', '대통령 탄핵안 표결. 당론은 반대, 여론은 찬성. 무기명이라지만 다들 지켜본다.',
+      ['찬성표를 던진다', 14, 0, 9, -18, '"양심에 따라"'], ['당론을 따른다', -14, 8, -6, 14, '민심과 반대편에서'], ['찬성을 공개 선언하고 동료를 설득한다', 18, -6, 10, -15, '탄핵 가결의 숨은 주역', null, [.55, -8, -6, 4, -20, '부결, 배신자 낙인']]],
+    ['dispatch', '한밤의 비상선포', '밤 11시, 비상계엄 선포. 국회 정문이 막혔다. 해제 표결에는 과반이 필요하다.',
+      ['담을 넘어 본회의장에 간다', 18, 0, 14, -4, '담 넘은 의원, 계엄 해제 가결'], ['시민들과 정문 앞을 지킨다', 10, 0, 8, 2, '맨몸으로 버틴 새벽'], ['집에서 상황을 지켜본다', -20, 0, -15, -8, '"그날 어디 있었나"']],
+    ['yoon', '밤샘 필리버스터', '"법안을 막으려면 말로 버티는 수밖에요. 화장실은 못 갑니다."',
+      ['11시간에 도전한다', 15, 0, 4, 3, '최장 기록 경신', null, [.5, -6, 0, 0, -2, '3시간 만에 하차']], ['팀을 짜 이어 말한다', 7, 0, 3, 8, '릴레이 토론 8일'], ['표결로 지는 것을 택한다', -6, 3, 3, -3, '싱거운 본회의']],
+  ],
+  [ // 당대표
+    ['seo', '주머니 속 메모', '"세상을 떠난 기업인의 주머니에서 메모가 나왔어요. 당 지도부 이름과 금액, 대표님 이름도 있다는 말이."',
+      ['스스로 수사를 받겠다고 한다', 4, -5, 15, -10, '대표의 자진 출석'], ['"한 푼도 안 받았다"고 단언한다', 8, 0, -8, 0, '"받았다면 정계 은퇴"', null, [.55, -18, 0, -15, -8, '사진 한 장에 무너진 해명']], ['명단의 다른 이들과 말을 맞춘다', -6, 6, -18, 10, '입 맞춘 정황 포착']],
+    ['yoon', '위성 정당', '"선거법이 바뀌었습니다. 가짜 자매정당을 만들면 의석 17개가 더 옵니다."',
+      ['만든다', -6, 10, -14, 12, '꼼수 위성정당 출범'], ['만들지 않는다', 8, -6, 14, -16, '원칙 지킨 대가, 의석 손실'], ['상대와 동시에 포기하자고 제안', 10, 0, 8, -3, '"함께 내려놓자"', null, [.35, -6, -8, 4, -10, '상대만 만들었다']]],
+    ['dispatch', '청문 정국', '상대가 지명한 장관 후보자 가족의 입시 의혹. 광장이 둘로 갈렸다.',
+      ['광장에서 사퇴를 외친다', 10, -6, -2, 4, '둘로 쪼개진 광장'], ['입시 제도 전수조사를 제안한다', 7, -3, 12, -6, '"우리 자녀부터 조사하라"'], ['후보자 가족 신상을 캔다', 12, 0, -16, -4, '선 넘은 검증', null, [.5, -14, 0, -18, -6, '가짜 제보로 드러나']]],
+  ],
+];
+</script>
+
+<script id="story">
+// 올해의 큰 뉴스: [제목, 유리한 전략, 한 해가 끝날 때 [지지율, 자금, 청렴, 인맥]]
+const NEWS = [
+  ['물가 폭등, 장바구니가 비었다', 'policy', [-4, -3, 0, 0]], ['초대형 태풍, 전국이 복구 중', 'org', [0, -4, 3, 0]],
+  ['거리 집회, 광장이 다시 끓는다', 'speech', [0, 0, 0, -3]], ['역대급 수출 호황', 'fund', [3, 5, 0, 0]],
+  ['짧은 영상이 여론을 삼켰다', 'press', [0, 0, 0, 0]], ['대형 정치자금 게이트', 'policy', [0, -5, 4, -4]],
+  ['지방 소멸 경보', 'org', [-3, 0, 0, 3]], ['생중계 토론이 시청률 1위', 'speech', [3, 0, 0, 0]],
+  ['선거 비용 상한 완화', 'fund', [0, -3, -3, 3]], ['가짜뉴스 대란', 'press', [-4, 0, 0, 0]],
+];
+// 보좌진: [이름, 역할, 해마다 오르는 능력, 해마다 오르는 [지지율, 자금, 청렴, 인맥], 영입비]
+const STAFF = [
+  ['한도윤', '정책 박사', { policy: 3 }, [0, 0, 1, 0], 12], ['오세라', '전직 아나운서', { speech: 3 }, [2, 0, 0, 0], 12],
+  ['박기철', '30년 조직부장', { org: 3 }, [0, -1, 0, 2], 10], ['임나래', '모금의 귀재', { fund: 2 }, [0, 4, -1, 0], 8],
+  ['서지호', '영상 편집자', { press: 3 }, [2, 0, 0, 0], 10], ['노영숙', '감사관 출신', { policy: 1 }, [0, 0, 4, -1], 10],
+  ['강은채', '청년 활동가', { speech: 1, org: 1 }, [2, 0, 1, 0], 8], ['차민석', '전직 기자', { press: 2 }, [0, 0, 0, 3], 14],
+];
+const TEAM_MAX = 3;
+// 영입 조건 (STAFF 와 같은 순서): [설명, 달성 검사]
+const UNLOCK = [
+  ['정책 50 이상', s => s.skills.policy >= 50], ['시의원 당선', s => s.rank >= 1],
+  ['인맥 40 이상', s => s.network >= 40], ['처음부터 가능', () => true],
+  ['처음부터 가능', () => true], ['청렴 75 이상', s => s.honor >= 75],
+  ['지지율 60 이상', s => s.support >= 60], ['국회의원 당선', s => s.rank >= 3],
+];
+function hire(s, i) {
+  const m = STAFF[i];
+  if (s.phase !== 'home' || !m || !UNLOCK[i][1](s) || s.team.includes(i) || s.team.length >= TEAM_MAX || s.money < m[4] || s.hiredAt === s.age) return false;
+  s.money -= m[4]; s.team.push(i); s.hiredAt = s.age;
+  return true;
+}
+// 스토리 모드 '검은 수첩'. 선택지 순서는 늘 [파헤친다, 이용한다, 덮는다]
+const STORY = [
+  ['yoon', '서랍 속의 수첩', '첫 출근. 물려받은 책상 서랍이 덜컹거린다. 검은 수첩에 날짜와 금액, 그리고 "태건"이라는 글자가 빽빽하다.',
+    ['전임 비서를 찾아 나선다', 0, -3, 8, -3, '사라진 전임자의 흔적'], ['몰래 복사해 둔다', 0, 0, -5, 7, '주머니 속의 보험'], ['제자리에 넣고 못 본 척한다', 2, 2, -2, 0, '닫힌 서랍']],
+  ['dispatch', '전임자의 전화', '"수첩 보셨죠. 저처럼 되기 싫으면 태워요. 아니면… 만나든가요." 발신번호가 없다.',
+    ['만나러 간다', 0, -4, 8, -2, '역 앞 국밥집의 증언'], ['수첩을 가졌다고 흘려 상대를 떠본다', 0, 6, -7, 6, '태건 쪽에서 온 화분'], ['번호를 차단한다', 2, 0, -3, 0, '끊긴 전화']],
+  ['ma', '회장의 초대', '"젊은 분이 옛 물건을 갖고 계시다고요." 태건그룹 마 회장이 웃으며 봉투를 민다.',
+    ['봉투를 두고 일어선다', 4, -5, 10, -6, '빈손으로 나온 저녁'], ['받고 웃는다', 0, 14, -12, 8, '두꺼운 봉투'], ['수첩 같은 건 없다고 한다', 0, 0, -3, 3, '서로 아는 거짓말']],
+  ['seo', '냄새 맡은 기자', '"태건 장부 얘기가 돌아요. 의원님 이름은 빼 드릴 테니 있는 것만 보여 주세요."',
+    ['일부를 보여 주고 함께 검증한다', 7, 0, 7, -7, '첫 번째 보도'], ['기사 방향을 정해 주는 조건으로 준다', 8, 0, -8, 4, '맞춤형 특종'], ['근거 없는 소문이라 한다', -2, 3, -4, 3, '식어 버린 취재']],
+  ['jung', '스승의 이름', '수첩 뒷장에서 정치를 가르쳐 준 스승의 이름이 나왔다. 금액 옆에 동그라미가 쳐져 있다.',
+    ['직접 묻고 자수를 권한다', 3, -3, 12, -10, '스승과의 마지막 식사'], ['약점을 쥐고 후계를 약속받는다', 0, 6, -12, 14, '물려받은 계파'], ['그 장을 찢는다', 0, 0, -8, 6, '한 장이 모자란 수첩']],
+  ['dispatch', '압수수색 전야', '검찰이 태건을 친다는 정보. 당신 사무실도 대상일 수 있다.',
+    ['원본을 먼저 검찰에 낸다', 9, -6, 12, -10, '제 발로 낸 증거'], ['여당 실세 쪽 기록만 넘긴다', 6, 0, -9, 6, '한쪽만 겨눈 칼'], ['금고 깊숙이 옮긴다', -3, 0, -7, 3, '사라진 원본']],
+  ['mom', '가족에게 온 사진', '어머니 가게 앞을 찍은 사진이 우편으로 왔다. 아무 글도 없다.',
+    ['경찰에 신고하고 공개한다', 8, -5, 6, -3, '"겁주면 더 말하겠다"'], ['마 회장에게 거래를 제안한다', 0, 9, -11, 5, '휴전 협정'], ['수첩 얘기를 접는다', -4, 0, -4, 3, '침묵의 대가']],
+  ['seo', '청문회', '태건 국정조사. 증인석의 마 회장이 당신을 똑바로 본다.',
+    ['수첩을 펼쳐 읽는다', 14, -6, 10, -12, '생중계된 이름들'], ['읽을 듯 말 듯 협상한다', 4, 10, -10, 8, '닫힌 문 뒤의 합의'], ['절차 질문만 한다', -7, 3, -6, 5, '"맹탕 청문회"']],
+  ['yoon', '선배의 부탁', '"그 수첩, 이제 당을 무너뜨릴 수도 있어. 대선까지만 묻자."',
+    ['지금이 아니면 안 된다', 6, -4, 10, -10, '당내의 적이 되다'], ['당권을 받는 조건으로 묻는다', 0, 6, -10, 14, '거래된 침묵'], ['선배 말대로 한다', 0, 0, -6, 8, '대선까지의 유예']],
+  ['ma', '마지막 면담', '병상의 마 회장이 말한다. "마지막 장은 내가 갖고 있네. 자네는 그걸로 무엇을 할 텐가."',
+    ['전부 세상에 내놓겠다', 12, -6, 12, -8, '마지막 장의 공개'], ['내가 새 주인이 되겠다', 0, 14, -14, 12, '장부의 상속'], ['함께 가져가시라', 3, 0, -5, 3, '태워진 마지막 장']],
+];
+const storyDue = s => s.story && s.path.length < STORY.length && s.rank * 2 + (s.tenure >= 2 ? 1 : 0) >= s.path.length;
+// 가장 많이 고른 방향: 0 파헤친다, 1 이용한다, 2 덮는다
+function storyWay(s) {
+  const n = [0, 1, 2].map(i => s.path.filter(x => x === i).length);
+  return n.indexOf(Math.max(...n));
+}
+function storyEnding(s) {
+  const way = storyWay(s), won = s.rank === 5;
+  if (s.path.length < 4) return ['미완의 수첩', '수첩의 끝을 보기 전에 정치를 떠났다. 서랍은 다음 사람의 것이 되었다.'];
+  return [
+    [['장부를 연 대통령', '취임 첫날, 당신은 수첩의 마지막 장을 국민 앞에 놓았다. 자기 편의 이름도 지우지 않았다.'], ['이름 없는 증인', '청와대에는 가지 못했다. 그러나 그 수첩 때문에 법이 바뀌었고, 사람들은 누가 시작했는지 기억한다.']],
+    [['장부의 새 주인', '당신은 대통령이 되었고 모두가 당신에게 빚졌다. 서랍 속 검은 수첩에는 이제 당신의 글씨가 늘어 간다.'], ['팔지 못한 비밀', '거래로 올라선 자리는 거래로 무너졌다. 수첩은 이미 다른 손에 있다.']],
+    [['조용한 청와대', '아무 일도 없었던 것처럼 취임했다. 가끔 새벽에, 발신번호 없는 전화가 울린다.'], ['닫힌 서랍', '아무것도 터뜨리지 않았고 아무것도 잃지 않았다. 수첩은 끝내 누구도 구하지 못했다.']],
+  ][way][won ? 0 : 1];
+}
+</script>
+
+<script id="art">
+// 스토리 장면 그림 (400×210). 조각을 조립해서 만든다
+const box = (x, y, w, h, fill, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
+const dot = (x, y, r, fill, extra = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`;
+const shape = (d, fill, extra = '') => `<path d="${d}" fill="${fill}" ${extra}/>`;
+const person = (x, y, k = 1, fill = '#05060b') => `<g transform="translate(${x} ${y}) scale(${k})" fill="${fill}"><circle cy="-62" r="15"/><path d="M-27 0q0-46 27-46t27 46z"/></g>`;
+const times = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const skyline = (y, fill) => times(12, i => { const x = i * 35 - 5, t = y - 24 - (i * 37) % 55; return box(x, t, 30, 210 - t, fill) + times(3, j => (i + j) % 3 ? box(x + 6 + j * 7, t + 8 + ((i * j) % 3) * 9, 3, 5, '#ffd976', 'class="blink"') : ''); });
+const glow = (x, y, r, color) => dot(x, y, r, color, 'opacity=".12"') + dot(x, y, r * .6, color, 'opacity=".18"');
+const rain = times(34, i => `<path class="rain" style="animation-delay:-${(i % 9) / 10}s" d="M${(i * 53) % 420} ${(i * 29) % 180}l-4 14" stroke="#9fb6e0" stroke-width="1" opacity=".45"/>`);
+const SCENES = [
+  // 1 밤의 사무실, 열린 서랍
+  () => box(0, 0, 400, 210, '#121a30') + box(250, 18, 120, 92, '#1f2c52') + times(6, i => box(256 + i * 19, 70 - (i * 13) % 30, 14, 40 + (i * 13) % 30, '#0c1226') + box(260 + i * 19, 84, 3, 5, '#ffd976', 'class="blink"')) + box(246, 14, 128, 6, '#2b2f45') + glow(105, 78, 80, '#ffd976')
+    + shape('M84 56h46l14 26H70z', '#c9a24a') + box(105, 82, 4, 50, '#8a7440') + box(30, 132, 340, 14, '#4a3322') + box(46, 146, 308, 64, '#2e2016')
+    + box(150, 152, 130, 34, '#3d2b1c') + box(162, 144, 70, 20, '#0a0a0c', 'transform="rotate(-6 197 154)"') + box(170, 150, 30, 3, '#b32935', 'transform="rotate(-6 197 154)"') + box(202, 170, 26, 5, '#c9a24a'),
+  // 2 비 오는 골목의 전화
+  () => box(0, 0, 400, 210, '#0b1020') + skyline(150, '#141d38') + box(0, 170, 400, 40, '#070a14') + box(292, 40, 5, 135, '#33384c') + glow(294, 40, 62, '#ffe9a8') + dot(294, 42, 7, '#ffe9a8', 'class="blink"')
+    + person(150, 182, 1.25) + box(163, 100, 7, 17, '#8fd0ff', 'rx="2"') + glow(166, 108, 24, '#8fd0ff') + rain,
+  // 3 회장실
+  () => box(0, 0, 400, 210, '#2a1212') + box(40, 14, 320, 120, '#e07a3f') + box(40, 14, 320, 46, '#8d3c4a') + dot(285, 78, 24, '#ffd58a') + skyline(134, '#3a1b24')
+    + times(5, i => box(40 + i * 80 - 2, 14, 4, 120, '#1a0c0c')) + box(0, 134, 400, 76, '#1d0d0b') + shape('M164 158q0-60 36-60t36 60z', '#0b0505') + person(200, 172, 1.1)
+    + box(96, 160, 208, 16, '#5a2c1c') + box(112, 176, 176, 34, '#3a1b10') + box(232, 151, 40, 10, '#f1e4c3', 'transform="rotate(-5 252 156)"'),
+  // 4 기자와 마주 앉은 카페
+  () => box(0, 0, 400, 210, '#1c2420') + box(30, 20, 340, 120, '#2f4a4a') + skyline(140, '#1a2e31') + times(3, i => box(30 + i * 113, 20, 5, 120, '#0e1614')) + glow(200, 62, 50, '#ffcf7a') + box(199, 0, 2, 45, '#555') + shape('M178 62q22-30 44 0z', '#c9783a')
+    + box(0, 140, 400, 70, '#15100c') + person(96, 180, 1.15) + person(306, 180, 1.15) + `<ellipse cx="201" cy="162" rx="76" ry="13" fill="#6b4a2e"/>` + box(160, 146, 14, 13, '#e8e0cc') + box(226, 150, 26, 6, '#222a', 'rx="2"') + dot(246, 153, 2, '#ff3b3b', 'class="blink"'),
+  // 5 스승의 이름
+  () => box(0, 0, 400, 210, '#2b1a10') + times(8, i => box(i * 52, 0, 3, 140, '#3d2616')) + glow(200, 54, 74, '#ffb45a') + box(199, 0, 2, 30, '#777') + shape('M170 52q30-34 60 0z', '#d9b45a')
+    + person(110, 178, 1.2) + person(292, 180, 1.3, '#120a06') + box(60, 150, 280, 14, '#7a4a26') + box(80, 164, 240, 46, '#4a2b14') + box(182, 128, 20, 24, '#2f6b4a', 'rx="4"') + box(188, 116, 8, 14, '#2f6b4a') + box(146, 141, 14, 9, '#dfe8e8') + box(232, 141, 14, 9, '#dfe8e8'),
+  // 6 압수수색 전야
+  () => box(0, 0, 400, 210, '#0a0d18') + box(70, 22, 260, 150, '#1b2138') + times(20, i => box(88 + (i % 5) * 48, 38 + Math.floor(i / 5) * 32, 26, 18, i === 7 ? '#ffd976' : '#0c1122')) + box(0, 172, 400, 38, '#05060c')
+    + `<g class="flash-r">${glow(70, 176, 90, '#ff3b4a')}</g><g class="flash-b">${glow(330, 176, 90, '#3b7bff')}</g>` + box(40, 170, 76, 24, '#161a28', 'rx="8"') + box(64, 164, 26, 7, '#ff3b4a', 'class="flash-r"') + box(284, 170, 76, 24, '#161a28', 'rx="8"') + box(308, 164, 26, 7, '#3b7bff', 'class="flash-b"')
+    + person(176, 200, .8) + person(214, 204, .85) + person(250, 200, .8),
+  // 7 가게를 찍은 사진
+  () => box(0, 0, 400, 210, '#141016') + box(88, 24, 224, 170, '#f1ead8', 'transform="rotate(-4 200 108)"') + '<g transform="rotate(-4 200 108)">' + box(100, 36, 200, 130, '#1a2038') + box(128, 82, 144, 84, '#5b3a2a') + shape('M118 82h164l-14-24H132z', '#8c2430')
+    + box(142, 100, 46, 40, '#ffcf7a', 'class="blink"') + box(212, 100, 42, 66, '#2a1a12') + person(164, 140, .46) + dot(164, 105, 27, 'none', 'stroke="#ff3b3b" stroke-width="3"') + '</g>' + box(176, 16, 52, 18, '#d9b45a88', 'transform="rotate(5 202 25)"'),
+  // 8 청문회
+  () => box(0, 0, 400, 210, '#1a1420') + box(110, 16, 180, 58, '#4a2f1c') + dot(200, 44, 17, '#d9b45a') + times(9, i => person(28 + i * 43, 112, .55, '#0c0912')) + box(0, 104, 400, 20, '#5a3b22') + box(0, 124, 400, 86, '#24160e')
+    + glow(200, 150, 70, '#fff2c4') + person(200, 196, 1.15) + box(128, 174, 144, 36, '#6b4527') + times(3, i => box(180 + i * 20, 152, 2, 24, '#999') + dot(181 + i * 20, 150, 5, '#222')) + times(4, i => dot([40, 92, 318, 366][i], 160 + (i % 2) * 14, 6, '#fff', 'class="camflash" style="animation-delay:-' + i * .7 + 's"')),
+  // 9 복도의 부탁
+  () => box(0, 0, 400, 210, '#0e1322') + shape('M0 0L140 58v66L0 210z', '#1d2540') + shape('M400 0L260 58v66l140 86z', '#19203a') + shape('M0 210L140 124h120l140 86z', '#2a2433') + box(140, 58, 120, 66, '#e8c77a') + glow(200, 90, 80, '#ffd976')
+    + times(3, i => shape(`M${20 + i * 40} ${30 + i * 18}v${150 - i * 34}l18-10V${40 + i * 18}z`, '#0b0f1d')) + person(184, 148, .62) + person(236, 196, 1.3),
+  // 10 병실의 마지막 면담
+  () => box(0, 0, 400, 210, '#16222a') + box(232, 20, 132, 94, '#0b1330') + dot(330, 48, 15, '#f4f0d8') + glow(330, 48, 34, '#f4f0d8') + box(296, 20, 4, 94, '#2b3b45') + box(0, 150, 400, 60, '#0d151a')
+    + box(52, 130, 210, 24, '#dfe6e8', 'rx="10"') + box(60, 152, 6, 30, '#778') + box(246, 152, 6, 30, '#778') + dot(82, 119, 14, '#c9a98e') + shape('M96 132q70-30 160 0z', '#9fb4bd')
+    + box(282, 126, 52, 32, '#07120e') + shape('M286 143h10l4-11 6 20 5-9h19', 'none', 'stroke="#46e08a" stroke-width="2" class="blink"') + person(360, 196, 1.2),
+];
+const scene = n => `<svg class="scene" viewBox="0 0 400 210" aria-hidden="true">${SCENES[n]()}</svg>`;
+</script>
+
+<script id="career">
+// ── 커리어 규칙 ──
+const ROLES = ['비서', '시의원', '구청장', '국회의원', '당대표', '대통령'];
+const TERM = [4, 4, 4, 4, 5], START_AGE = 25, RETIRE_AGE = 65; // 대선만 5년 주기
+const MIN_AGE = [25, 29, 33, 40, 48]; // 시의원, 구청장, 국회의원, 당대표, 대통령
+// 너무 이르면 "경험 부족", 60이 넘으면 "세대교체" 바람
+const ageEffect = s => s.age < MIN_AGE[s.rank] + 5 ? -(MIN_AGE[s.rank] + 5 - s.age) * 3 : s.age > 60 ? -(s.age - 60) * 2 : 0;
+// term = 이번 선거 주기에서 지난 해, tenure = 지금 직책에서 보낸 해. 첫 4년 뒤부터 해마다 +2%, 최대 +15%
+const experience = s => clamp((s.tenure - 4) * 2, 0, 15);
+// 도전 대신 고르는 한 해의 활동: [이름, 설명, 능력 증가, 여론 증가]
+const ACTIVITIES = [
+  ['현장 민원 챙기기', '골목을 돌며 얼굴을 알린다', { org: 3 }, { support: 4 }],
+  ['정책 연구', '밤마다 법안과 씨름한다', { policy: 4 }, { honor: 4 }],
+  ['후원 모임 관리', '사람과 돈을 모은다', { fund: 4 }, { money: 5, network: 3 }],
+  ['방송·연설 활동', '카메라와 마이크 앞에 선다', { speech: 3, press: 3 }, { support: 2 }],
+];
+function build(s, i) {
+  if (!decline(s)) return false;
+  const [, , skills, stats] = ACTIVITIES[i];
+  for (const k in skills) s.skills[k] = Math.min(99, s.skills[k] + skills[k]);
+  for (const k in stats) s[k] = clamp(s[k] + stats[k]);
+  return true;
+}
+const yearsLeft = s => Math.max(TERM[s.rank] - s.term, 0);
+// 선거는 4년마다 열린다. 나이는 불리함으로만 작용하고, 대선만 48세 전에는 출마 불가
+const tooYoung = s => s.rank === 4 && s.age < MIN_AGE[4];
+const NEED = [65, 73, 80, 86, 100];
+const SKILLS = [['speech', '연설'], ['policy', '정책'], ['org', '조직'], ['fund', '모금'], ['press', '언론']];
+const STYLES = [
+  { name: '광장의 선동가', desc: '말 한마디로 판을 흔든다. 정책은 약하다.', skills: { speech: 48, policy: 25, org: 34, fund: 30, press: 43 } },
+  { name: '서류 속 정책통', desc: '숫자와 법조문에 강하다. 무대는 어색하다.', skills: { speech: 28, policy: 50, org: 34, fund: 33, press: 35 } },
+  { name: '발로 뛰는 조직통', desc: '경조사를 다 챙긴다. 카메라 앞이 약하다.', skills: { speech: 32, policy: 32, org: 50, fund: 42, press: 24 } },
+];
+const rnd = (s, a, b) => a + Math.floor(s.rand() * (b - a + 1));
+const one = (s, list) => list[Math.floor(s.rand() * list.length)];
+// 집중 능력으로 쓰는 선거 전략. 올해의 민심(s.trend)과 맞으면 2배
+// [이름, 당선 가산 배율, 선거가 끝난 뒤 남는 [지지율, 자금, 청렴, 인맥]] — 당선되든 낙선하든 적용
+const TACTICS = {
+  speech: ['대규모 유세 연설', 1, [8, 0, 0, -6]],
+  policy: ['정책 토론회 제안', 1, [0, 0, 12, 4]],
+  org: ['조직 총동원', 2, [0, -12, -8, 0]],
+  fund: ['물량 홍보전', 2, [4, -20, 0, 0]],
+  press: ['방송 집중 출연', 1, [10, 0, -8, 0]],
+};
+const tacticBonus = (s, k) => s.focus.includes(k) ? Math.max(1, Math.min(4, 2 + Math.round((s.skills[k] - 50) / 20))) * TACTICS[k][1] + (s.trend === k ? 4 : 0) : 0;
+function setFocus(s, focus) {
+  if (new Set(focus).size !== 2 || !focus.every(k => k in TACTICS)) return false;
+  s.focus = [...focus];
+  return true;
+}
+const ability = s => SKILLS.reduce((n, [k]) => n + s.skills[k], 0) / SKILLS.length;
+const power = s => Math.round(s.support * .4 + s.honor * .15 + s.network * .15 + s.money * .05 + ability(s) * .25);
+const electionDue = s => yearsLeft(s) === 0;
+
+function newCareer(rand, origin, gender, style, focus) {
+  const s = newGame(rand, origin, gender);
+  Object.assign(s, { rank: 0, term: 0, tenure: 0, age: START_AGE, skills: { ...STYLES[style].skills }, focus: [...focus],
+    team: [], story: false, path: [], seen: new Set(), history: [{ age: START_AGE, text: '의원실 막내 비서로 정치를 시작' }], passed: 0, lost: 0, yearNews: [] });
+  s.phase = 'home'; s.deck = [];
+  return s;
+}
+
+// 올해 만날 사건 3장. 선거 이야기는 비서라면 선거 해에만 나온다
+function draw(s) {
+  const r = Math.max(0, Math.min(s.rank - 1, 3)), campaigning = s.rank > 0 || s.tenure >= 1;
+  const fresh = list => list.filter(c => !s.seen.has(c[1] + c[2]));
+  const pick = list => { const c = one(s, fresh(list).length ? fresh(list) : list); s.seen.add(c[1] + c[2]); return c; };
+  const first = pick(OFFICE[s.rank]), second = pick(campaigning ? ORIGINS[s.origin].cards[r] : OFFICE[0]);
+  const back = s.flags.filter(f => CALLBACKS[f] && !s.returned.includes(f));
+  let third;
+  if (back.length && s.rand() < .5) { const f = one(s, back); s.returned.push(f); third = CALLBACKS[f]; }
+  else if (s.tenure >= 1 && s.rand() < .45 && fresh(HISTORY[s.rank]).length) third = pick(HISTORY[s.rank]);
+  else if (!campaigning) third = pick(OFFICE[0]);
+  else { const roll = s.rand(); third = pick(roll < .3 ? GAMBLES[r] : roll < .45 ? [GENDERED[s.gender][r]] : roll < .7 ? OFFICE[s.rank] : EVENTS[r]); }
+  return storyDue(s) ? [STORY[s.path.length], first, second] : shuffle([first, second, third], s.rand);
+}
+// 저장은 해와 해 사이(홈·선거)에만 한다
+const pack = s => JSON.stringify({ ...s, seen: [...s.seen], deck: [] });
+function unpack(text, rand) {
+  try {
+    const s = JSON.parse(text);
+    if (!['home', 'election'].includes(s.phase) || !ROLES[s.rank] || !ORIGINS[s.origin] || !Array.isArray(s.seen)) return null;
+    return Object.assign(s, { seen: new Set(s.seen), rand, news: s.news && NEWS.find(n => n[0] === s.news[0]) });
+  } catch { return null; }
+}
+function startYear(s) {
+  if (s.phase !== 'home') return false;
+  s.stage = Math.min(s.rank, 3); s.news = one(s, NEWS.filter(n => n !== s.news)); s.trend = s.news[1]; s.deck = draw(s); s.yearNews = []; s.phase = 'card';
+  s.before = { support: s.support, money: s.money, honor: s.honor, network: s.network };
+  return true;
+}
+function decide(s, i) {
+  const card = s.deck[0], r = choose(s, i);
+  if (!r) return null;
+  if (STORY.includes(card)) s.path.push(i);
+  s.yearNews.push(r.result);
+  // 커리어에서는 바닥나도 끝나지 않고 위기를 겪는다
+  const empty = STATS.filter(([k]) => !s[k]);
+  if (empty.length) {
+    empty.forEach(([k]) => s[k] = 15);
+    s.support = clamp(s.support - 8);
+    r.crisis = `${empty.map(e => e[1]).join('·')} 바닥! 정치 생명 위기`;
+    s.history.push({ age: s.age, text: r.crisis });
+    s.phase = s.deck.length ? 'card' : 'vote'; s.over = '';
+  }
+  return r;
+}
+
+// 한 해 결산: 능력 성장 + 의정 활동 + 여론
+function endYear(s) {
+  if (s.phase !== 'vote') return null;
+  const grow = {};
+  for (const [k] of SKILLS) {
+    const up = Math.max(0, (s.focus.includes(k) ? rnd(s, 3, 6) : rnd(s, 0, 2)) - (s.age >= 50 ? 2 : 0));
+    grow[k] = Math.min(99, s.skills[k] + up) - s.skills[k]; s.skills[k] += grow[k];
+  }
+  const k = s.skills, add = d => ['support', 'money', 'honor', 'network'].forEach((key, n) => s[key] = clamp(s[key] + d[n], 1));
+  for (const m of s.team) {
+    for (const [key, v] of Object.entries(STAFF[m][2])) { const up = Math.min(99, k[key] + v) - k[key]; k[key] += up; grow[key] += up; }
+    add(STAFF[m][3]);
+  }
+  if (s.news) add(s.news[2]);
+  const bills = Math.max(0, Math.round(k.policy / 12) + rnd(s, -1, 2)), passed = Math.round(bills * k.org / 160);
+  const speeches = Math.round(k.speech / 3) + rnd(s, 0, 8), donation = Math.round((k.fund - 35) / 6);
+  s.passed += passed;
+  s.support = clamp(s.support + Math.round((k.speech + k.press - 90) / 14) + rnd(s, -3, 3) + passed);
+  s.money = clamp(s.money + donation);
+  s.network = clamp(s.network + Math.round((k.org - 35) / 14));
+  s.honor = clamp(s.honor + 2);
+  const delta = Object.fromEntries(Object.keys(s.before).map(key => [key, s[key] - s.before[key]]));
+  const mood = delta.support >= 6 ? 0 : delta.support > -4 ? 1 : 2;
+  const report = { age: s.age, grow, delta, bills, passed, speeches, donation, news: [...s.yearNews], mood, replies: shuffle(REPLIES[mood], s.rand).slice(0, 3) };
+  s.age++; s.term++; s.tenure++;
+  s.phase = electionDue(s) ? 'election' : s.age >= RETIRE_AGE ? 'retired' : 'home';
+  return report;
+}
+
+const chance = (s, place, tactic) => clamp(Math.round(50 + (power(s) - NEED[s.rank] - place.pass) * 5) + ageEffect(s) + experience(s) + tacticBonus(s, tactic), s.rank === 4 ? 1 : 5, 95);
+function promote(s) {
+  s.rank++; s.term = 0; s.tenure = 0;
+  s.history.push({ age: s.age, text: `${s.places[s.rank - 1]?.name || ''} ${ROLES[s.rank]} 당선`.trim() });
+}
+function defeat(s) {
+  s.lost++; s.term = 0; // 낙선해도 경력은 남고, 4년 뒤 선거가 다시 열린다
+  s.support = clamp(s.support - 8, 20);
+  s.history.push({ age: s.age, text: `${ROLES[s.rank + 1]} 선거 낙선` });
+}
+// 시·구·지역구·당 선거. 대선은 runForPresident
+const PRESIDENCY = { name: '대통령 선거', pass: 0, d: [0, 0, 0, 0] };
+// 이번 선거의 상대. 나를 이기고 당선된 사람은 그 자리에 앉았으니 다시 나오지 않는다. 첫 대선 상대만 맞수 강도현
+function opponent(s) {
+  s.winners = s.winners || [];
+  while (!s.foe) {
+    const name = s.rank === 4 && !s.winners.includes('강도현') ? '강도현'
+      : [...'김이박최정조윤장임오'][rnd(s, 0, 9)] + ['민석', '서영', '태호', '지은', '상철', '은주', '재원', '미경', '동욱', '하늘'][rnd(s, 0, 9)];
+    if (!s.winners.includes(name)) s.foe = name;
+  }
+  return s.foe;
+}
+function stand(s, i, tactic) {
+  if (s.phase !== 'election' || s.rank > 4 || tooYoung(s)) return null;
+  const final = s.rank === 4, place = final ? PRESIDENCY : PLACES[s.rank][1][i], p = chance(s, place, tactic);
+  ['support', 'money', 'honor', 'network'].forEach((key, n) => s[key] = clamp(s[key] + place.d[n], 1));
+  if (!final) s.places[s.rank] = place;
+  if (s.focus.includes(tactic)) ['support', 'money', 'honor', 'network'].forEach((key, n) => s[key] = clamp(s[key] + TACTICS[tactic][2][n], 1));
+  const foe = opponent(s);
+  const won = s.rand() * 100 < p;
+  if (!won) s.winners.push(foe);
+  s.foe = null;
+  won ? promote(s) : defeat(s);
+  s.phase = s.age >= RETIRE_AGE ? 'retired' : 'home';
+  if (final && won) { s.history.at(-1).text = '한빛국 대통령 당선'; s.phase = 'president'; }
+  return { won, p, place, foe };
+}
+// 이번엔 나서지 않는다. 4년 뒤에 다시 묻는다
+function decline(s) {
+  if (s.phase !== 'election') return false;
+  s.term = 0;
+  s.phase = s.age >= RETIRE_AGE ? 'retired' : 'home';
+  return true;
+}
+function legacy(s) {
+  const score = Math.round(s.rank * 140 + s.passed * 3 + s.honor * 2 + s.support + ability(s) * 2 - s.lost * 10 - (s.rank === 5 ? (s.age - 48) * 4 : 0));
+  const grade = score >= 1100 ? 'S' : score >= 900 ? 'A' : score >= 700 ? 'B' : score >= 500 ? 'C' : 'D';
+  return { score, grade };
+}
+
+const REPLIES = [
+  [['시민게시판', '이 사람은 진짜 뭔가 다르다'], ['동네 맘카페', '우리 애 학교 앞 신호등 이분이 해줬어요'], ['정치 커뮤니티', '다음 선거 무조건 된다'], ['국밥집 손님', '관상이 큰일 할 상이야'], ['대학생 단톡', '연설 영상 봤는데 소름']],
+  [['시민게시판', '일단 지켜본다'], ['정치 커뮤니티', '무난함. 근데 무난하면 안 뽑힘'], ['동네 맘카페', '누군지 잘 모르겠어요'], ['택시 기사', '다 거기서 거기지'], ['대학생 단톡', '아 그 사람? 이름은 들어봄']],
+  [['시민게시판', '뽑아놓으니 저러네'], ['정치 커뮤니티', '정계 은퇴가 답'], ['동네 맘카페', '실망이에요 진짜'], ['택시 기사', '그럴 줄 알았어'], ['대학생 단톡', '밈 저장 완료ㅋㅋ']],
+];
+</script>
+
+<script id="ui">
+const FACES = [ // 계란형(갸름한 턱), 둥근형(통통한 볼, 짧은 턱), 각진형(각진 턱, 넓은 턱끝)
+  'M100 40C132 40 147 62 146 94C145 114 138 128 128 142C117 157 108 168 100 168S83 157 72 142C62 128 55 114 54 94C53 62 68 40 100 40Z',
+  'M100 42C135 42 150 66 152 100C156 132 134 155 100 156C66 155 44 132 48 100C50 66 65 42 100 42Z',
+  'M100 40C135 40 150 58 149 94L149 136L127 160Q100 167 73 160L51 136L51 94C50 58 65 40 100 40Z'];
+const SLICK = 'M52 106C42 54 64 22 101 22S158 54 148 106L143 100C143 82 138 70 129 63C112 55 88 55 71 63C62 70 57 82 57 100Z';
+const LOCKS = 'M53 86C44 112 44 146 52 170C56 150 51 118 56 94ZM147 86C156 112 156 146 148 170C144 150 149 118 144 94Z';
+const HAIR = [ // [얼굴 뒤, 얼굴 앞, 결]
+  ['', 'M52 104C45 58 64 28 100 28S155 58 148 104L143 101C143 86 141 76 134 67C123 61 112 64 100 62C87 60 76 63 66 68C59 76 57 88 57 101Z',
+    'M70 48q8-10 20-11M92 44q10-9 24-6M118 46q12 4 18 15M63 62q4-9 12-14'],
+  ['', 'M51 108C40 56 66 24 106 25C145 26 161 60 149 108L144 102C144 86 141 75 133 67C114 62 94 54 80 42C77 57 69 69 60 76C57 86 56 96 56 106Z',
+    'M82 40C98 52 118 58 138 66M90 32C112 36 134 46 146 72M78 40C72 52 66 62 58 72M100 29q30 4 42 30'],
+  ['', SLICK, 'M72 60C76 40 92 30 112 28M90 57C94 40 110 32 130 36M110 57C118 44 132 44 142 62M60 74C60 56 70 42 84 34'],
+  ['M45 168C32 96 40 22 100 22S168 96 155 168C142 175 128 171 122 160H78C72 171 58 175 45 168Z',
+    'M52 108C46 56 66 32 104 32C137 32 154 58 148 108C143 90 139 76 131 66C113 74 86 76 66 90C59 95 55 101 52 108Z' + LOCKS,
+    'M62 84C80 62 104 62 128 46M58 70C70 46 92 40 116 38M52 110C48 132 50 150 54 164M148 110C152 132 150 150 146 164'],
+  ['M40 236C24 168 40 22 100 22S176 168 160 236C146 242 130 238 122 222H78C70 238 54 242 40 236Z',
+    'M52 122C42 58 66 30 101 30S158 58 148 122C144 90 134 66 104 46C98 68 76 80 61 90C56 100 54 110 52 122Z' + LOCKS,
+    'M100 34C86 58 68 66 58 82M104 34C120 52 140 60 146 88M48 130C40 160 52 190 42 224M152 130C160 160 148 190 158 224'],
+  ['M100 2a25 21 0 1 1-.1 0Z', SLICK, 'M80 18q18-14 40-2M84 30q16-8 32 0M70 62C76 40 92 30 112 28M112 56C120 44 132 44 142 64']];
+
+// 웹툰풍: 굵은 외곽선 + 단색 + 한 단계 그림자 + 큰 눈
+function portrait(p, level = 0) {
+  const f = p.gender === 'f', old = level >= 3, line = '#241a18';
+  const w = [68, 83, 99][p.body] - (f ? 8 : 0), n = [16, 20, 26][p.body] - (f ? 3 : 0), wide = [.94, 1, 1.07][p.body];
+  const [hair, shine] = old ? ['#77798a', '#c9cbd8'] : ['#2f2430', '#7b6a8c'];
+  const suit = ['#5b6b96', '#465a8c', '#34456f', '#2b3455', '#1b2036'][level];
+  const ink = (width = 3) => `stroke="${line}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"`;
+  const head = body => `<g transform="translate(${100 - 100 * wide} 0) scale(${wide} 1)">${body}</g>`;
+  const torso = `M${100 - w} 244C${100 - w} 204 ${100 - w + 18} 194 ${100 - n - 4} 180L100 196L${100 + n + 4} 180C${100 + w - 18} 194 ${100 + w} 204 ${100 + w} 244Z`;
+  const tall = f ? 11 : 8, iris = old ? '#4a4450' : f ? '#7a4a9a' : '#3f5f9e';
+  const eye = (x, side) => `<path d="M${x - 14} 104Q${x - 2} ${104 - tall * 1.5} ${x + 14} 101Q${x + 8} ${104 + tall} ${x - 6} ${103 + tall * .7}Z" fill="#fff"/>
+    <ellipse cx="${x}" cy="103" rx="${f ? 7.5 : 6.5}" ry="${tall * .85}" fill="${iris}" ${ink(1.6)}/><ellipse cx="${x}" cy="104" rx="3" ry="${tall * .45}" fill="${line}"/>
+    <circle cx="${x + 2.8}" cy="${100 - tall * .15}" r="2.6" fill="#fff"/><circle cx="${x - 2.5}" cy="${105 + tall * .2}" r="1.3" fill="#fff"/>
+    <path d="M${x - 15} 104Q${x - 2} ${104 - tall * 1.55} ${x + 15} 101" fill="none" ${ink(f ? 4.5 : 3.6)}/>
+    ${f ? `<path d="M${x + side * 14} ${side > 0 ? 101 : 104}l${side * 6}-4" fill="none" ${ink(2.5)}/>` : ''}`;
+  const brow = f ? 'M62 86Q76 78 90 84M138 86Q124 78 110 84' : (level >= 2 ? 'M60 84L90 88M140 84L110 88' : 'M60 87Q75 81 90 86M140 87Q125 81 110 86');
+  return `<svg viewBox="0 0 200 240" role="img" aria-label="후보 얼굴">
+    ${head(`<path d="${HAIR[p.hair][0]}" fill="${hair}" ${ink()}/>`)}
+    <path d="M${100 - n} 128V192H${100 + n}V128Z" fill="#ffd9bd" ${ink()}/>
+    <path d="M${100 - n} 150Q100 186 ${100 + n} 150V132H${100 - n}Z" fill="#e9a98c"/>
+    <path d="${torso}" fill="${suit}" ${ink()}/>
+    <path d="M${100 + 14} 200C${100 + w - 16} 204 ${100 + w - 4} 214 ${100 + w - 3} 244H${100 + 30}Z" fill="#0003"/>
+    <path d="M${100 - n} 180L100 236L${100 + n} 180Q100 194 ${100 - n} 180Z" fill="#fff" ${ink(2.4)}/>
+    ${f ? `<path d="M${100 - n + 4} 186Q100 212 ${100 + n - 4} 186" fill="none" stroke="#e2b93b" stroke-width="2"/><circle cx="100" cy="200" r="3.5" fill="#ffe27a" ${ink(1.4)}/>`
+      : `<path d="M94 190h12l-3 10l7 32l-10 8l-10-8l7-32z" fill="#d23a44" ${ink(2.4)}/>`}
+    <path d="M${100 - n - 4} 180L${100 - n - 18} 206L${100 - n - 7} 209L100 242M${100 + n + 4} 180L${100 + n + 18} 206L${100 + n + 7} 209L100 242" fill="none" ${ink(2.4)}/>
+    ${level >= 4 ? `<circle cx="${100 - n - 22}" cy="220" r="6" fill="#ffd23f" ${ink(2)}/>` : ''}
+    ${head(`
+      ${p.hair === 3 || p.hair === 4 ? '' : [53, 147].map(x => `<ellipse cx="${x}" cy="112" rx="9" ry="14" fill="#ffd9bd" ${ink()}/><path d="M${x - 2} 105q6 6 0 14" fill="none" stroke="#d98f76" stroke-width="2"/>`).join('')}
+      <path d="${FACES[p.face]}" fill="#ffe3cb" ${ink()}/>
+      <path d="M58 76Q100 60 142 76L146 92Q100 74 54 92Z" fill="#f2b99b" opacity=".55"/>
+      ${eye(76, -1)}${eye(124, 1)}
+      <path d="${brow}" fill="none" ${ink(f ? 2.6 : 4.5)}/>
+      <path d="M102 112L106 126L98 127" fill="none" stroke="#c77a62" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      ${f ? `<path d="M88 141Q94 137 100 141Q106 137 112 141Q100 ${level >= 2 ? 156 : 152} 88 141Z" fill="#e4617a" ${ink(1.8)}/>`
+        : `<path d="M86 142Q100 ${level >= 2 ? 153 : 146} 114 ${level >= 2 ? 139 : 142}" fill="none" ${ink(2.8)}/><path d="M94 153h12" stroke="#d98f76" stroke-width="2" stroke-linecap="round"/>`}
+      <path d="M62 120l-4 7M69 121l-4 7M76 122l-4 7M128 122l-4 7M135 121l-4 7M142 120l-4 7" stroke="#f08585" stroke-width="1.8" stroke-linecap="round" opacity="${f ? .75 : .35}"/>
+      ${old ? '<path d="M76 130q-7 8-6 16M124 130q7 8 6 16M80 72h40" fill="none" stroke="#c77a62" stroke-width="1.8" stroke-linecap="round"/>' : ''}
+      <path d="${HAIR[p.hair][1]}" fill="${hair}" ${ink()}/>
+      <path d="M68 52Q100 36 134 50" fill="none" stroke="${shine}" stroke-width="7" stroke-linecap="round" stroke-dasharray="18 7 6 7 30 9" opacity=".85"/>
+      <path d="${HAIR[p.hair][2]}" fill="none" stroke="${line}" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`)}
+  </svg>`;
+}
+const $ = id => document.getElementById(id);
+const me = { name: '', gender: 'm', face: 0, hair: 1, body: 1 };
+let s = null, origin = 'soup', style = 0, focus = [], muted = false, storyMode = true, audio, busy = false, sel = 1;
+const PARTS = [['face', '얼굴형', ['계란형', '둥근형', '각진형']], ['hair', '머리', ['짧게', '가르마', '올백', '단발', '긴 머리', '올림']], ['body', '체형', ['마른', '보통', '건장']]];
+const esc = t => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const myName = () => esc(me.name.trim()) || (me.gender === 'f' ? '한서윤' : '한지훈');
+// 카드 원문의 '강도현'은 "지금 내 옆의 동료" 자리. 당대표가 되면 대학 동기가 맞수로 돌아온다
+const COLLEAGUES = [
+  ['강도현', '대학 동기, 옆 의원실 비서', { gender: 'm', face: 2, hair: 1, body: 1 }, 2],
+  ['배준석', '시의회 동기, 셈이 빠르다', { gender: 'm', face: 0, hair: 3, body: 0 }, 1],
+  ['남궁현', '옆 구청장, 욕심이 많다', { gender: 'm', face: 1, hair: 0, body: 2 }, 3],
+  ['류태경', '초선 동기, 말이 매섭다', { gender: 'f', face: 2, hair: 3, body: 0 }, 2],
+  ['강도현', '돌아온 대학 동기, 평생의 맞수', { gender: 'm', face: 2, hair: 2, body: 1 }, 3],
+];
+const colleague = () => COLLEAGUES[Math.min(s ? s.rank : 0, 4)];
+const say = text => text.replaceAll('강도현', colleague()[0]).replaceAll('{자식}', me.gender === 'f' ? '딸' : '아들').replaceAll('아들딸도', me.gender === 'f' ? '딸도' : '아들도');
+const level = () => s ? Math.min(s.rank, 4) : 0;
+
+function play(name) {
+  if (muted) return;
+  const tune = { pick: [[520, 0], [760, .07]], win: [[523, 0], [659, .1], [784, .2], [1047, .3]], lose: [[300, 0], [220, .2], [150, .4]] }[name];
+  audio ||= new AudioContext(); audio.resume();
+  for (const [f, at] of tune) {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at;
+    o.type = 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(.15, t); g.gain.exponentialRampToValueAtTime(.001, t + .25);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .25);
+  }
+}
+// 화면 한 장: 본문 + 아래 고정 버튼 + 누를 수 있는 것들
+function screen(html, button, action, binds = {}) {
+  $('stage').innerHTML = html + (button ? `<button class="main">${button}</button>` : '');
+  if (button) $('stage').querySelector('.main').onclick = action;
+  for (const [attr, fn] of Object.entries(binds)) $('stage').querySelectorAll(`[data-${attr}]`).forEach(b => b.onclick = () => fn(b.dataset[attr], b));
+  scrollTo(0, 0);
+}
+const signed = v => v ? ` <span class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'}${Math.abs(v)}</span>` : '';
+const steps = () => `<div class="steps">${ROLES.map((r, i) => `<span class="${s && i < s.rank ? 'got' : (s ? s.rank : 0) === i ? 'now' : ''}">${r}</span>`).join('')}</div>`;
+const profile = () => `<div class="me">${portrait(me, level())}<div><b>${myName()}</b><span class="tag">${ROLES[s.rank]}</span><span class="tag">${s.age}세</span><div class="sub">${say(ORIGINS[s.origin].name)} · ${STYLES[style].name}</div></div></div>`;
+const bar = (label, v, extra = '') => `<div class="bar"><span>${label}</span><i><u style="width:${v}%"></u></i><b>${v}${extra}</b></div>`;
+
+const HOUSE = `<svg viewBox="0 0 400 150" aria-hidden="true">
+  <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="200" cy="96" rx="190" ry="60" fill="url(#glow)"/>
+  <path d="M0 128Q60 70 120 112Q200 40 290 112Q340 76 400 122V150H0Z" fill="#0a0f1e"/>
+  <path d="M96 96Q120 92 140 66Q200 56 260 66Q280 92 304 96Q290 100 280 98H120Q110 100 96 96Z" fill="#2f63b5" stroke="#8fb4ee" stroke-width="1.5"/>
+  <path d="M140 66Q200 56 260 66L252 58Q200 50 148 58Z" fill="#4a7fd0"/>
+  <path d="M122 98h156v34H122z" fill="#d9d2bd"/>
+  <g fill="#ffd976">${[134, 156, 178, 210, 232, 254].map(x => `<path d="M${x} 106h12v22h-12z"/>`).join('')}</g>
+  <path d="M192 104h16v28h-16z" fill="#7a2a22"/><path d="M104 132h192v6H104zM92 138h216v6H92z" fill="#8f8a78"/></svg>`;
+function confetti(n = 140) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('div');
+    e.className = 'bit'; e.style.left = Math.random() * 100 + 'vw'; e.style.background = ['#d9b45a', '#f3d98a', '#fff', '#b32935'][i % 4];
+    document.body.append(e);
+    e.animate([{ transform: 'none' }, { transform: `translate(${Math.random() * 180 - 90}px,110vh) rotate(${Math.random() * 1000}deg)` }], { duration: 1800 + Math.random() * 1800, delay: Math.random() * 600, fill: 'forwards' }).onfinish = () => e.remove();
+  }
+}
+function title() {
+  s = null;
+  const saved = loadSave();
+  screen(`<div class="card hero"><div class="sub serif">스물다섯, 의원실 막내 책상에서</div><h1>청와대로<br>가는 길</h1>
+    <p class="sub">당신의 선택은 사라지지 않고 되돌아옵니다.</p>${HOUSE}${steps()}
+    ${saved ? `<button class="go" data-load>이어하기 · ${ROLES[saved.state.rank]} ${saved.state.age}세</button><p class="sub">새로 후보 등록을 하면 이 기록은 덮어써집니다.</p>` : ''}</div>`,
+    '후보 등록하기', () => popup('<h2>어떻게 시작할까요</h2>', [
+      ['스토리 모드<small>첫 출근날 발견한 검은 수첩. 선택에 따라 결말이 갈립니다</small>', () => { storyMode = true; look(); }],
+      ['자유 모드<small>이야기 없이 정치 인생만 살아 봅니다</small>', () => { storyMode = false; look(); }],
+    ], true), { load: () => { Object.assign(me, saved.me); s = saved.state; play('pick'); home(); } });
+}
+function look() {
+  const row = (key, label, names) => `<div class="row"><span>${label}</span>${names.map((n, i) => { const v = key === 'gender' ? ['m', 'f'][i] : i; return `<button data-k="${key}:${v}" aria-pressed="${me[key] === v}">${n}</button>`; }).join('')}</div>`;
+  screen(`<div class="card"><div class="sub">1 / 4</div><h2>당신의 모습을 골라 주세요</h2><div class="maker">${portrait(me)}</div>
+    <div class="row"><span>이름</span><input id="name" maxlength="8" value="${esc(me.name)}" placeholder="${me.gender === 'f' ? '한서윤' : '한지훈'}" aria-label="이름"></div>
+    ${row('gender', '성별', ['남성', '여성'])}${PARTS.map(p => row(...p)).join('')}</div>`, '다음', pickOrigin, {
+    k: v => { const [key, val] = v.split(':'); me[key] = key === 'gender' ? val : +val; if (key === 'gender') me.hair = val === 'f' ? 3 : 1; const y = scrollY; look(); scrollTo(0, y); },
+  });
+  $('name').oninput = e => me.name = e.target.value;
+}
+function pickOrigin() {
+  screen(`<div class="card"><div class="sub">2 / 4</div><h2>무엇을 하던 사람인가요</h2>${Object.entries(ORIGINS).map(([k, o]) =>
+    `<button class="opt" data-o="${k}" aria-pressed="${k === origin}"><span>${say(o.name)}<small>${o.desc}<br>${o.perk}</small></span></button>`).join('')}</div>`,
+    '다음', pickStyle, { o: k => { origin = k; const y = scrollY; pickOrigin(); scrollTo(0, y); } });
+}
+function pickStyle() {
+  screen(`<div class="card"><div class="sub">3 / 4</div><h2>어떤 정치인이 될까요</h2>${STYLES.map((t, i) =>
+    `<button class="opt" data-t="${i}" aria-pressed="${i === style}"><span>${t.name}<small>${t.desc}<br>${SKILLS.map(([k, n]) => `${n} ${t.skills[k]}`).join(' · ')}</small></span></button>`).join('')}</div>`,
+    '다음', pickFocus, { t: i => { style = +i; pickStyle(); } });
+}
+function pickFocus() {
+  screen(`<div class="card"><div class="sub">4 / 4</div><h2>집중해서 키울 능력 2개</h2><p class="sub">고른 능력은 훨씬 빨리 자라고, 선거 때 필살 전략이 됩니다.</p>${SKILLS.map(([k, n]) =>
+    `<button class="opt" data-f="${k}" aria-pressed="${focus.includes(k)}"><span>${n}</span><span class="odds">${STYLES[style].skills[k]}</span></button>`).join('')}</div>`,
+    '비서 생활 시작', () => { s = newCareer(Math.random, origin, me.gender, style, focus); s.story = storyMode; play('win'); home(); },
+    { f: k => { focus = focus.includes(k) ? focus.filter(x => x !== k) : [...focus, k].slice(-2); pickFocus(); } });
+  $('stage').querySelector('.main').disabled = focus.length !== 2;
+}
+// 화면 위에 뜨는 팝업. buttons = [[글, 할 일], …] 첫 번째가 기본
+function popup(html, buttons, primary) {
+  $('stage').querySelector('.main')?.remove();
+  const box = document.createElement('div');
+  box.className = 'modal';
+  box.innerHTML = `<div class="card" role="dialog" aria-modal="true">${html}${buttons.map((b, i) => `<button class="${i || (buttons.length > 2 && !primary) ? 'opt' : 'go'}" data-b="${i}" ${b[2] ? 'disabled' : ''}>${b[0]}</button>`).join('')}</div>`;
+  box.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { box.remove(); buttons[b.dataset.b][1](); });
+  $('stage').append(box);
+  box.querySelector('button:not(:disabled)').focus();
+}
+function ask() {
+  const next = ROLES[s.rank + 1], age = ageEffect(s);
+  popup(`<div class="sub">${s.age}세 · 선거가 다가왔습니다</div><h2 class="ask">${next}에<br>도전하시겠습니까?</h2>
+    <p class="sub">내 정치력 ${power(s)} · ${s.rank === 4 ? `지금 당선 가능성 ${chance(s, PRESIDENCY)}%` : `당선 기준 약 ${NEED[s.rank]}`}</p>
+    <p class="sub">${experience(s) ? `경력 가산 +${experience(s)}% · ` : ''}${age < 0 ? `나이 영향 ${age}% · ${s.age > 60 ? '"이제는 세대교체" 여론' : '"아직 젊다"는 여론'}` : '나이도 경력도 무르익었습니다.'}</p>`,
+    [[tooYoung(s) ? `대선은 ${MIN_AGE[4]}세부터` : '도전한다', () => { play('pick'); election(); }, tooYoung(s)], ['정치 경력을 더 쌓는다', chooseActivity]]);
+}
+function refocus(picked = [...s.focus]) {
+  popup(`<div class="sub">${ROLES[s.rank]} 당선 · 새 출발</div><h2>무엇에 집중할까요</h2><p class="sub">2개를 고르세요. 더 빨리 자라고, 선거 전략으로 쓸 수 있습니다.</p>`, [
+    [picked.length === 2 ? '이대로 시작' : '2개를 골라주세요', () => { setFocus(s, picked); home(); }, picked.length !== 2],
+    ...SKILLS.map(([k, n]) => [`${picked.includes(k) ? '★ ' : ''}${n} ${s.skills[k]}`, () => refocus(picked.includes(k) ? picked.filter(x => x !== k) : [...picked, k].slice(-2))]),
+  ], true);
+}
+function chooseActivity() {
+  popup(`<div class="sub">${s.age}세 · 이번 선거는 건너뜁니다 · 다음은 ${TERM[s.rank]}년 뒤</div><h2>올해는 무엇을 쌓을까요</h2>`,
+    ACTIVITIES.map(([name, desc, skills, stats], i) => [`${name}<small>${desc} · ${[...Object.entries(skills).map(([k, v]) => `${SKILLS.find(x => x[0] === k)[1]} +${v}`),
+      ...Object.entries(stats).map(([k, v]) => `${STATS.find(x => x[0] === k)[1]} +${v}`)].join(' · ')}</small>`, () => { build(s, i); play('pick'); home(); }]));
+}
+const bonusText = m => [...Object.entries(m[2]).map(([k, v]) => `${SKILLS.find(x => x[0] === k)[1]} +${v}`),
+  ...m[3].map((v, n) => v ? `${['지지율', '자금', '청렴', '인맥'][n]} ${v > 0 ? '+' : ''}${v}` : '').filter(Boolean)].join(' · ');
+function team() {
+  const open = i => UNLOCK[i][1](s), offer = STAFF.map((_, i) => i).filter(i => !s.team.includes(i)).sort((a, b) => open(b) - open(a));
+  const blocked = s.team.length >= TEAM_MAX ? '자리가 다 찼습니다' : s.hiredAt === s.age ? '올해는 이미 영입했습니다' : '';
+  popup(`<div class="sub">자금 ${s.money}</div><h2>보좌진</h2><p class="sub">${blocked || '조건을 달성하면 새 사람을 부를 수 있습니다. 효과는 해마다 쌓입니다.'}</p>`, [
+    ['닫기', home],
+    ...offer.map(i => [`${STAFF[i][0]} · ${STAFF[i][1]}<small>${open(i) ? `영입비 ${STAFF[i][4]}` : `🔒 ${UNLOCK[i][0]}`} · 해마다 ${bonusText(STAFF[i])}</small>`, () => { if (hire(s, i)) play('win'); home(); }, !!blocked || !open(i) || s.money < STAFF[i][4]]),
+    ...s.team.map(i => [`${STAFF[i][0]} 내보내기`, () => { s.team = s.team.filter(x => x !== i); home(); team(); }]),
+  ], true);
+}
+function home() {
+  document.body.classList.remove('story');
+  if (s.phase === 'retired') return ending();
+  const left = yearsLeft(s), asking = s.phase === 'election';
+  save();
+  screen(`<div class="card">${profile()}${steps()}</div>
+    <div class="card"><h3>${left <= 0 ? '선거의 해' : `${ROLES[s.rank + 1]} 도전까지 ${left}년`}</h3><div class="sub">${s.rank === 4 ? '대선' : '선거'}는 ${TERM[s.rank]}년마다 열립니다${s.rank === 4 ? ` · 대선 출마 ${MIN_AGE[4]}세부터` : ''}${experience(s) ? ` · 경력 +${experience(s)}%` : ''}${ageEffect(s) < 0 ? ` · 나이 ${ageEffect(s)}%` : ''}</div>
+      ${s.rank < 4 ? `<div class="sub">현재 정치력 ${power(s)} · 당선 기준 약 ${NEED[s.rank]}</div>` : '<div class="sub">다음은 대선입니다</div>'}</div>
+    <div class="card"><h3>보좌진 ${s.team.length} / ${TEAM_MAX}</h3>${s.team.map(i => `<div class="line"><span>${STAFF[i][0]} · ${STAFF[i][1]}</span><b>${bonusText(STAFF[i])}</b></div>`).join('') || '<p class="sub">아직 곁에 아무도 없습니다.</p>'}
+      <button class="opt" data-staff><span>보좌진 영입·관리<small>한 해에 한 명 영입</small></span></button></div>
+    ${s.news ? `<div class="card"><h3>${s.story ? `검은 수첩 ${s.path.length} / ${STORY.length}` : '지난 큰 뉴스'}</h3><div class="sub">${s.news[0]} · 유리한 전략: ${TACTICS[s.news[1]][0]}</div></div>` : ''}
+    <div class="card"><h3>여론과 살림</h3>${STATS.map(([k, n]) => bar(n, s[k])).join('')}</div>
+    <div class="card"><h3>능력</h3>${SKILLS.map(([k, n]) => bar(n + (s.focus.includes(k) ? ' ★' : ''), s.skills[k])).join('')}</div>
+    <div class="card"><h3>발자취</h3>${s.history.slice(-6).reverse().map(h => `<div class="line"><span class="sub">${h.age}세</span><b>${h.text}</b></div>`).join('')}
+      <button class="opt" data-quit><span>정계 은퇴하기<small>지금까지의 기록으로 평가받습니다</small></span></button></div>`,
+    asking ? '' : `${s.age}세의 한 해 보내기`, () => { startYear(s); play('pick'); event();
+      popup(`<div class="sub">${s.age}세 · 올해의 큰 뉴스</div><h2>${s.news[0]}</h2><p class="sub">올해 선거에서는 <b>${TACTICS[s.news[1]][0]}</b> 전략이 잘 먹힙니다.</p>`, [['한 해를 시작한다', () => {}]]); },
+    { staff: () => team(), quit: (_, b) => { if (!b.dataset.armed) { b.dataset.armed = 1; b.querySelector('small').textContent = '한 번 더 누르면 은퇴합니다'; return; } s.phase = 'retired'; ending(); } });
+  if (asking) ask();
+}
+// 인물 얼굴: 같은 웹툰 그림체로 고정
+const FACE_CAST = {
+  yoon: [{ gender: 'f', face: 0, hair: 5, body: 0 }, 1], ma: [{ gender: 'm', face: 2, hair: 2, body: 2 }, 3], seo: [{ gender: 'f', face: 0, hair: 3, body: 0 }, 2],
+  kang: [{ gender: 'm', face: 2, hair: 1, body: 1 }, 2], jung: [{ gender: 'm', face: 1, hair: 2, body: 1 }, 4], mom: [{ gender: 'f', face: 1, hair: 5, body: 1 }, 3],
+  dad: [{ gender: 'm', face: 2, hair: 2, body: 1 }, 3], boss: [{ gender: 'm', face: 0, hair: 0, body: 2 }, 3], comrade: [{ gender: 'f', face: 1, hair: 4, body: 1 }, 1], partner: [{ gender: 'm', face: 0, hair: 1, body: 0 }, 0],
+};
+const PHONE = '<svg viewBox="0 0 200 240" aria-hidden="true"><rect width="200" height="240" fill="#7d1720"/><path d="M58 62q14-18 30-8l14 30-16 16q14 30 40 44l16-16 30 14q8 18-10 32-30 14-70-24T58 62z" fill="#fff4d6"/><path d="M128 46q34 6 40 42M126 68q18 4 22 24" stroke="#fff4d6" stroke-width="9" fill="none" stroke-linecap="round"/></svg>';
+function kind(card) {
+  const has = lists => lists.some(l => l.includes(card));
+  if (Object.values(CALLBACKS).includes(card)) return ['지난 선택', '#7d1720'];
+  if (card.slice(3).some(o => o[7]) && has(GAMBLES)) return ['승부수', '#8a5a0a'];
+  if (has([STORY])) return [`검은 수첩 ${STORY.indexOf(card) + 1} / ${STORY.length}`, '#111111'];
+  if (has(HISTORY)) return ['격동의 정국', '#5a1016'];
+  if (has(OFFICE)) return ['의정 업무', '#1f3f6e'];
+  if (has(Object.values(ORIGINS).flatMap(o => o.cards))) return ['나의 이야기', '#2e5d43'];
+  if (has(Object.values(GENDERED))) return ['사람과 시선', '#5b3a70'];
+  return ['선거판', '#1c2338'];
+}
+const changes = before => STATS.map(([k, n]) => s[k] !== before[k] ? `<span class="chip ${s[k] > before[k] ? 'plus' : 'minus'}">${n} ${s[k] > before[k] ? '+' : ''}${s[k] - before[k]}</span>` : '').join('');
+
+function event(note = '') {
+  if (s.phase === 'vote') return report(endYear(s), note);
+  const [who, head, text, ...options] = s.deck[0], [seal, name, about] = who === 'kang' ? ['', colleague()[0], colleague()[1]] : CAST[who];
+  const chapter = STORY.indexOf(s.deck[0]);
+  document.body.classList.toggle('story', chapter >= 0);
+  const [label, tint] = kind(s.deck[0]), look = who === 'kang' ? colleague().slice(2) : FACE_CAST[who];
+  screen(`${note ? `<div class="flash">${note}</div>` : ''}<div class="card quest${chapter >= 0 ? ' tale' : ''}" style="--tint:${tint}">
+    <div class="band"><b>${label}</b><span>${s.age}세 · ${4 - s.deck.length} / 3</span></div>
+    ${chapter >= 0 ? scene(chapter) : ''}
+    <div class="who">${look ? portrait(...look) : PHONE}<div><b>${name}</b><small>${about}</small></div></div>
+    <h2>${say(head)}</h2><p class="say">${say(text)}</p>
+    ${options.map((o, i) => `<button class="opt${o[7] ? ' risk' : ''}" data-c="${i}"><i>${'ABC'[i]}</i><span>${say(o[0])}${o[7] ? `<small>성공 확률 ${Math.round(o[7][0] * 100)}%</small><em style="width:${o[7][0] * 100}%"></em>` : ''}</span></button>`).join('')}</div>`, '', null, {
+    c: i => {
+      if (busy) return;
+      const before = Object.fromEntries(STATS.map(([k]) => [k, s[k]]));
+      const r = decide(s, +i);
+      if (!r) return;
+      const show = () => { busy = false; play(r.risk ? r.ok ? 'win' : 'lose' : 'pick'); event(`${r.risk ? r.ok ? '[성공] ' : '[실패] ' : ''}${say(r.result)}${r.crisis ? '<br>⚠️ ' + r.crisis : ''}<div>${changes(before)}</div>`); };
+      if (!r.risk) return show();
+      busy = true;
+      $('stage').querySelectorAll('button').forEach(b => b.disabled = true);
+      setTimeout(show, 1200);
+    },
+  });
+  if (chapter >= 0) openChapter(chapter, head);
+}
+// 장이 열릴 때 한 번 뜨는 전체 화면
+function openChapter(n, head) {
+  popup(`${scene(n)}<div class="chapter">검은 수첩 · 제 ${n + 1} 장</div><h2>${head}</h2>`, [['장면을 연다', () => {}]]);
+  $('stage').querySelector('.modal').classList.add('cine');
+  play('lose');
+}
+function report(r) {
+  document.body.classList.remove('story');
+  screen(`<div class="card"><div class="masthead">한빛일보</div><div class="dateline"><span>${r.age}세의 해 · 송년호</span><span>${myName()} ${ROLES[s.rank]} 특집</span></div>
+      <div class="headline">${['“${N}, 바람이 분다”', '“${N}, 조용한 한 해”', '“${N}, 흔들리는 입지”'][r.mood].replace('${N}', myName())}</div>
+      ${r.news.map(n => `<div class="news">▪ ${say(n)}</div>`).join('')}</div>
+    <div class="card"><h3>의정 성적표</h3>
+      <div class="line"><span>${s.rank >= 3 ? '법안' : '조례·정책안'} 발의 · 통과</span><b>${r.bills}건 · ${r.passed}건</b></div>
+      <div class="line"><span>연설·간담회</span><b>${r.speeches}회</b></div>
+      <div class="line"><span>후원금 흐름</span><b>${r.donation >= 0 ? '흑자' : '적자'}${signed(r.donation)}</b></div>
+      ${STATS.map(([k, n]) => `<div class="line"><span>${n}</span><b>${s[k]}${signed(r.delta[k])}</b></div>`).join('')}</div>
+    <div class="card"><h3>능력 성장</h3>${SKILLS.map(([k, n]) => bar(n, s.skills[k], signed(r.grow[k]))).join('')}</div>
+    <div class="card"><h3>시민들의 소리</h3>${r.replies.map(([who, text]) => `<div class="reply"><small>${who}</small>${text}</div>`).join('')}</div>`,
+    '확인', home);
+}
+let tactic;
+function election() {
+  if (!s.focus.includes(tactic)) tactic = [...s.focus].sort((a, b) => tacticBonus(s, b) - tacticBonus(s, a))[0];
+  const nameOf = k => SKILLS.find(x => x[0] === k)[1];
+  const final = s.rank === 4;
+  const [question, options] = final ? ['대선의 해가 밝았습니다', [{ ...PRESIDENCY, desc: '전국이 당신의 이름을 부를 것인가' }]] : PLACES[s.rank];
+  screen(`<div class="card">${profile()}<h2 style="margin-top:14px">${question}</h2><p class="sub">${ROLES[s.rank + 1]} 선거 · 당선 가능성은 ${final ? '내 정치력에' : '내 정치력과 출마지에'} 따라 달라집니다.</p>
+    <p>이번 상대는 <b>${opponent(s)}</b>${opponent(s) === '강도현' ? ', 평생의 맞수입니다' : ' 후보'}.</p>
+    <h3>선거 전략</h3><p class="sub">효과는 당락과 상관없이 남습니다 ${s.trend ? `· 올해 민심은 "${nameOf(s.trend)}"` : ''}</p>
+    ${s.focus.map(k => `<button class="opt" data-k="${k}" aria-pressed="${k === tactic}"><span>${TACTICS[k][0]}<small>${TACTICS[k][2].map((v, n) => v ? `${['지지율', '자금', '청렴', '인맥'][n]} ${v > 0 ? '+' : ''}${v}` : '').filter(Boolean).join(' · ')}<br>${nameOf(k)} ${s.skills[k]}${s.trend === k ? ' · 올해 민심 적중 +4%' : ''}</small></span><span class="odds">+${tacticBonus(s, k)}%</span></button>`).join('')}
+    <h3>${final ? '출마 선언' : '출마지'}</h3>
+    ${options.map((p, i) => `<button class="opt" data-p="${i}">${final ? '' : logo(p.name)}<span>${final ? '대선 출마 선언' : p.name}<small>${p.desc}</small></span><span class="odds">${chance(s, p, tactic)}%</span></button>`).join('')}</div>`, '', null, {
+    k: k => { if (busy) return; tactic = k; const y = scrollY; election(); scrollTo(0, y); },
+    p: i => {
+      if (busy) return;
+      busy = true; play('pick');
+      const r = stand(s, +i, tactic);
+      // 득표율 숫자는 연출용. 승패는 stand 가 이미 정했다
+      const margin = 1 + Math.random() * (Math.abs(r.p - 50) / 5 + 4), mine = r.won ? 50 + margin / 2 : 50 - margin / 2;
+      screen(`<div class="card tv"><span class="live">LIVE</span> <b class="serif">${r.place.name} 개표 방송</b>
+        ${[[myName(), '#3f6fd6'], [r.foe, '#c8414d']].map(([n, c], k) => `<div class="cand"><div><span>${n}</span><b id="v${k}">0.0%</b></div><i><u id="w${k}" style="background:${c}"></u></i></div>`).join('')}
+        <p class="sub" id="count" style="text-align:right">개표율 0%</p></div>`);
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let t = still ? 29 : 0;
+      const timer = setInterval(() => {
+        t++;
+        const rate = t / 30, noise = (1 - rate) * (Math.random() * 16 - 8), share = [mine + noise, 100 - mine - noise];
+        if (!$('v0')) return clearInterval(timer);
+        share.forEach((v, k) => { $('v' + k).textContent = v.toFixed(1) + '%'; $('w' + k).style.width = v + '%'; });
+        $('count').textContent = `개표율 ${Math.round(rate * 100)}%`;
+        if (t < 30) return;
+        clearInterval(timer);
+        setTimeout(() => {
+          busy = false; play(r.won ? 'win' : 'lose');
+          popup(`${final ? '' : logo(r.place.name)}<div class="sub">${r.place.name} 개표 결과 · ${mine.toFixed(1)}%</div>
+            <div style="margin:18px 0"><span class="stamp">${r.won ? '당선' : '낙선'}</span></div>
+            <h2>${r.won ? '당선되었습니다!' : '낙선했습니다'}</h2><p class="sub">${r.won ? `${myName()} ${ROLES[s.rank]}, 첫 출근을 축하합니다.` : `${r.foe} 후보가 당선됐습니다. ${TERM[Math.min(s.rank, 4)]}년 뒤 선거에는 새 상대가 나옵니다.`}</p>`, [['확인', () => s.phase === 'president' ? ending(mine.toFixed(1) + '%') : r.won ? refocus() : home()]]);
+          if (r.won) confetti();
+        }, 700);
+      }, 90);
+    },
+  });
+}
+const SAVE = 'career-save';
+function save() { try { localStorage.setItem(SAVE, JSON.stringify({ me, state: pack(s) })); } catch {} }
+function forget() { try { localStorage.removeItem(SAVE); } catch {} }
+function loadSave() {
+  try {
+    const data = JSON.parse(localStorage.getItem(SAVE)), state = unpack(data.state, Math.random);
+    return state && { me: data.me, state };
+  } catch { return null; }
+}
+const readRecords = () => { try { return JSON.parse(localStorage.getItem('careers')) || []; } catch { return []; } };
+function ending(tally = '') {
+  const { score, grade } = legacy(s), won = s.rank === 5;
+  forget();
+  const record = { name: me.name.trim() || (me.gender === 'f' ? '한서윤' : '한지훈'), role: ROLES[s.rank], age: s.age, score, grade };
+  try { localStorage.setItem('careers', JSON.stringify([...readRecords(), record].sort((a, b) => b.score - a.score).slice(0, 10))); } catch {}
+  if (won) confetti(260);
+  screen(`<div class="card">${won ? '<div class="masthead">호 외</div><div style="height:14px"></div>' : ''}${profile()}<h2 style="margin-top:14px">${won ? `${myName()} 대통령 당선!` : '정치 인생의 막이 내렸습니다'}</h2>
+      ${won ? `<p class="sub">득표율 ${tally}<br>${say(ORIGINS[s.origin].end)}</p>` : ''}
+      <div class="big">${grade}</div><p style="text-align:center">정치 인생 평점 <b>${score}점</b></p>
+      <div class="line"><span>최고 직위</span><b>${ROLES[s.rank]}</b></div><div class="line"><span>통과시킨 법안·정책</span><b>${s.passed}건</b></div><div class="line"><span>낙선</span><b>${s.lost}번</b></div></div>
+    ${s.story ? `<div class="card tale"><h3>검은 수첩 · 결말</h3>${scene(s.rank === 5 ? [7, 2, 8][storyWay(s)] : [1, 3, 0][storyWay(s)])}<h2>${storyEnding(s)[0]}</h2><p>${storyEnding(s)[1]}</p></div>` : ''}
+    <div class="card"><h3>발자취</h3>${s.history.map(h => `<div class="line"><span class="sub">${h.age}세</span><b>${h.text}</b></div>`).join('')}</div>`,
+    '새 인생 시작하기', title);
+  s.phase = 'done';
+}
+function showRecords() {
+  if (busy) return;
+  const list = readRecords(), back = s && s.phase !== 'done' ? $('stage').innerHTML : null, nodes = [...$('stage').childNodes];
+  screen(`<div class="card"><h2>내 기기의 역대 정치인</h2>${list.length ? list.map((r, i) => `<div class="line"><span>${i + 1}. ${esc(r.name)} · ${r.role}</span><b>${r.grade} ${r.score}</b></div>`).join('') : '<p class="sub">아직 끝까지 간 인생이 없어요.</p>'}</div>`,
+    '돌아가기', () => back === null ? title() : $('stage').replaceChildren(...nodes));
+}
+$('records').onclick = showRecords;
+$('mute').onclick = () => { muted = !muted; $('mute').textContent = muted ? '소리 끔' : '소리 켬'; };
+title();
+</script>
+</body>
+</html>
