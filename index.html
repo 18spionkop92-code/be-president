@@ -179,12 +179,27 @@
   .made{margin-top:22px;text-align:center;color:#8b93ab;font-size:11px;letter-spacing:.3em}
   .made .sig{width:120px;margin-top:2px;opacity:.85}
   @media (prefers-reduced-motion:reduce){#splash .sig,#splash p{animation:none}}
+  #hud{position:sticky;top:0;z-index:4;margin:0 0 12px;padding:8px 12px;background:#0c101df2;border:1px solid #d9b45a55;border-radius:4px;color:#ece6d8;font-size:12px}
+  #hud>b,#hud>small,#hud .more{display:none}
+  #hud .vals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  #hud .val{display:grid;grid-template-columns:1fr auto;line-height:1.5}
+  #hud .val i{grid-column:1/-1;height:4px;background:#ffffff22;border-radius:2px;overflow:hidden}
+  #hud .val u{display:block;height:100%;background:#d9b45a}
+  #hud .val.low b{color:#ff6b78}#hud .val.low u{background:#e0384a}
+  @media (min-width:1000px){
+    #hud{position:fixed;top:64px;left:calc(50% + 288px);width:200px;max-height:calc(100vh - 84px);overflow:auto;padding:14px}
+    #hud>b{display:block;font:900 18px var(--serif)}#hud>small{display:block;color:#a9b2c9;margin-bottom:10px}
+    #hud .vals{grid-template-columns:1fr;gap:8px}
+    #hud .more{display:block}#hud h4{margin:14px 0 2px;color:#d9b45a;font:700 12px var(--serif);letter-spacing:.2em;border-bottom:1px solid #d9b45a44}
+    #hud .more .line{display:flex;justify-content:space-between;border:0;padding:1px 0;margin:0}
+  }
 </style>
 </head>
 <body>
 <div id="splash" onclick="this.remove()"><div class="sig" role="img" aria-label="Hero Choi"></div><p>PRESENTS</p></div>
 <main>
   <header><span><svg class="logo" viewBox="10 10 44 44" aria-hidden="true"><circle cx="32" cy="32" r="19" fill="none" stroke="#c8323f" stroke-width="5.5"/><path d="M30.5 19v26M30.5 31L41 38" fill="none" stroke="#c8323f" stroke-width="6" stroke-linecap="round"/></svg>대권</span><span><button id="records">역대 기록</button><button id="mute">소리 켬</button></span></header>
+  <aside id="hud" aria-label="내 상태" hidden></aside>
   <div id="stage" aria-live="polite"></div>
 </main>
 
@@ -1132,6 +1147,7 @@ function decide(s, i) {
   if (STORY.includes(card)) { s.path.push(i); shift(s, [8, 4, 0][i], [12, 4, -10][i]); }
   s.yearSaved = [...(s.yearSaved || []), ...r.saved];
   s.yearNews.push(r.result);
+  if (s.phase === 'end') { s.phase = s.deck.length ? 'card' : 'vote'; s.over = ''; } // 보좌관이 되살린 경우에도 풀어야 한다
   // 커리어에서는 바닥나도 끝나지 않고 위기를 겪는다
   const empty = STATS.filter(([k]) => !s[k]);
   if (empty.length) {
@@ -1139,7 +1155,6 @@ function decide(s, i) {
     s.support = clamp(s.support - 8);
     r.crisis = `${empty.map(e => e[1]).join('·')} 바닥! 정치 생명 위기`;
     s.history.push({ age: s.age, text: r.crisis });
-    s.phase = s.deck.length ? 'card' : 'vote'; s.over = '';
   }
   return r;
 }
@@ -1264,8 +1279,20 @@ function play(name) {
     o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .25);
   }
 }
+// 상태 창: 게임 중에만 보인다. 넓은 화면은 오른쪽, 폰은 위에 얇게
+function hud() {
+  const box = $('hud');
+  box.hidden = !s;
+  if (!s) return;
+  box.innerHTML = `<b>${myName()}</b><small>${ROLES[s.rank]} · ${s.age}세 · 정치력 ${power(s)}</small>
+    <div class="vals">${STATS.map(([k, n]) => `<div class="val${s[k] < 20 ? ' low' : ''}"><span>${n}</span><b>${s[k]}</b><i><u style="width:${s[k]}%"></u></i></div>`).join('')}</div>
+    <div class="more"><h4>능력</h4>${SKILLS.map(([k, n]) => `<div class="line"><span>${s.focus.includes(k) ? '★ ' : ''}${n}</span><b>${s.skills[k]}</b></div>`).join('')}
+    ${s.team.length ? `<h4>보좌진</h4>${s.team.map(i => `<div class="line"><span>${STAFF[i][0]}</span><b>🛡 ${GUARD_NAMES[GUARD[i]]}</b></div>`).join('')}` : ''}
+    ${s.story ? `<h4>수첩</h4><div class="line"><span>증거</span><b>${s.proof}</b></div><div class="line"><span>태건의 경계</span><b>${s.heat}</b></div>` : ''}</div>`;
+}
 // 화면 한 장: 본문 + 아래 고정 버튼 + 누를 수 있는 것들
 function screen(html, button, action, binds = {}) {
+  hud();
   $('stage').innerHTML = html + (button ? `<button class="main">${button}</button>` : '');
   if (button) $('stage').querySelector('.main').onclick = action;
   for (const [attr, fn] of Object.entries(binds)) $('stage').querySelectorAll(`[data-${attr}]`).forEach(b => b.onclick = () => fn(b.dataset[attr], b));
@@ -1327,11 +1354,12 @@ function pickFocus() {
 }
 // 화면 위에 뜨는 팝업. buttons = [[글, 할 일], …] 첫 번째가 기본
 function popup(html, buttons, primary) {
-  $('stage').querySelector('.main')?.remove();
+  const main = () => $('stage').querySelector('.main');
+  if (main()) main().style.display = 'none';
   const box = document.createElement('div');
   box.className = 'modal';
   box.innerHTML = `<div class="card" role="dialog" aria-modal="true">${html}${buttons.map((b, i) => `<button class="${i || (buttons.length > 2 && !primary) ? 'opt' : 'go'}" data-b="${i}" ${b[2] ? 'disabled' : ''}>${b[0]}</button>`).join('')}</div>`;
-  box.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { box.remove(); buttons[b.dataset.b][1](); });
+  box.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { box.remove(); buttons[b.dataset.b][1](); hud(); if (main() && !$('stage').querySelector('.modal')) main().style.display = ''; });
   $('stage').append(box);
   box.querySelector('button:not(:disabled)').focus();
 }
