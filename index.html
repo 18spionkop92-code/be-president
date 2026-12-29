@@ -161,6 +161,8 @@
   .pin::before{content:'';position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#c22b36;box-shadow:0 2px 2px #0008}
   .pin.off{background:#00000040;color:#f1e4c855;box-shadow:none;font-size:20px}
   .pin.off::before{display:none}
+  button.pin{border:0;border-radius:0;cursor:pointer;width:100%} button.pin:hover,button.pin:focus-visible{background:#fff;outline:2px solid #d9b45a}
+  .clue{font:16px/1.8 var(--serif);text-align:left;margin:6px 0 14px}
   img.face{object-fit:cover}
   .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
   .picks button{padding:0;line-height:0;border:3px solid transparent;border-radius:6px;overflow:hidden;background:none}
@@ -949,9 +951,41 @@ const PROBES = [
 const CLUES = ['전임 비서의 마지막 출근일', '태건 비서실의 법인카드', '매달 25일의 현금 인출', '국밥집 골목의 검은 세단', '장학재단 이사 명단',
   '해외 계좌의 첫 글자 T', '사라진 CCTV 12분', '스승의 차명 통장', '검찰 간부의 골프 모임', '마 회장의 자필 서명'];
 const HEAT_LIMIT = 100;
+// 단서의 사연 (CLUES 와 같은 순서). 앞 단서가 다음 단서를 부른다
+const CLUE_TEXT = [
+  '전임 비서의 책상 달력은 3월 25일에서 멈춰 있다. 동그라미 옆에 작은 글씨. "법카 확인할 것."',
+  '태건 비서실 법인카드는 매달 25일 저녁마다 역 앞 국밥집에서 긁혔다. 늘 2인분. 그리고 결제 전에 꼭 은행에 먼저 들렀다.',
+  '매달 25일, 비서실장이 현금 900만 원을 뽑는다. 봉투를 들고 국밥집에 들어가서 빈손으로 나온다. 누가 받아 가는 걸까…',
+  '국밥집 주인이 말했다. "그 양반 나가면 꼭 검은 세단이 와요. 앞유리에 무슨 장학회 주차증이 붙어 있던데."',
+  "주차증의 주인은 '태건 미래장학회'. 이사 명단에 검찰 간부, 그리고 당신에게 정치를 가르친 스승의 이름이 있다. 장학금을 받은 학생은 한 명도 없다.",
+  "장학회 돈은 'T'로 시작하는 해외 계좌로 빠져나갔다. 금액이 검은 수첩과 1원까지 똑같다.",
+  '전임 비서가 사라진 밤, 의원회관 CCTV가 12분 비어 있다. 삭제를 요청한 공문에는 검찰의 협조 도장이 찍혀 있다.',
+  '스승의 운전기사 이름으로 된 통장에 T 계좌의 돈이 들어왔다. 첫 입금은 당신이 첫 출근하기 딱 한 달 전. 그 자리는 우연이 아니었을지도…',
+  '장학회 이사인 검찰 간부는 매달 첫 토요일 마 회장과 골프를 친다. 태건 수사가 번번이 무혐의였던 바로 그해부터.',
+  'T 계좌 개설 서류의 서명과 수첩 마지막 장의 필적이 일치한다. 마 회장 본인의 것이다. 이제 "소설"이라고 웃어넘길 수 없다.',
+];
+// 추리: 단서 3·6·9개째. [질문, 정답, 오답, 오답, 풀이]
+const QUIZ = [
+  ['전임 비서는 무엇을 쫓다가 사라졌을까?', '매달 25일에 건네지는 돈', '태건그룹의 채용 비리', '의원의 선거 빚',
+    '달력의 25일, 법인카드의 25일, 현금 인출의 25일. 전임자는 그 돈의 뒤를 밟고 있었다.'],
+  ['태건의 돈은 어떤 길로 움직였을까?', '현금 → 장학회 → 해외 계좌', '후원회 → 정당 → 개인 통장', '국밥집 → 은행 → 비서실',
+    '국밥집에서 건넨 현금은 장학회를 거쳐 T 계좌로 나갔다. 장학회는 돈세탁 통로였다.'],
+  ['태건 수사는 왜 번번이 멈췄을까?', '검찰 간부가 마 회장과 한편이라서', '처음부터 증거가 없어서', '전임 비서가 원본을 태워서',
+    '장학회 이사, 골프 모임, CCTV 협조 도장. 수사를 해야 할 사람이 덮고 있었다.'],
+];
+const QUIZ_BONUS = 4; // 맞힌 문제 하나마다 대선 당선 가능성
+// 지금 풀 수 있는 문제 번호. 없으면 -1
+const quizDue = s => QUIZ.findIndex((q, n) => clueCount(s) >= (n + 1) * 3 && (s.solved || [])[n] === undefined);
+function solve(s, n, right) {
+  if (n !== quizDue(s)) return false;
+  (s.solved ||= [])[n] = right;
+  shift(s, 0, right ? -20 : 15);
+  return true;
+}
+
 const STRIKES = [['가짜 뉴스 살포', [-12, 0, 0, 0]], ['후원 계좌 동결', [0, -15, 0, -3]], ['조작된 의혹 제보', [-4, 0, -12, 0]]];
 const clueCount = s => Math.min(CLUES.length, Math.floor(s.proof / 10));
-const proofBonus = s => s.story && s.rank === 4 ? Math.floor(s.proof / 10) : 0; // 대선의 폭로 카드
+const proofBonus = s => s.story && s.rank === 4 ? Math.floor(s.proof / 10) + QUIZ_BONUS * (s.solved || []).filter(Boolean).length : 0; // 대선의 폭로 카드
 function shift(s, proof, heat, stats = [0, 0, 0, 0]) {
   s.proof = Math.max(0, Math.min(100, s.proof + proof));
   s.heat = Math.max(0, Math.min(100, s.heat + heat));
@@ -1132,7 +1166,7 @@ function unpack(text, rand) {
 }
 function startYear(s) {
   if (s.phase !== 'home') return false;
-  s.stage = Math.min(s.rank, 3); s.news = one(s, NEWS.filter(n => n !== s.news)); s.trend = s.news[1]; s.deck = draw(s); s.yearNews = []; s.yearSaved = []; s.phase = 'card';
+  s.stage = Math.min(s.rank, 3); s.news = one(s, NEWS.filter(n => n !== s.news)); s.trend = s.news[1]; s.deck = draw(s); s.yearNews = []; s.yearSaved = []; s.deeds = []; s.phase = 'card';
   s.before = { support: s.support, money: s.money, honor: s.honor, network: s.network };
   return true;
 }
@@ -1150,6 +1184,7 @@ function decide(s, i) {
   if (STORY.includes(card)) { s.path.push(i); shift(s, [8, 4, 0][i], [12, 4, -10][i]); }
   s.yearSaved = [...(s.yearSaved || []), ...r.saved];
   s.yearNews.push(r.result);
+  s.deeds = [...(s.deeds || []), [r.result, GUARD_KEYS.map((k, n) => s[k] - before[n])]];
   if (s.phase === 'end') { s.phase = s.deck.length ? 'card' : 'vote'; s.over = ''; } // 보좌관이 되살린 경우에도 풀어야 한다
   // 커리어에서는 바닥나도 끝나지 않고 위기를 겪는다
   const empty = STATS.filter(([k]) => !s[k]);
@@ -1163,6 +1198,67 @@ function decide(s, i) {
 }
 
 // 한 해 결산: 능력 성장 + 의정 활동 + 여론
+// ── 시민의 목소리 ── 순서: [반응 좋음, 보통, 나쁨]
+// 어느 직급에서나 하는 말 (REPLIES·MORE_REPLIES 에 더해진다)
+const VOICE_ALL = [
+  [['미용실 원장', '손님들이 머리 하면서 그 사람 칭찬을 해'], ['편의점 알바', '새벽에도 인사하고 가시던데요'], ['학원 강사', '애들도 이름을 알더라고요'], ['버스 기사', '요즘 승객들 얘기가 좀 달라졌어'], ['처음 투표하는 학생', '이 사람 보고 투표하려고요']],
+  [['미용실 원장', '손님들 사이에선 반반이야'], ['편의점 알바', '누구요? 아… 그분'], ['학원 강사', '말은 잘하는데 두고 봐야죠'], ['버스 기사', '좋다 나쁘다 말하기가 애매해'], ['처음 투표하는 학생', '공약집 읽다가 졸았어요']],
+  [['미용실 원장', '손님들 앞에서 이름 꺼내면 싸움 나'], ['편의점 알바', '명함 받았는데 버렸어요'], ['학원 강사', '애들 보기 부끄러운 정치예요'], ['버스 기사', '그 현수막 볼 때마다 한숨 나와'], ['처음 투표하는 학생', '투표할 맛이 안 나요']],
+];
+// 직급별: [비서·시의원·구청장, 국회의원·당대표, 대통령 도전권]
+const VOICE_RANK = [
+  [
+    [['통장 아주머니', '민원 넣었더니 다음 날 바로 왔더라고'], ['놀이터 학부모', '그네 고쳐준 사람이 그분이래'], ['분식집 사장', '올 때마다 떡볶이 값을 꼭 내'], ['주민센터 직원', '서류를 끝까지 읽는 분은 처음 봤어요'], ['동네 어르신', '젊은 사람이 예의가 있어'], ['조기축구 회장', '새벽 경기까지 나왔더라니까'], ['세탁소 사장', '동네 일은 저 사람한테 말하면 돼'], ['아파트 부녀회', '다음엔 더 큰 데 나가야지']],
+    [['통장 아주머니', '얼굴은 자주 보는데 뭘 했는지는…'], ['놀이터 학부모', '가로등은 아직 그대로던데요'], ['분식집 사장', '명함만 세 장째야'], ['주민센터 직원', '바쁘신 분 같긴 해요'], ['동네 어르신', '경로당에 한 번 왔었지 아마'], ['조기축구 회장', '축구는 못하더라'], ['세탁소 사장', '선거 때 돼 봐야 알지'], ['아파트 부녀회', '주차 문제만 해결해 주면 뽑지']],
+    [['통장 아주머니', '민원 넣은 지가 언젠데 감감무소식'], ['놀이터 학부모', '사진만 찍고 그냥 갔어요'], ['분식집 사장', '외상은 안 받는다고 전해 줘'], ['주민센터 직원', '전화로 호통부터 치시던데요'], ['동네 어르신', '인사를 안 해 인사를'], ['조기축구 회장', '선거 때만 유니폼 입지'], ['세탁소 사장', '저 사람 양복만 번지르르해'], ['아파트 부녀회', '이번엔 다른 사람 밀자']],
+  ],
+  [
+    [['정치부 기자', '요즘 이 의원 방에 사람이 몰린다'], ['상대 당 보좌관', '솔직히 우리 쪽에 오면 좋겠다'], ['시사 유튜버', '청문회 영상 조회수가 터졌습니다'], ['자영업자 단체', '우리 얘기를 법으로 만든 건 처음이오'], ['택배 노동자', '그 법 덕에 주말에 쉽니다'], ['당 원로', '물건이 하나 나왔어'], ['직장인 익명방', '이 사람 말은 알아듣겠더라'], ['지역구 상인회', '우리 지역에서 대통령 나오는 거 아냐?']],
+    [['정치부 기자', '기사 쓰기엔 뭔가 한 방이 없다'], ['상대 당 보좌관', '아직 신경 쓸 급은 아니지'], ['시사 유튜버', '이번 주는 다룰 게 없네요'], ['자영업자 단체', '간담회만 세 번째요'], ['택배 노동자', '법 얘기는 많이 하던데 바뀐 건 글쎄'], ['당 원로', '좀 더 지켜보세'], ['직장인 익명방', '당에서 시키는 대로 하는 느낌'], ['지역구 상인회', '서울 일만 바쁜가 봐']],
+    [['정치부 기자', '보좌진이 줄줄이 그만둔다는 얘기가'], ['상대 당 보좌관', '가만히만 있어 줬으면 좋겠다'], ['시사 유튜버', '오늘의 망언, 또 이분입니다'], ['자영업자 단체', '법안 이름만 그럴듯했어'], ['택배 노동자', '현장 한 번 와 보고 말하세요'], ['당 원로', '당에 짐이 되는구먼'], ['직장인 익명방', '세비 반납 청원 어디서 함?'], ['지역구 상인회', '다음 선거 때 두고 봅시다']],
+  ],
+  [
+    [['외신 기자', '한빛국의 다음 지도자로 거론된다'], ['광장의 시민', '이 사람이면 나라가 좀 달라지겠지'], ['시장 상인 연합', '전국 어딜 가도 그 이름이야'], ['은퇴한 판사', '원칙을 아는 사람 같더군'], ['군 장병', '생활관에서도 화제입니다'], ['대기업 임원', '긴장해야 할 것 같습니다'], ['산골 마을 이장', '여기까지 찾아온 건 그 사람뿐이여'], ['초등학생', '저도 커서 그런 사람 될래요']],
+    [['외신 기자', '유력하지만 확실하진 않다'], ['광장의 시민', '대통령감인지는 아직 모르겠어'], ['시장 상인 연합', '누가 돼도 물가나 잡아 주면'], ['은퇴한 판사', '말보다 행적을 봐야지'], ['군 장병', '월급 올려주면 찍겠습니다'], ['대기업 임원', '어느 쪽에 설지 계산 중입니다'], ['산골 마을 이장', '텔레비전에서만 봤어'], ['초등학생', '그 아저씨 누구예요?']],
+    [['외신 기자', '스캔들이 발목을 잡고 있다'], ['광장의 시민', '저 사람만은 안 된다'], ['시장 상인 연합', '우리 시장엔 오지도 마'], ['은퇴한 판사', '법 앞에 설 날이 올 걸세'], ['군 장병', '휴가 때 투표하러 갑니다. 다른 사람 찍으러'], ['대기업 임원', '줄을 잘못 섰다는 말이 돕니다'], ['산골 마을 이장', '약속한 다리는 어디 갔어'], ['초등학생', '아빠가 텔레비전 끄래요']],
+  ],
+];
+// 올해 내가 한 일에 대한 반응. {h} 는 그 일의 기사 제목. 가장 크게 움직인 수치와 방향으로 고른다
+const VOICE_DEED = {
+  'support+': [['국밥집 손님', "'{h}' 그거 봤어? 속이 다 시원하데"], ['시민게시판', "'{h}' 이건 박수 쳐 줘야지"], ['택시 기사', "'{h}' 라디오에서 종일 그 얘기야"], ['동네 맘카페', "'{h}' 기사 보고 다시 봤어요"]],
+  'support-': [['국밥집 손님', "'{h}'… 밥맛 떨어지게"], ['시민게시판', "'{h}' 이게 최선이었냐"], ['택시 기사', "'{h}' 그 얘기 나오면 손님들이 화부터 내"], ['동네 맘카페', "'{h}' 보고 솔직히 실망했어요"]],
+  'money+': [['국밥집 손님', "'{h}'라던데, 주머니는 두둑해졌겠구먼"], ['시민게시판', "'{h}' 그 돈 어디서 온 거냐"], ['경리 직원', "'{h}' 장부가 궁금해지네요"], ['대학생 단톡', "'{h}' 이거 완전 재테크 정치 아님?"]],
+  'money-': [['국밥집 손님', "'{h}'… 자기 돈 깨 가며 하는구먼"], ['시민게시판', "'{h}' 저러다 거덜 나는 거 아니냐"], ['후원자', "'{h}' 보고 만 원 더 넣었습니다"], ['대학생 단톡', "'{h}' 통장 괜찮으시려나"]],
+  'honor+': [['국밥집 손님', "'{h}'라니, 요즘 그런 정치인이 있어?"], ['시민게시판', "'{h}' 손해 보면서 바른 길 가네"], ['은퇴 교사', "'{h}' 아이들에게 들려줄 만해요"], ['대학생 단톡', "'{h}' 이건 좀 멋있다"]],
+  'honor-': [['국밥집 손님', "'{h}'… 뒤가 영 구리단 말이야"], ['시민게시판', "'{h}' 이거 그냥 넘어갈 일 아니다"], ['은퇴 교사', "'{h}' 부끄러운 줄 알아야죠"], ['대학생 단톡', "'{h}' 밈 각이네ㅋㅋ"]],
+  'network+': [['국밥집 손님', "'{h}'라며? 줄 하나는 잘 잡아"], ['시민게시판', "'{h}' 인맥 관리 들어갔네"], ['당직자', "'{h}' 이후로 전화가 부쩍 늘었어요"], ['지역 신문', "'{h}'… 세력이 붙기 시작했다"]],
+  'network-': [['국밥집 손님', "'{h}'… 저러다 혼자 남겠어"], ['시민게시판', "'{h}' 적을 또 만들었네"], ['당직자', "'{h}' 때문에 당에서 말이 많습니다"], ['지역 신문', "'{h}' 이후 동료들이 거리를 둔다"]],
+};
+const voiceTier = rank => rank <= 2 ? 0 : rank <= 4 ? 1 : 2;
+// 올해 한 일에 대한 말 하나 + 아직 안 들은 말 둘. 다 들었으면 처음부터
+function voices(s, mood) {
+  const heard = (s.heard ||= []);
+  const fresh = list => {
+    let left = list.filter(v => !heard.includes(v[1]));
+    if (!left.length) { list.forEach(v => heard.splice(heard.indexOf(v[1]), 1)); left = list; }
+    return left;
+  };
+  const take = list => { const v = list[Math.floor(s.rand() * list.length)]; heard.push(v[1]); return v; };
+  const out = [];
+  // 올해 가장 크게 움직인 선택
+  const size = d => Math.max(...d.map(Math.abs));
+  const deed = [...(s.deeds || [])].sort((a, b) => size(b[1]) - size(a[1]))[0];
+  if (deed && size(deed[1])) {
+    const [title, d] = deed, n = d.findIndex(v => Math.abs(v) === size(d));
+    const [who, line] = take(fresh(VOICE_DEED[`${['support', 'money', 'honor', 'network'][n]}${d[n] > 0 ? '+' : '-'}`]));
+    out.push([who, line.replace('{h}', title.replace(/["“”'‘’()]/g, ''))]);
+  }
+  const general = [...REPLIES[mood], ...MORE_REPLIES[mood], ...VOICE_ALL[mood], ...VOICE_RANK[voiceTier(s.rank)][mood]];
+  while (out.length < 3) out.push(take(fresh(general)));
+  return out;
+}
+
+// 한 해 결산
 function endYear(s) {
   if (s.phase !== 'vote') return null;
   const grow = {};
@@ -1185,7 +1281,7 @@ function endYear(s) {
   s.honor = clamp(s.honor + 2);
   const delta = Object.fromEntries(Object.keys(s.before).map(key => [key, s[key] - s.before[key]]));
   const mood = delta.support >= 6 ? 0 : delta.support > -4 ? 1 : 2;
-  const report = { age: s.age, grow, delta, bills, passed, speeches, donation, news: [...s.yearNews], mood, team: s.team.map(i => [STAFF[i][0], bonusText(STAFF[i])]), saved: [...(s.yearSaved || [])], replies: shuffle([...REPLIES[mood], ...MORE_REPLIES[mood]], s.rand).slice(0, 3) };
+  const report = { age: s.age, grow, delta, bills, passed, speeches, donation, news: [...s.yearNews], mood, team: s.team.map(i => [STAFF[i][0], bonusText(STAFF[i])]), saved: [...(s.yearSaved || [])], replies: voices(s, mood) };
   s.age++; s.term++; s.tenure++;
   s.phase = electionDue(s) ? 'election' : s.age >= RETIRE_AGE ? 'retired' : 'home';
   return report;
@@ -1409,16 +1505,37 @@ function probe() {
     PROBES.map(([name, desc, proof, heat, stats], i) => [`${name}<small>${desc}<br>증거 +${proof} · 경계 ${heat > 0 ? '+' : ''}${heat}${stats.map((v, n) => v ? ` · ${GUARD_NAMES[n]} ${v > 0 ? '+' : ''}${v}` : '').join('')}</small>`, () => {
       const r = investigate(s, i);
       yearStart();
-      if (r.clues.length) popup(`<div class="chapter">새 단서</div><h2>${r.clues.join('<br>')}</h2><p class="sub">수사판에 붙였습니다. 증거 ${s.proof}</p>`, [['확인', () => {}]]);
+      if (r.clues.length) popup(`<div class="chapter">새 단서</div>${r.clues.map(clueHtml).join('')}<p class="sub">수사판에 붙였습니다. 증거 ${s.proof}</p>`, [['확인', askQuiz]]);
       if (r.strike) { play('lose'); popup(`<div class="chapter">태건의 반격</div><h2>${r.strike[0]}</h2><p class="sub">${r.strike[1].map((v, n) => v ? `${GUARD_NAMES[n]} ${v}` : '').filter(Boolean).join(' · ')}</p>`, [['버틴다', () => {}]]); }
     }]), true);
 }
+const clueHtml = name => `<h2>${name}</h2><p class="clue">${say(CLUE_TEXT[CLUES.indexOf(name)])}</p>`;
+function askQuiz() {
+  const n = quizDue(s);
+  if (n < 0) return;
+  const [question, answer, x, y, why] = QUIZ[n];
+  popup(`<div class="chapter">추리 ${n + 1} / ${QUIZ.length}</div><h2>${question}</h2><p class="sub">맞히면 태건의 경계가 내려가고 대선 당선 가능성이 +${QUIZ_BONUS}% 오릅니다. 틀리면 태건이 눈치챕니다. 기회는 한 번.</p>`,
+    shuffle([answer, x, y], Math.random).map(option => [option, () => {
+      const right = option === answer;
+      if (!solve(s, n, right)) return;
+      play(right ? 'win' : 'lose'); if (s.phase === 'home' || s.phase === 'election') { save(); $('stage').querySelectorAll('.case').forEach(c => c.outerHTML = board()); }
+      popup(`<div class="chapter">${right ? '추리 성공' : '헛짚었다'}</div><h2>${right ? answer : '태건이 눈치챘다'}</h2><p class="clue">${right ? why : '단서를 다시 읽어 봤어야 했다. 엉뚱한 곳을 캐는 바람에 태건의 경계가 높아졌다.'}</p>`, [['확인', () => {}]]);
+    }]), true);
+}
+// 수사판의 단서를 누르면 다시 읽고, 안 푼 문제도 여기서 연다
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-clue],[data-quiz]');
+  if (!b || $('stage').querySelector('.modal')) return;
+  if (b.dataset.quiz !== undefined) askQuiz();
+  else popup(`<div class="chapter">단서</div>${clueHtml(CLUES[b.dataset.clue])}`, [['닫기', () => {}]]);
+});
 // 수사판: 모은 단서만 보인다
 const board = () => `<div class="card case"><h3>수사판 · 단서 ${clueCount(s)} / ${CLUES.length}</h3>
   <div class="gauge"><span>증거</span><i><u style="width:${s.proof}%;background:#d9b45a"></u></i><b>${s.proof}</b></div>
   <div class="gauge"><span>태건의 경계</span><i><u style="width:${s.heat}%;background:#e0384a"></u></i><b>${s.heat}</b></div>
-  <div class="pins">${CLUES.map((c, i) => i < clueCount(s) ? `<div class="pin">${c}</div>` : '<div class="pin off">?</div>').join('')}</div>
-  <p class="sub">증거 10마다 대선 당선 가능성 +1% · 증거 60 이상이어야 '파헤친' 결말이 완성됩니다.</p></div>`;
+  <div class="pins">${CLUES.map((c, i) => i < clueCount(s) ? `<button class="pin" data-clue="${i}">${c}</button>` : '<div class="pin off">?</div>').join('')}</div>
+  ${quizDue(s) < 0 ? '' : '<button class="go" data-quiz="1">🔍 추리하기</button>'}
+  <p class="sub">단서를 누르면 다시 읽을 수 있습니다 · 증거 10마다 대선 당선 가능성 +1%, 추리 성공마다 +${QUIZ_BONUS}% · 증거 60 이상이어야 '파헤친' 결말이 완성됩니다.</p></div>`;
 function home() {
   document.body.classList.remove('story');
   if (s.phase === 'retired') return ending();
@@ -1498,7 +1615,7 @@ function report(r) {
       ${STATS.map(([k, n]) => `<div class="line"><span>${n}</span><b>${s[k]}${signed(r.delta[k])}</b></div>`).join('')}</div>
     <div class="card"><h3>능력 성장</h3>${SKILLS.map(([k, n]) => bar(n, s.skills[k], signed(r.grow[k]))).join('')}</div>
     ${r.team.length ? `<div class="card"><h3>보좌진 활약</h3>${r.team.map(([n, b]) => `<div class="line"><span>${n}</span><b>${b}</b></div>`).join('')}${r.saved.map(x => `<p class="sub">${x}</p>`).join('')}</div>` : ''}
-    <div class="card"><h3>시민들의 소리</h3>${r.replies.map(([who, text]) => `<div class="reply"><small>${who}</small>${text}</div>`).join('')}</div>`,
+    <div class="card"><h3>시민들의 소리</h3>${r.replies.map(([who, text]) => `<div class="reply"><small>${who}</small>${say(text)}</div>`).join('')}</div>`,
     '확인', home);
 }
 let tactic;
